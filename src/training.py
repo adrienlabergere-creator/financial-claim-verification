@@ -103,6 +103,7 @@ def main() -> None:
     parser.add_argument("--lora-rank", type=int)
     parser.add_argument("--limit", type=int, help="use a few examples only (smoke test)")
     parser.add_argument("--dev-only", action="store_true", help="tuning runs: never touch the test set")
+    parser.add_argument("--external", action="store_true", help="also evaluate on FinDVer")
     parser.add_argument("--tag", default="")
     parser.add_argument("--output", default=str(ROOT / "results"))
     args = parser.parse_args()
@@ -126,14 +127,20 @@ def main() -> None:
     report = {"run": run, "config": cfg, "seed": seed, "train_evidence": args.evidence, "history": history,
               "train_seconds": round(time.perf_counter() - start), "scores": {},
               "parameters": sum(p.numel() for p in model.parameters())}
-    for split in ("dev",) if args.dev_only else ("dev", "test"):
-        for mode in ("none",) if args.evidence == "none" and not args.zero_shot else ("none", "gold", "retrieved"):
-            examples = build_examples(split, mode, data["top_k"], limit=args.limit)
-            logits, ms = predict(model, examples, 2 * cfg["batch_size"])
-            labels = np.array([e.label for e in examples])
-            np.savez(out / f"{split}_{mode}.npz", ids=[e.id for e in examples], logits=logits, labels=labels)
-            report["scores"][f"{split}_{mode}"] = {"accuracy": round(float((logits.argmax(1) == labels).mean()), 4),
-                                                   "ms_per_claim": round(ms, 1)}
+    plan = [(split, mode) for split in (("dev",) if args.dev_only else ("dev", "test"))
+            for mode in (("none",) if args.evidence == "none" and not args.zero_shot else ("none", "gold", "retrieved"))]
+    if args.external and not args.dev_only:
+        plan += [("findver", "gold"), ("findver", "retrieved")]
+    for split, mode in plan:
+        examples, batch_size = build_examples(split, mode, data["top_k"], limit=args.limit), 2 * cfg["batch_size"]
+        if split == "findver":  # filings with longer passages
+            model.max_length, batch_size = data["external_max_length"], max(1, cfg["batch_size"] // 2)
+        logits, ms = predict(model, examples, batch_size)
+        labels = np.array([e.label for e in examples])
+        np.savez(out / f"{split}_{mode}.npz", ids=[e.id for e in examples], logits=logits, labels=labels)
+        report["scores"][f"{split}_{mode}"] = {"accuracy": round(float((logits.argmax(1) == labels).mean()), 4),
+                                               "ms_per_claim": round(ms, 1)}
+        print(split, mode, report["scores"][f"{split}_{mode}"], flush=True)
     if torch.cuda.is_available():
         report["gpu"] = torch.cuda.get_device_name(0)
         report["peak_memory_gb"] = round(torch.cuda.max_memory_allocated() / 1e9, 2)

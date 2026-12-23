@@ -1,0 +1,15 @@
+{
+  "claims": 2400,
+  "of": 2400,
+  "reports": 539,
+  "passages_kept": 20434,
+  "recall@10": 0.761,
+  "labels": {
+    "knowledge-SUPPORTED": 351,
+    "numeric-SUPPORTED": 425,
+    "numeric-REFUTED": 425,
+    "ie-REFUTED": 425,
+    "knowledge-REFUTED": 349,
+    "ie-SUPPORTED": 425
+  }
+}

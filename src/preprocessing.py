@@ -27,9 +27,10 @@ def load_jsonl(name: str) -> list[dict]:
         return [json.loads(line) for line in f]
 
 
-def load_corpus() -> dict[str, str]:
-    """Passage id -> text with its report title."""
-    return {p["id"]: f"({p['title']}) {p['text']}" for p in load_jsonl("corpus")}
+def load_corpus(split: str = "train") -> dict[str, str]:
+    """Passage id -> text with its report title (the external test has its own corpus)."""
+    name = "corpus_findver" if split == "findver" else "corpus"
+    return {p["id"]: f"({p['title']}) {p['text']}" for p in load_jsonl(name)}
 
 
 def select_passages(claim: dict, mode: str, retrieved: dict[str, list[str]], top_k: int,
@@ -57,7 +58,7 @@ def select_passages(claim: dict, mode: str, retrieved: dict[str, list[str]], top
 def build_examples(split: str, mode: str, top_k: int = 10, add_gold: bool = False,
                    seed: int = 0, limit: int | None = None) -> list[Example]:
     """Create the verifier inputs of a split."""
-    claims, corpus, rng = load_jsonl(f"claims_{split}")[:limit], load_corpus(), random.Random(seed)
+    claims, corpus, rng = load_jsonl(f"claims_{split}")[:limit], load_corpus(split), random.Random(seed)
     retrieved: dict[str, list[str]] = {}
     if mode == "retrieved":
         retrieved = json.loads((PROCESSED / f"retrieved_{split}.json").read_text())

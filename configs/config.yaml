@@ -2,6 +2,7 @@ seed: 0
 data:
   top_k: 10            # retrieved passages shown to the verifier
   train_gold: true     # add the gold evidence to the retrieved passages during training
+  external_max_length: 4096  # FinDVer passages are longer
 modernbert:
   name: answerdotai/ModernBERT-base
   kind: encoder
