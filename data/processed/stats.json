@@ -4,21 +4,21 @@
     "answer disagrees with its program": 719,
     "question form not supported": 1433,
     "program not arithmetic": 268,
-    "no credible false value": 147,
+    "no credible false value": 148,
     "annotation mistake detected": 83,
     "ambiguous sign": 99
   },
   "splits": {
     "train": {
-      "claims": 8322,
+      "claims": 8320,
       "companies": 72,
       "pages": 1857,
       "errors": {
-        "wrong_number": 1096,
-        "wrong_line": 926,
         "wrong_formula": 392,
-        "wrong_period": 914,
-        "wrong_direction": 833
+        "wrong_number": 1114,
+        "wrong_direction": 833,
+        "wrong_period": 908,
+        "wrong_line": 913
       },
       "multi_evidence_share": 0.529
     },
@@ -28,8 +28,8 @@
       "pages": 239,
       "errors": {
         "wrong_line": 105,
-        "wrong_period": 103,
-        "wrong_number": 146,
+        "wrong_period": 101,
+        "wrong_number": 148,
         "wrong_formula": 76,
         "wrong_direction": 106
       },
@@ -40,11 +40,11 @@
       "companies": 35,
       "pages": 381,
       "errors": {
-        "wrong_line": 188,
+        "wrong_line": 186,
+        "wrong_number": 223,
         "wrong_direction": 140,
         "wrong_formula": 74,
-        "wrong_number": 220,
-        "wrong_period": 184
+        "wrong_period": 183
       },
       "multi_evidence_share": 0.504
     }

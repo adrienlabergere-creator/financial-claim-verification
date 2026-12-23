@@ -58,6 +58,12 @@ def page_passages(row: dict) -> list[dict]:
     return out
 
 
+def repair_dashes(row: dict) -> None:
+    """Restore the em dashes that FinQA turned into '2014' (its Unicode code) in empty table cells."""
+    row["table"] = [row["table"][0]] + [
+        [cells[0]] + ["-" if re.fullmatch(r"[$ ]*2014[ %]*", c) else c for c in cells[1:]] for cells in row["table"][1:]]
+
+
 def base_claim(row: dict, skipped: Counter) -> dict | None:
     """True claim plus every candidate false value, or None with the reason counted."""
     qa = row["qa"]
@@ -131,6 +137,7 @@ def main() -> None:
     items: dict[str, list[dict]] = defaultdict(list)
     corpus, seen = {}, set()
     for row in rows:
+        repair_dashes(row)
         if row["filename"] not in seen:
             seen.add(row["filename"])
             corpus.update({p["id"]: p for p in page_passages(row)})

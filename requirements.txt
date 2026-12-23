@@ -1,4 +1,13 @@
 numpy
 scipy
 scikit-learn
+pyyaml
+torch
+transformers==5.27.1
+peft==0.22.0
+bitsandbytes==0.51.0; platform_system == "Linux"
+accelerate
+tokenizers<1
+huggingface_hub
+onnxruntime
 pytest

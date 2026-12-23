@@ -6,3 +6,5 @@ data/processed/corpus.jsonl
 *.ckpt
 *.safetensors
 checkpoints/
+data/processed/corpus_vectors.npy
+*.pt

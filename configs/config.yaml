@@ -1,0 +1,22 @@
+seed: 0
+data:
+  top_k: 10            # retrieved passages shown to the verifier
+  train_gold: true     # add the gold evidence to the retrieved passages during training
+modernbert:
+  name: answerdotai/ModernBERT-base
+  kind: encoder
+  max_length: 1536
+  epochs: 3
+  lr: 3.0e-5
+  batch_size: 8
+  grad_accum: 2
+qwen:
+  name: Qwen/Qwen3-1.7B
+  kind: llm
+  max_length: 1536
+  epochs: 1
+  lr: 1.0e-4
+  batch_size: 4
+  grad_accum: 4
+  lora_rank: 16
+  load_in_4bit: true

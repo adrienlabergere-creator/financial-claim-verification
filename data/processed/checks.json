@@ -1,61 +1,61 @@
 {
   "shared_companies_pages_claims": 0,
   "claim_only_words_and_number_dev": {
+    "accuracy": 0.529,
+    "ci95": [
+      0.499,
+      0.559
+    ],
+    "recall_by_error": {
+      "wrong_direction": 0.5,
+      "wrong_formula": 0.566,
+      "wrong_line": 0.533,
+      "wrong_number": 0.493,
+      "wrong_period": 0.505
+    }
+  },
+  "claim_only_number_only_dev": {
     "accuracy": 0.524,
     "ci95": [
       0.494,
       0.555
     ],
     "recall_by_error": {
-      "wrong_direction": 0.509,
-      "wrong_formula": 0.579,
-      "wrong_line": 0.571,
-      "wrong_number": 0.479,
+      "wrong_direction": 0.491,
+      "wrong_formula": 0.645,
+      "wrong_line": 0.533,
+      "wrong_number": 0.466,
       "wrong_period": 0.515
     }
   },
-  "claim_only_number_only_dev": {
-    "accuracy": 0.546,
-    "ci95": [
-      0.515,
-      0.576
-    ],
-    "recall_by_error": {
-      "wrong_direction": 0.519,
-      "wrong_formula": 0.605,
-      "wrong_line": 0.486,
-      "wrong_number": 0.521,
-      "wrong_period": 0.573
-    }
-  },
   "claim_only_words_and_number_test": {
-    "accuracy": 0.527,
+    "accuracy": 0.535,
     "ci95": [
-      0.503,
-      0.552
+      0.51,
+      0.559
     ],
     "recall_by_error": {
-      "wrong_direction": 0.5,
-      "wrong_formula": 0.554,
-      "wrong_line": 0.574,
-      "wrong_number": 0.514,
-      "wrong_period": 0.549
+      "wrong_direction": 0.479,
+      "wrong_formula": 0.635,
+      "wrong_line": 0.565,
+      "wrong_number": 0.578,
+      "wrong_period": 0.541
     }
   },
   "claim_only_number_only_test": {
-    "accuracy": 0.519,
+    "accuracy": 0.517,
     "ci95": [
-      0.494,
-      0.543
+      0.492,
+      0.541
     ],
     "recall_by_error": {
-      "wrong_direction": 0.493,
-      "wrong_formula": 0.459,
-      "wrong_line": 0.521,
-      "wrong_number": 0.445,
-      "wrong_period": 0.478
+      "wrong_direction": 0.471,
+      "wrong_formula": 0.541,
+      "wrong_line": 0.511,
+      "wrong_number": 0.498,
+      "wrong_period": 0.503
     }
   },
   "number_printed_on_page_SUPPORTED": 0.035,
-  "number_printed_on_page_REFUTED": 0.036
+  "number_printed_on_page_REFUTED": 0.032
 }
