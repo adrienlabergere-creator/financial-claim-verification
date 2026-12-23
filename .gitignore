@@ -10,3 +10,4 @@ data/processed/corpus_vectors.npy
 *.pt
 data/raw/findver
 data/processed/corpus_findver.jsonl
+checkpoints/

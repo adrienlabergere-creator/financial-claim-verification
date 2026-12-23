@@ -10,4 +10,6 @@ accelerate
 tokenizers<1
 huggingface_hub
 onnxruntime
+pandas
+streamlit
 pytest
