@@ -1,0 +1,61 @@
+{
+  "shared_companies_pages_claims": 0,
+  "claim_only_words_and_number_dev": {
+    "accuracy": 0.524,
+    "ci95": [
+      0.494,
+      0.555
+    ],
+    "recall_by_error": {
+      "wrong_direction": 0.509,
+      "wrong_formula": 0.579,
+      "wrong_line": 0.571,
+      "wrong_number": 0.479,
+      "wrong_period": 0.515
+    }
+  },
+  "claim_only_number_only_dev": {
+    "accuracy": 0.546,
+    "ci95": [
+      0.515,
+      0.576
+    ],
+    "recall_by_error": {
+      "wrong_direction": 0.519,
+      "wrong_formula": 0.605,
+      "wrong_line": 0.486,
+      "wrong_number": 0.521,
+      "wrong_period": 0.573
+    }
+  },
+  "claim_only_words_and_number_test": {
+    "accuracy": 0.527,
+    "ci95": [
+      0.503,
+      0.552
+    ],
+    "recall_by_error": {
+      "wrong_direction": 0.5,
+      "wrong_formula": 0.554,
+      "wrong_line": 0.574,
+      "wrong_number": 0.514,
+      "wrong_period": 0.549
+    }
+  },
+  "claim_only_number_only_test": {
+    "accuracy": 0.519,
+    "ci95": [
+      0.494,
+      0.543
+    ],
+    "recall_by_error": {
+      "wrong_direction": 0.493,
+      "wrong_formula": 0.459,
+      "wrong_line": 0.521,
+      "wrong_number": 0.445,
+      "wrong_period": 0.478
+    }
+  },
+  "number_printed_on_page_SUPPORTED": 0.035,
+  "number_printed_on_page_REFUTED": 0.036
+}

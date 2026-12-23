@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.venv/
+data/raw/*.json
+data/processed/corpus.jsonl
+*.ckpt
+*.safetensors
+checkpoints/

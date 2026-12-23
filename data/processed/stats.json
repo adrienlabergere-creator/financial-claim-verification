@@ -1,0 +1,56 @@
+{
+  "finqa_questions": 8281,
+  "skipped": {
+    "answer disagrees with its program": 719,
+    "question form not supported": 1433,
+    "program not arithmetic": 268,
+    "no credible false value": 147,
+    "annotation mistake detected": 83,
+    "ambiguous sign": 99
+  },
+  "splits": {
+    "train": {
+      "claims": 8322,
+      "companies": 72,
+      "pages": 1857,
+      "errors": {
+        "wrong_number": 1096,
+        "wrong_line": 926,
+        "wrong_formula": 392,
+        "wrong_period": 914,
+        "wrong_direction": 833
+      },
+      "multi_evidence_share": 0.529
+    },
+    "dev": {
+      "claims": 1072,
+      "companies": 29,
+      "pages": 239,
+      "errors": {
+        "wrong_line": 105,
+        "wrong_period": 103,
+        "wrong_number": 146,
+        "wrong_formula": 76,
+        "wrong_direction": 106
+      },
+      "multi_evidence_share": 0.442
+    },
+    "test": {
+      "claims": 1612,
+      "companies": 35,
+      "pages": 381,
+      "errors": {
+        "wrong_line": 188,
+        "wrong_direction": 140,
+        "wrong_formula": 74,
+        "wrong_number": 220,
+        "wrong_period": 184
+      },
+      "multi_evidence_share": 0.504
+    }
+  },
+  "corpus": {
+    "passages": 77990,
+    "pages": 2789
+  }
+}
