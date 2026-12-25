@@ -131,6 +131,8 @@ Then open http://localhost:8501. The demo checks one claim or a file of claims. 
 
 ![The demo](results/figures/demo.png)
 
+**Online version**: free hosting has too little memory for the model, so `online/app.py` shows the saved answers of the final system on the 1,612 test claims, with the same interface. `python -m src.export_online` prepares its data.
+
 ## Docker
 
 ```bash
@@ -144,6 +146,7 @@ The image downloads the models during the build, so the demo then runs without i
 
 ```
 ├── app.py                      Streamlit demo
+├── online/                     light version of the demo for free hosting
 ├── configs/                    settings, demo examples
 ├── data/
 │   ├── raw/                    downloaded files (not in git)
@@ -164,6 +167,7 @@ The image downloads the models during the build, so the demo then runs without i
 │   ├── candidates.py           several calculations and the decision rule
 │   ├── evaluation.py           metrics and statistical tests
 │   ├── analysis.py             tables, error categories, figures
+│   ├── display.py              display shared by the two demos
 │   └── inference.py            full pipeline used by the demo
 ├── notebooks/                  exploration, analysis, training on Colab
 ├── checkpoints/                trained adapters of the main model
