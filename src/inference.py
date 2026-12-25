@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -13,6 +13,7 @@ import torch
 from models.utils import size_in_mb
 from src.calculator import agreement, check
 from src.dense import DenseEncoder
+from src.evaluation import reliability
 from src.preprocessing import PROCESSED, Example, load_jsonl
 from src.programs import execute, parse_program
 from src.run_retrieval import Fusion
@@ -40,7 +41,8 @@ class Settings:
     page_weight: float = 0.25
     beams: int = 5
     share: float = 0.2
-    threshold: float = 0.3
+    reliability: dict = field(default_factory=lambda: {"supported": [0.0, 1.0], "refuted": [0.0, 1.0]})
+    threshold: float = 0.7
 
 
 @dataclass(frozen=True)
@@ -69,12 +71,15 @@ def explain(program: str) -> list[str]:
     except (ValueError, ZeroDivisionError, IndexError, OverflowError):
         return []
 
+    def number(value: float) -> str:
+        return f"{value:,.0f}" if abs(value) >= 1e5 else f"{value:,.6g}"
+
     def show(argument: str) -> str:
         if argument.startswith("#"):
-            return f"{values[int(argument[1:])]:,.4g}"
+            return number(values[int(argument[1:])])
         return argument.replace("const_m", "-").replace("const_", "")
 
-    return [f"{show(a)} {symbols[op]} {show(b)} = {v:,.6g}" for (op, a, b), v in zip(steps, values)]
+    return [f"{show(a)} {symbols[op]} {show(b)} = {number(v)}" for (op, a, b), v in zip(steps, values)]
 
 
 def validate(text: str, companies: list[str]) -> str:
@@ -112,12 +117,13 @@ class ClaimVerifier:
         if missing:
             raise ValueError(f"{len(missing)} weights do not match the model")
         self.model.model.load_state_dict(weights, strict=False)
+        self.model.model = self.model.model.merge_and_unload()  # faster than applying the adapters at each step
         if torch.cuda.is_available():
             self.model.cuda()
         self.size_mb = size_in_mb(self.model)
 
     def check(self, text: str) -> Verdict:
-        """Verify one claim; the system abstains when the calculations behind the verdict are too unlikely."""
+        """Verify one claim; the system abstains when the verdict has too little chance of being right."""
         s, claim = self.settings, validate(text, self.companies)
         start = time.perf_counter()
         signals = self.fusion.signals([{"claim": claim}], self.encoder.encode([claim], is_query=True))
@@ -131,7 +137,7 @@ class ClaimVerifier:
         checked = [(program, p, check(claim, program)) for program, p in found]
         behind = [c for c in checked if c[2].supported is not None and c[2].supported == supported]
         program, _, result = behind[0] if behind else checked[0]
-        confidence = sum(p for _, p, _ in behind)
+        confidence = float(reliability(np.array(sum(p for _, p, _ in behind)), np.array(supported), s.reliability))
         unsure = share is None or confidence < s.threshold
         label = "UNSURE" if unsure else "SUPPORTED" if supported else "REFUTED"
         candidates = [{"steps": explain(x), "probability": p, "computed": r.computed, "confirms": r.supported}

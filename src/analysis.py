@@ -19,8 +19,8 @@ from scipy.special import softmax
 
 from src.calculator import agreement, canonical_program, check
 from src.candidates import accuracy, best_share, decide
-from src.evaluation import (coverage_at_risk, expected_calibration_error, fit_temperature, holm, macro_f1, mcnemar,
-                            paired_bootstrap)
+from src.evaluation import (coverage_at_risk, expected_calibration_error, fit_reliability, fit_temperature, holm, macro_f1,
+                            mcnemar, paired_bootstrap, reliability)
 from src.preprocessing import PROCESSED, load_jsonl
 from src.programs import execute, parse_program
 
@@ -96,7 +96,9 @@ def analyse_candidates(folder: Path) -> tuple[dict, dict[str, dict]]:
     settings = {k: v for k, v in table["dev"].items() if k.endswith("units")}
     chosen = max(settings, key=lambda k: settings[k]["several"])
     passages, share, runs = int(chosen.split()[0]), settings[chosen]["share"], {}
-    table["chosen"] = {"passages": passages, "share": share}
+    dev = final_run(load_candidates(folder, "dev", "retrieved", passages), share, "dev")
+    curves = fit_reliability(dev["confidence"], dev["predictions"] == 1, dev["predictions"] == dev["labels"])
+    table["chosen"] = {"passages": passages, "share": share, "reliability": curves}
     for k in (5, 10, 20):
         for units in (False, True):
             rows = load_candidates(folder, "test", "retrieved", k, units)
@@ -106,7 +108,9 @@ def analyse_candidates(folder: Path) -> tuple[dict, dict[str, dict]]:
     for split, mode, k in (("dev", "retrieved", passages), ("test", "retrieved", passages), ("test", "gold", 10)):
         rows = load_candidates(folder, split, mode, k)
         if rows is not None:
-            runs[f"{split}_{mode}"] = final_run(rows, share, split)
+            run = final_run(rows, share, split)
+            run["confidence"] = reliability(run["confidence"], run["predictions"] == 1, curves)
+            runs[f"{split}_{mode}"] = run
     return table, runs
 
 

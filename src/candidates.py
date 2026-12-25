@@ -63,6 +63,8 @@ def main() -> None:
     if torch.cuda.is_available() and not cfg["load_in_4bit"]:
         model.cuda()
     model.model.load_state_dict(torch.load(run / "best.pt", map_location="cpu"), strict=False)
+    if not cfg["load_in_4bit"]:
+        model.model = model.model.merge_and_unload()  # faster than applying the adapters at each step
 
     def write(split: str, mode: str, passages: int) -> list[dict]:
         """Candidates of a split, or those already saved."""

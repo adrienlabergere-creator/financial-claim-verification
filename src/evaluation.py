@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
-from scipy.optimize import minimize_scalar
+from scipy.optimize import minimize, minimize_scalar
 from scipy.special import log_softmax, softmax
 from scipy.stats import binomtest
 
@@ -71,3 +71,27 @@ def coverage_at_risk(confidence: np.ndarray, correct: np.ndarray, risk: float = 
     errors = np.cumsum(~correct[np.argsort(-confidence, kind="stable")])
     allowed = np.nonzero(errors / np.arange(1, len(errors) + 1) <= risk)[0]
     return float((allowed[-1] + 1) / len(errors)) if len(allowed) else 0.0
+
+
+def fit_reliability(confidence: np.ndarray, supported: np.ndarray, correct: np.ndarray) -> dict[str, list[float]]:
+    """Logistic curve, for each verdict, from the probability of its calculations to the chance that it is right.
+
+    The two verdicts need their own curve: a calculation that confirms a claim is rarely wrong, whatever
+    its probability, while an unlikely calculation that contradicts it proves little.
+    """
+    curves = {}
+    for name, chosen in (("supported", supported), ("refuted", ~supported)):
+        x, y = confidence[chosen], correct[chosen]
+
+        def loss(w: np.ndarray) -> float:
+            z = w[0] + w[1] * x
+            return float(np.mean(np.logaddexp(0, np.where(y, -z, z))) + 1e-3 * w[1] ** 2)
+        curves[name] = [round(float(v), 4) for v in minimize(loss, np.zeros(2)).x]
+    return curves
+
+
+def reliability(confidence: np.ndarray, supported: np.ndarray, curves: dict[str, list[float]]) -> np.ndarray:
+    """Estimated chance that each verdict is right."""
+    a = np.where(supported, curves["supported"][0], curves["refuted"][0])
+    b = np.where(supported, curves["supported"][1], curves["refuted"][1])
+    return 1 / (1 + np.exp(-(a + b * confidence)))

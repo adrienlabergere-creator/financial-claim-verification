@@ -17,7 +17,7 @@ ROOT = Path(__file__).parent
 COLOURS = {"SUPPORTED": "#1a7f4b", "REFUTED": "#b3372f", "UNSURE": "#8a6d1d"}
 SENTENCES = {"SUPPORTED": "The calculation confirms the claimed number.",
              "REFUTED": "The calculation gives another number than the claim.",
-             "UNSURE": "The model is not sure of its calculation. A person should check."}
+             "UNSURE": "The model is not sure enough. A person should check."}
 EXAMPLES = json.loads((ROOT / "configs" / "examples.json").read_text())
 
 
@@ -52,7 +52,7 @@ def show(verdict: Verdict) -> None:
                 f"font-size:1.7rem;font-weight:700'>{verdict.label.capitalize()}</span><br>{SENTENCES[verdict.label]}</div>",
                 unsafe_allow_html=True)
     left, right = st.columns(2)
-    left.metric("Confidence", f"{verdict.confidence:.0%}")
+    left.metric("Confidence", f"{verdict.confidence:.0%}", help="Estimated chance that this verdict is right")
     right.metric("Time", f"{(verdict.retrieval_ms + verdict.verification_ms) / 1000:.1f} s",
                  help=f"Retrieval {verdict.retrieval_ms:.0f} ms, verification {verdict.verification_ms:.0f} ms")
     st.subheader("Calculation")

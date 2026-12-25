@@ -85,3 +85,13 @@ def test_model_size_helpers() -> None:
     assert count_parameters(layer) == 55 and count_parameters(layer, trainable_only=True) == 50
     assert size_in_mb(layer) == pytest.approx(55 * 4 / 1e6)
     assert list(trained_weights(layer)) == ["weight"]
+
+
+def test_reliability_follows_the_success_rate_of_each_verdict() -> None:
+    """Confirmed claims are always right here, refuted ones only when the calculation is likely."""
+    from src.evaluation import fit_reliability, reliability
+    p = np.tile([0.1, 0.9], 100)
+    supported = np.repeat([True, False], 100)
+    curves = fit_reliability(p, supported, supported | (p > 0.5))
+    out = reliability(np.array([0.1, 0.1, 0.9]), np.array([True, False, False]), curves)
+    assert out[0] > 0.9 and out[1] < 0.3 and out[2] > 0.7

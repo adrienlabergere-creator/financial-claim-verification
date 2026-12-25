@@ -1,0 +1,17 @@
+{
+  "top_k": 20,
+  "max_length": 2560,
+  "beams": 5,
+  "share": 0.08,
+  "reliability": {
+    "supported": [
+      1.6672,
+      2.9892
+    ],
+    "refuted": [
+      -0.1449,
+      2.476
+    ]
+  },
+  "threshold": 0.7
+}
