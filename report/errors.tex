@@ -1,0 +1,46 @@
+We looked at every error of the calculator verifier on the 1{,}612 test claims, first with a program that sorts them, then by reading a sample of each category.
+
+\subsection{A first diagnosis}
+The first version of the system, with one calculation and ten passages, made \FirstErrors{} errors. They had one thing in common: \FirstRejected{} of them were \emph{true} claims rejected by mistake. The system accepted only \FirstTrue\% of the true claims but refuted \FirstFalse\% of the false ones. The reason is mechanical. Whatever goes wrong, a missing passage, a wrong row or a wrong unit, the result differs from the claimed number and the answer is ``refuted''. A mistake almost never confirms a claim.
+
+This observation led to the three changes of Table~\ref{tab:ablation}. Some errors were not errors of the model: it computed 14 where the claim said 14{,}000{,}000, because the report is in millions. Accepting differences of unit corrects them. In others the evidence was missing, which suggested more passages. In the rest the right calculation was often the second or third choice of the model, which suggested several calculations.
+
+\subsection{The errors that remain}
+\begin{figure}[t]\centering
+\includegraphics[width=.72\linewidth]{results/figures/errors_final_retrieved.png}
+\caption{Causes of the \FinalErrors{} errors of the final system on the test set.}\label{fig:errors}
+\end{figure}
+Figure~\ref{fig:errors} gives the cause of the \FinalErrors{} errors of the final system. A program gives one cause to each error.
+\begin{itemize}
+\item \textbf{Evidence not retrieved} (\EMissing). At least one gold passage is not among the \FinalPassages{} passages shown. The model then uses a similar row.
+\item \textbf{Wrong values picked} (\EValues). All the evidence is there, but the program takes other numbers.
+\item \textbf{Right values, wrong order or base} (\EOrder). The model subtracts in the wrong direction, or divides the whole by the part.
+\item \textbf{Right values, wrong operation} (\EOperation, with one program that cannot be executed).
+\item \textbf{Right calculation found, judged unlikely} (\EUnlikely). It is among the five candidates, but its share is below $\tau$.
+\item \textbf{Correct calculation, or label problem} (\ESame).
+\end{itemize}
+
+\begin{table}[t]\centering\small
+\caption{Accuracy (\%) by kind of claim on the test set, for the first and the final version.}\label{tab:groups}
+\input{table_groups}
+\end{table}
+
+\textbf{Which claims are hard?} Table~\ref{tab:groups} compares groups of claims. \GroupText{}
+
+\subsection{Reading the errors}
+Table~\ref{tab:examples} shows typical cases. Four patterns come back.
+
+\textbf{Several rows have the same name.} Annual reports repeat names such as ``operating income'' or ``total'' for the group and for each division. The passage gives the company and the year but not the title of the table, so the model cannot always tell the rows apart.
+
+\textbf{The missing denominator.} For a share, the numerator is named in the claim but the total is not. The search finds the first and misses the second. The model then divides by another number: for State Street in 2011 it computes $1145/1801$ instead of $1145/2873$.
+
+\textbf{Ambiguous wording.} ``The difference between A and B'' does not say which one comes first. The original annotators did not agree with each other either: both directions occur in the data.
+
+\textbf{Wrong labels.} Some reference calculations are wrong. A claim says that the relative percentages of Altria changed by 1.2\% when the reference is a difference in points. Such errors come from the source data, and the system is right to refuse some of these claims.
+
+\begin{table}[t]\centering\footnotesize
+\caption{Examples of errors of the final system.}\label{tab:examples}
+\input{table_examples}
+\end{table}
+
+\textbf{False claims that are accepted.} Several calculations have a price: \FinalAccepted{} false claims are now accepted, against \FirstAccepted{} before. \AcceptedText{}

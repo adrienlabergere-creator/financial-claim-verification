@@ -199,8 +199,8 @@ def figures(tables: dict, runs: dict, errors: dict, out: Path) -> None:
     names = [n for n in NAMES if "test_retrieved" in tables.get(n, {})]
     fig, ax = plt.subplots(figsize=(6.4, 0.5 * len(names) + 1.2))
     for k, (mode, colour) in enumerate((("test_gold", "#9bb8d3"), ("test_retrieved", "#1f4e79"))):
-        values = [100 * tables[n].get(mode, {}).get("accuracy", 0) for n in names]
-        bars = ax.barh(np.arange(len(names)) + 0.2 - 0.4 * k, values, 0.38, color=colour,
+        place = np.array([(i + 0.2 - 0.4 * k, 100 * tables[n][mode]["accuracy"]) for i, n in enumerate(names) if mode in tables[n]])
+        bars = ax.barh(place[:, 0], place[:, 1], 0.38, color=colour,
                        label="Gold evidence" if k == 0 else "Retrieved evidence")
         ax.bar_label(bars, fmt="%.1f", padding=2, fontsize=8)
     ax.axvline(50, color="#777777", lw=1, ls="--")

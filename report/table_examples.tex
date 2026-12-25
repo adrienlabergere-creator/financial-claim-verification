@@ -1,0 +1,10 @@
+\begin{tabularx}{\linewidth}{>{\raggedright}p{2.1cm}X>{\raggedright}p{3.9cm}>{\raggedright\arraybackslash}p{3.9cm}}\toprule
+Cause & Claim & Calculation of the model & Reference\\\midrule
+Evidence not retrieved & PNC 2012: ``for 2011 and 2012, the average commercial mortgage recourse obligations in millions were 45'' (true) & \prog{add(772, 843), divide(\#0, const\_2)} & \prog{add(43, 47), divide(\#0, const\_2)}\\
+Wrong values & State Street 2011: ``the approximate total number of workforce before the restructuring program is 28,000'' (true) & \prog{divide(190, 5\%)} & \prog{divide(1400, 5\%)}\\
+Wrong order & PNC 2018: ``the reduction in average price per share [\dots] was 14.36'' (true) & \prog{subtract(119.43, 133.79)} & \prog{subtract(133.79, 119.43)}\\
+Wrong operation & Aptiv 2013: ``the increase in the dividend in total for the year of 2014 is 0.32'' (true) & \prog{subtract(0.25, 0.17)} & \prog{subtract(0.25, 0.17), multiply(\#0, const\_4)}\\
+Judged unlikely & Aon 2011: ``the percent of the increase in the revenue from 2010 to 2011 was 6.1\%'' (true) & \prog{subtract(4501, 2111), divide(\#0, 2111)} & \prog{subtract(6817, 6423), divide(\#0, 6423)}\\
+False claim accepted & PNC 2008: ``between 2008 and 2007, the change in net interest income in millions was $-908$'' (false) & \prog{subtract(2915, 3823)} & \prog{subtract(3823, 2915)}\\
+\bottomrule
+\end{tabularx}

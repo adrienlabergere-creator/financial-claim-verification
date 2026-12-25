@@ -1,0 +1,392 @@
+{
+  "tables": {
+    "calculator_retrieved_s0": {
+      "dev_gold": {
+        "n": 1072,
+        "accuracy": 0.9132,
+        "macro_f1": 0.9126,
+        "coverage_at_5pct_risk": 0.7407,
+        "coverage_at_10pct_risk": 1.0
+      },
+      "dev_retrieved": {
+        "n": 1072,
+        "accuracy": 0.7854,
+        "macro_f1": 0.7758,
+        "coverage_at_5pct_risk": 0.3377,
+        "coverage_at_10pct_risk": 0.5709
+      },
+      "test_gold": {
+        "n": 1612,
+        "accuracy": 0.8939,
+        "macro_f1": 0.893,
+        "coverage_at_5pct_risk": 0.7469,
+        "coverage_at_10pct_risk": 0.9839
+      },
+      "test_retrieved": {
+        "n": 1612,
+        "accuracy": 0.7804,
+        "macro_f1": 0.7712,
+        "coverage_at_5pct_risk": 0.3052,
+        "coverage_at_10pct_risk": 0.5465
+      }
+    },
+    "claim_only": {
+      "dev_retrieved": {
+        "n": 1072,
+        "accuracy": 0.5364,
+        "macro_f1": 0.5363,
+        "coverage_at_5pct_risk": 0.0047,
+        "coverage_at_10pct_risk": 0.0047,
+        "temperature": 0.05,
+        "ece_before": 0.0353,
+        "ece_after": 0.0139
+      },
+      "test_retrieved": {
+        "n": 1612,
+        "accuracy": 0.5248,
+        "macro_f1": 0.5245,
+        "coverage_at_5pct_risk": 0.0068,
+        "coverage_at_10pct_risk": 0.013,
+        "temperature": 0.05,
+        "ece_before": 0.0237,
+        "ece_after": 0.0084
+      }
+    },
+    "number_search": {
+      "dev_gold": {
+        "n": 1072,
+        "accuracy": 0.6315,
+        "macro_f1": 0.6214,
+        "coverage_at_5pct_risk": 0.0028,
+        "coverage_at_10pct_risk": 0.0028,
+        "temperature": 1.856,
+        "ece_before": 0.0995,
+        "ece_after": 0.0
+      },
+      "dev_retrieved": {
+        "n": 1072,
+        "accuracy": 0.5681,
+        "macro_f1": 0.567,
+        "coverage_at_5pct_risk": 0.0009,
+        "coverage_at_10pct_risk": 0.0009,
+        "temperature": 3.648,
+        "ece_before": 0.163,
+        "ece_after": 0.0
+      },
+      "test_gold": {
+        "n": 1612,
+        "accuracy": 0.6507,
+        "macro_f1": 0.645,
+        "coverage_at_5pct_risk": 0.0019,
+        "coverage_at_10pct_risk": 0.0019,
+        "temperature": 1.856,
+        "ece_before": 0.0803,
+        "ece_after": 0.0192
+      },
+      "test_retrieved": {
+        "n": 1612,
+        "accuracy": 0.5713,
+        "macro_f1": 0.5706,
+        "coverage_at_5pct_risk": 0.0006,
+        "coverage_at_10pct_risk": 0.0006,
+        "temperature": 3.648,
+        "ece_before": 0.1597,
+        "ece_after": 0.0032
+      }
+    },
+    "final": {
+      "dev_retrieved": {
+        "n": 1072,
+        "accuracy": 0.8675,
+        "macro_f1": 0.8663,
+        "coverage_at_5pct_risk": 0.6558,
+        "coverage_at_10pct_risk": 0.8918
+      },
+      "test_retrieved": {
+        "n": 1612,
+        "accuracy": 0.8505,
+        "macro_f1": 0.8486,
+        "coverage_at_5pct_risk": 0.5161,
+        "coverage_at_10pct_risk": 0.822
+      }
+    }
+  },
+  "best_on_dev": "final",
+  "comparisons": [
+    {
+      "a": "final",
+      "b": "calculator_retrieved_s0",
+      "gap": 0.0701,
+      "ci95": [
+        0.054,
+        0.0862
+      ],
+      "only_a": 143,
+      "only_b": 30,
+      "p": 7.600993445594596e-19,
+      "p_holm": 7.600993445594596e-19
+    },
+    {
+      "a": "final",
+      "b": "claim_only",
+      "gap": 0.3257,
+      "ci95": [
+        0.3021,
+        0.3518
+      ],
+      "only_a": 649,
+      "only_b": 124,
+      "p": 1.3184342431797868e-86,
+      "p_holm": 2.6368684863595736e-86
+    },
+    {
+      "a": "final",
+      "b": "number_search",
+      "gap": 0.2792,
+      "ci95": [
+        0.2444,
+        0.3139
+      ],
+      "only_a": 516,
+      "only_b": 66,
+      "p": 1.7598621426903183e-87,
+      "p_holm": 5.279586428070955e-87
+    }
+  ],
+  "candidates": {
+    "dev": {
+      "10": {
+        "one": 0.7799,
+        "several": 0.8414,
+        "share": 0.1
+      },
+      "10 units": {
+        "one": 0.792,
+        "several": 0.847,
+        "share": 0.1
+      },
+      "20": {
+        "one": 0.7901,
+        "several": 0.8629,
+        "share": 0.04
+      },
+      "20 units": {
+        "one": 0.8032,
+        "several": 0.8675,
+        "share": 0.08
+      }
+    },
+    "test": {
+      "20": {
+        "one": 0.7934,
+        "several": 0.8468
+      },
+      "20 units": {
+        "one": 0.7971,
+        "several": 0.8505
+      }
+    },
+    "chosen": {
+      "passages": 20,
+      "share": 0.08,
+      "reliability": {
+        "supported": [
+          1.6672,
+          2.9892
+        ],
+        "refuted": [
+          -0.1449,
+          2.476
+        ]
+      }
+    }
+  },
+  "errors": {
+    "calculator_retrieved_s0_gold": {
+      "n": 171,
+      "categories": {
+        "missing_evidence": 0,
+        "invalid_calculation": 3,
+        "wrong_values": 122,
+        "wrong_order": 36,
+        "wrong_operation": 8,
+        "unlikely": 0,
+        "same_result": 2
+      },
+      "by_group": {
+        "error type: none (true claim)": {
+          "n": 806,
+          "accuracy": 0.8027
+        },
+        "error type: wrong_direction": {
+          "n": 140,
+          "accuracy": 0.9429
+        },
+        "error type: wrong_formula": {
+          "n": 74,
+          "accuracy": 1.0
+        },
+        "error type: wrong_line": {
+          "n": 186,
+          "accuracy": 0.9839
+        },
+        "error type: wrong_number": {
+          "n": 223,
+          "accuracy": 0.9955
+        },
+        "error type: wrong_period": {
+          "n": 183,
+          "accuracy": 1.0
+        },
+        "evidence passages: 1": {
+          "n": 800,
+          "accuracy": 0.93
+        },
+        "evidence passages: 2": {
+          "n": 660,
+          "accuracy": 0.8833
+        },
+        "evidence passages: 3+": {
+          "n": 152,
+          "accuracy": 0.75
+        },
+        "steps: 1": {
+          "n": 956,
+          "accuracy": 0.8964
+        },
+        "steps: 2": {
+          "n": 568,
+          "accuracy": 0.9137
+        },
+        "steps: 3+": {
+          "n": 88,
+          "accuracy": 0.7386
+        }
+      }
+    },
+    "calculator_retrieved_s0_retrieved": {
+      "n": 354,
+      "categories": {
+        "missing_evidence": 170,
+        "invalid_calculation": 1,
+        "wrong_values": 150,
+        "wrong_order": 28,
+        "wrong_operation": 3,
+        "unlikely": 0,
+        "same_result": 2
+      },
+      "by_group": {
+        "error type: none (true claim)": {
+          "n": 806,
+          "accuracy": 0.5794
+        },
+        "error type: wrong_direction": {
+          "n": 140,
+          "accuracy": 0.9429
+        },
+        "error type: wrong_formula": {
+          "n": 74,
+          "accuracy": 0.9865
+        },
+        "error type: wrong_line": {
+          "n": 186,
+          "accuracy": 0.9839
+        },
+        "error type: wrong_number": {
+          "n": 223,
+          "accuracy": 0.9865
+        },
+        "error type: wrong_period": {
+          "n": 183,
+          "accuracy": 1.0
+        },
+        "evidence passages: 1": {
+          "n": 800,
+          "accuracy": 0.8375
+        },
+        "evidence passages: 2": {
+          "n": 660,
+          "accuracy": 0.7394
+        },
+        "evidence passages: 3+": {
+          "n": 152,
+          "accuracy": 0.6579
+        },
+        "steps: 1": {
+          "n": 956,
+          "accuracy": 0.7678
+        },
+        "steps: 2": {
+          "n": 568,
+          "accuracy": 0.8169
+        },
+        "steps: 3+": {
+          "n": 88,
+          "accuracy": 0.6818
+        }
+      }
+    },
+    "final_retrieved": {
+      "n": 241,
+      "categories": {
+        "missing_evidence": 96,
+        "invalid_calculation": 1,
+        "wrong_values": 87,
+        "wrong_order": 20,
+        "wrong_operation": 3,
+        "unlikely": 32,
+        "same_result": 2
+      },
+      "by_group": {
+        "error type: none (true claim)": {
+          "n": 806,
+          "accuracy": 0.7395
+        },
+        "error type: wrong_direction": {
+          "n": 140,
+          "accuracy": 0.85
+        },
+        "error type: wrong_formula": {
+          "n": 74,
+          "accuracy": 0.9865
+        },
+        "error type: wrong_line": {
+          "n": 186,
+          "accuracy": 0.9731
+        },
+        "error type: wrong_number": {
+          "n": 223,
+          "accuracy": 0.9865
+        },
+        "error type: wrong_period": {
+          "n": 183,
+          "accuracy": 0.9945
+        },
+        "evidence passages: 1": {
+          "n": 800,
+          "accuracy": 0.8975
+        },
+        "evidence passages: 2": {
+          "n": 660,
+          "accuracy": 0.8212
+        },
+        "evidence passages: 3+": {
+          "n": 152,
+          "accuracy": 0.7303
+        },
+        "steps: 1": {
+          "n": 956,
+          "accuracy": 0.8431
+        },
+        "steps: 2": {
+          "n": 568,
+          "accuracy": 0.8838
+        },
+        "steps: 3+": {
+          "n": 88,
+          "accuracy": 0.7159
+        }
+      }
+    }
+  }
+}

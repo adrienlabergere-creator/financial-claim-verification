@@ -1,0 +1,16 @@
+All neural models read the same ten passages. During training only, missing gold passages replace the last retrieved ones and the order is shuffled, so that the evidence is always present among distractors. At test time nothing is added, and the final system reads twenty passages. Table~\ref{tab:hyper} lists the settings. We train the Qwen models with AdamW, a linear warm-up and decay, gradient clipping and 16 examples per step, on one NVIDIA L4 GPU with 24~GB. ModernBERT keeps the epoch with the best dev accuracy.
+
+\begin{table}[h]\centering\small
+\caption{Settings. Those of the upper part were searched on the dev set; those of the lower part are standard values.}\label{tab:hyper}
+\begin{tabular}{llr}\toprule
+Part & Values tried on dev & Kept\\\midrule
+BM25 $k_1$, $b$ & $5\times4$ grid & 0.6, 1.0\\
+Retrieval weights $w$, $g$ & $11\times5$ grid & 0.6, 0.25\\
+Claim-only $C$ & 0.01, 0.1, 1, 10 & 0.01\\
+Number search: passages, same passage only & $5\times2$ grid & 3, no\\\midrule
+ModernBERT: learning rate, epochs & & $3\cdot10^{-5}$, 3\\
+Qwen3: learning rate, epochs, LoRA rank & & $10^{-4}$, 1, 16\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Implementation.} Python with PyTorch, \texttt{transformers} and \texttt{peft}. Unit tests cover the claim rules, the execution of programs, retrieval, metrics and the demo.

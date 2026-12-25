@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrr}\toprule
+ & Dev & Test & Test, gold & F1 & Cov.@10\%\\\midrule
+Claim only (logistic regression) & 53.6 & 52.5 & -- & 52.4 & --\\
+Number search (no model) & 56.8 & 57.1 & 65.1 & 57.1 & --\\
+\midrule
+ModernBERT, True/False & 50.0 & 49.9 & 49.9 & -- & --\\
+Qwen3 zero-shot, True/False & 50.0 & 50.4 & 50.1 & -- & --\\
+\midrule
+Qwen3 fine-tuned + calculator & 78.5 & 78.0 & 89.4 & 77.1 & 54.6\\
+\quad + 5 calculations, 20 passages & \textbf{86.8} & \textbf{85.0} & -- & \textbf{84.9} & \textbf{82.2}\\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,graphicx,booktabs,array,tabularx,xcolor,enumitem,caption}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{nosep,leftmargin=1.4em}
+\newcommand{\prog}[1]{\texttt{\small #1}}
+\input{numbers}
+\title{\vspace{-1.2cm}\textbf{Do the Math: Verifying Numerical Claims\\in Annual Reports with a Small Language Model}}
+\author{Adrien Labergere\\\small BSc AIDAMS, ESSEC and CentraleSup\'elec\\
+\small NLP final project, Option 2: Fact Verification with Evidence Retrieval, applied to financial reports}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\section{Introduction}
+Financial news and investor presentations are full of numbers: ``operating income grew by 10.1\%'', ``57.5\% of the debt is due after five years''. Such claims are easy to get wrong and slow to check. A reader has to open an annual report, find the right table, pick the right line and the right years, and redo the calculation.
+
+Automatic fact verification usually has two stages: retrieve evidence, then decide whether the evidence supports the claim \citep{thorne2018fever,guo2022survey}. In most datasets the second stage is a question of language: does this sentence agree with that text? Numerical claims are different. In our data the claimed number is printed on the page for only 3\% of the claims, whether they are true or false. The answer has to be \emph{calculated}.
+
+We ask three questions:
+\begin{enumerate}
+\item[\textbf{Q1}] Can a small language model decide directly whether a numerical claim is true, when it is given the right evidence?
+\item[\textbf{Q2}] Does it help to let the model write the calculation and leave the arithmetic and the comparison to code?
+\item[\textbf{Q3}] What limits the full system: finding the evidence, or using it?
+\end{enumerate}
+We expected direct models to do better than chance but to struggle with several steps (Q1), the calculator to help most on such claims (Q2), and retrieval to cost more accuracy than reasoning (Q3). Section~\ref{sec:discussion} compares these expectations with the results. The order of the work matters here: we built the direct verifiers first, and designed the calculator verifier after seeing how they failed.
+
+\textbf{Contributions.} (i) A set of 11{,}004 paired true and false numerical claims on annual reports, with a corpus of 77{,}990 passages and checks against shortcuts. (ii) A verifier of 1.7 billion parameters that shows its calculation, so that a person can check the answer. (iii) A comparison of direct and calculator-based verification with the same model and the same evidence, and an analysis of every test error. The code, the claims and a demo are available.\footnote{\url{https://github.com/adrienlabergere-creator/financial-claim-verification}}
+
+\section{Related Work}
+\textbf{Fact verification.} FEVER \citep{thorne2018fever} made the retrieve-then-verify approach standard with 185{,}445 claims on Wikipedia. SciFact \citep{wadden2020scifact} applies it to scientific articles, FEVEROUS \citep{aly2021feverous} adds tables, and TabFact \citep{chen2020tabfact} checks statements against a single table. Guo et al.\ \citep{guo2022survey} survey the field. QuanTemp \citep{venktesh2024quantemp} studies real-world numerical claims and finds that they remain hard for current systems.
+
+\textbf{Finance.} FinQA \citep{chen2021finqa} contains questions on annual reports with the calculation of each answer. We use it as our source, but we change the task: the model receives a claim that may be false, and must find the evidence among all reports. The closest work is FinDVer \citep{zhao2024findver}, with 2{,}400 expert claims on long filings. It is an evaluation set for large models. We need a training set, and we focus on calculation.
+
+\textbf{Language models and arithmetic.} PAL \citep{gao2023pal} and Program of Thoughts \citep{chen2023pot} let a large model write code and run it, instead of calculating in the text. We apply the idea to verification, with a small fine-tuned model and a program language of four operations. Self-consistency \citep{wang2023selfconsistency} samples several answers and keeps the most frequent one. We also use several calculations, but we compare each of them with the claim instead of voting for one result.
+
+\textbf{Shortcuts.} Models can reach good scores by exploiting the wording of examples instead of the evidence \citep{gururangan2018artifacts}. Schuster et al.\ \citep{schuster2019debiasing} show that this happens with FEVER claims. Our paired design follows from this: both versions of a claim share their wording.
+
+\textbf{Components.} We use BM25 \citep{robertson2009bm25}, the \texttt{bge-small} encoder \citep{xiao2024cpack}, ModernBERT \citep{warner2024modernbert}, Qwen3 \citep{yang2025qwen3} and LoRA adapters \citep{hu2022lora}.
+
+\section{Methodology}
+\subsection{Dataset}
+\textbf{From questions to claims.} FinQA holds 8{,}281 questions with an answer, the evidence and a program such as \prog{subtract(1314, 1194), divide(\#0, 1194)}, where \prog{\#0} is the result of the first step. Rules turn a question and its answer into a sentence that starts with the company and the year, for example ``In Aon's 2011 annual report, the percent of the increase in the operating income from 2010 to 2011 was 10.1\%.''
+
+\textbf{False twins.} Each true claim gets a false version in which one thing changes. There are five types: \emph{wrong number} (a value of plausible size), \emph{wrong line} (the calculation is done on another row of the table), \emph{wrong period} (on other years), \emph{wrong direction} (increase instead of decrease) and \emph{wrong formula} (a usual mistake, such as dividing by the final value). The last four are mistakes that a person could make. The false value must differ visibly from the true one.
+
+\textbf{Filters.} We removed questions whose stored answer disagrees with their own program (719), unsupported question forms (1{,}433), programs that are not arithmetic (268), and cases with an ambiguous sign, a detected annotation mistake or no credible false value (330).
+
+\textbf{Splits.} Claims are split by company (Table~\ref{tab:data}), so a model cannot profit from having seen another report of the same company.
+
+\begin{table}[t]\centering\small
+\caption{The dataset. Half of the claims are true. The corpus has 77{,}990 passages from 2{,}789 pages.}\label{tab:data}
+\begin{tabular}{lrrrr}\toprule
+Split & Claims & Companies & Pages & Need 2+ passages\\\midrule
+Train & 8{,}320 & 72 & 1{,}857 & 53\%\\
+Dev & 1{,}072 & 29 & 239 & 44\%\\
+Test & 1{,}612 & 35 & 381 & 50\%\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Passages.} Every sentence and every table row is one passage, which starts with the company and the year. Rows are written as text: ``operating income | 2011: 1314; 2010: 1194''.
+
+\textbf{Checks.} No company, page or claim is shared between splits. A classifier that reads only the claim stays near chance (Table~\ref{tab:main}). In a manual reading of test claims, about 5\% of those labelled true looked wrong because of errors in the original annotations. No system can be expected to reach 100\%.
+
+\subsection{Retrieval}
+We wrote our own BM25 with an inverted index, and encoded all passages with \texttt{bge-small-en-v1.5}. For a claim $c$ and a passage $p$, the score is
+\begin{equation}
+s(c,p) = (1-w)\,\tilde{s}_{\text{BM25}}(c,p) + w\,\tilde{s}_{\text{dense}}(c,p) + g\,\tilde{s}_{\text{page}}(c,p),
+\end{equation}
+where $\tilde{s}$ is a score scaled to $[0,1]$. The page term is high when many good passages come from the same page: the row needed to complete a calculation often sits next to a row that matches the claim well. The ten best passages go to the verifier.
+
+\subsection{Verifiers}
+\textbf{Direct verifiers} read the claim and the passages and give a label. \emph{ModernBERT-base} (150 million parameters) has a two-class head. \emph{Qwen3-1.7B} compares the scores of the next tokens \texttt{True} and \texttt{False}, either as released (zero-shot) or after fine-tuning with LoRA.
+
+\textbf{Calculator verifier.} The same Qwen3-1.7B, with the same passages, writes the program that gives the \emph{true} value of the quantity. Python executes the program and compares the result $v$ with the claimed number $x$. The claim is supported when
+\begin{equation}
+|v-x| \le 0.51\cdot 10^{-d} + 0.005\,|v|,
+\end{equation}
+where $d$ is the number of decimals of $x$. The first term allows for rounding and the second for small differences in the reports. A program that cannot be executed counts as refuted. For a true claim and its false twin the training target is the same program, so the model never learns to guess the label, and we train on one claim of each pair (about 4{,}150 examples). With the reference programs, the comparison step decides 99.75\% of the test claims correctly: the rest of the errors come from the program.
+
+Results that differ only by the unit are accepted: a report in millions gives 14 where a claim says 14{,}000{,}000.
+
+\textbf{Several calculations.} With a single program, one mistake is enough to refute a true claim. We therefore also let the model propose its five most likely programs, with a beam search. Let $p_i$ be the probability of program $i$, the product of the probabilities of its tokens, and $m_i=1$ if its result confirms the claim. The claim is supported when
+\begin{equation}
+a(c)=\frac{\sum_i m_i\,p_i}{\sum_i p_i}\ \ge\ \tau ,
+\end{equation}
+where the sums run over the programs that can be executed. The share $\tau$ is chosen on dev. The idea rests on an asymmetry: a wrong calculation rarely gives the claimed number by chance, so even an unlikely program that does is strong evidence for the claim. The \emph{confidence} comes from the total probability of the programs that agree with the verdict. Since the two verdicts do not deserve the same trust, a logistic curve fitted on dev for each of them turns this probability into an estimated chance of being right. Below 70\% the demo answers ``Unsure''.
+
+\textbf{Baselines.} \emph{Claim only} is a logistic regression on TF-IDF features that never sees the evidence. \emph{Number search} understands nothing of the claim: it tries differences, ratios, relative changes and averages on every pair of numbers in the first passages, and says ``supported'' if one gives the claimed number.
+
+\subsection{Training}
+\input{training}
+
+\section{Experiments}
+\subsection{Protocol}
+All choices use the dev set; no setting was chosen on the test set. The main metric is accuracy, since the classes are balanced: a coin gets 50\%. We also report macro-F1 and, because a wrong answer costs more than no answer, the share of claims that can be answered with at most 10\% of errors. Systems are compared on the same claims with an exact McNemar test, with Holm's correction for several tests \citep{holm1979,mcnemar1947}. The 95\% intervals come from a paired bootstrap that resamples \emph{companies}, since claims about one company are not independent. Each verifier is tested with the retrieved passages, which is the real situation, and with the gold evidence, which removes retrieval errors.
+
+\subsection{Retrieval}
+\begin{table}[t]\centering\small
+\caption{Retrieval on the test set (\%). Recall is the share of the evidence passages found.}\label{tab:retrieval}
+\begin{tabular}{lrrrr}\toprule
+ & Recall@5 & Recall@10 & All evidence@10 & Right page@10\\\midrule
+BM25 & 63.2 & 70.9 & 60.1 & 97.6\\
+Dense & 70.8 & 78.3 & 66.7 & 98.8\\
+BM25 + dense & 71.4 & 79.5 & 68.8 & \textbf{98.9}\\
+BM25 + dense + page & \textbf{73.0} & \textbf{81.7} & \textbf{72.1} & 98.2\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:retrieval} compares four retrieval methods. The mix of BM25 and dense search finds more evidence than either alone, and the page term adds two points. The right page is almost always found. The difficulty is to pick the right rows on it: all the evidence is present for only 72\% of the claims.
+
+\subsection{Main results}
+\input{results}
+
+\section{Error Analysis}\label{sec:errors}
+\input{errors}
+
+\section{Discussion}\label{sec:discussion}
+\input{discussion}
+
+\section{Conclusion and Future Work}
+\input{conclusion}
+
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,2412 @@
+[
+ {
+  "id": "PNC/2014/page_161.pdf-1-T",
+  "claim": "In PNC's 2014 annual report, the dollar amount in millions for net reclassifications for the year ended december 31, 2014 due to the commercial portfolio was 193.44.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "multiply(93%, 3331)",
+  "expected": "multiply(208, 93%)",
+  "computed": 3097.8300000000004,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "HWM/2015/page_89.pdf-1-T",
+  "claim": "In Howmet's 2015 annual report, the number of dollars obtained with the sale of primary aluminum in 2015 was 5,031.9.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "multiply(2811, 2069)",
+  "expected": "multiply(90%, 5591)",
+  "computed": 5815959.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2012/page_157.pdf-4-T",
+  "claim": "In PNC's 2012 annual report, the profit margin in 2012 was 19%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(3.0, 4036)",
+  "expected": "divide(2989, 15721)",
+  "computed": 0.07433102081268583,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "SNPS/2006/page_46.pdf-2-T",
+  "claim": "In Synopsys's 2006 annual report, considering the year 2006, the percentage of working capital among the total accounts receivable is 19.09%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(23.4, 130.6)",
+  "expected": "divide(23.4, 122.6)",
+  "computed": 17.917304747320063,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2011/page_230.pdf-2-T",
+  "claim": "In AES's 2011 annual report, 11% of total non-recourse debt as of december 31, 2011 is due in 2014.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(1255, 16088)",
+  "expected": "divide(1697, 16088)",
+  "computed": 7.800845350571854,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "EMR/2017/page_53.pdf-1-T",
+  "claim": "In Emerson Electric's 2017 annual report, 81% of total debt was long-term debt in 2017.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(3794, 6.8)",
+  "expected": "multiply(4.7, const_1000), divide(3794, #0)",
+  "computed": 55794.117647058825,
+  "category": "wrong_values"
+ },
+ {
+  "id": "SNPS/2012/page_61.pdf-4-T",
+  "claim": "In Synopsys's 2012 annual report, 26% of total purchase allocation is identifiable intangibles assets acquired.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(184300, 416956)",
+  "expected": "divide(108867, 416956)",
+  "computed": 44.20130661268815,
+  "category": "unlikely"
+ },
+ {
+  "id": "FITB/2013/page_163.pdf-3-T",
+  "claim": "In Fifth Third Bancorp's 2013 annual report, the percentage change in nonrecurring losses from 2012 to 2013 is 11.8%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(65516126, 42424014), divide(#0, 42424014)",
+  "expected": "subtract(19, 17), divide(#0, 17)",
+  "computed": 54.43169993296721,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2002/page_60.pdf-3-T",
+  "claim": "In AES's 2002 annual report, for the years 2002, 2001, and 2000, the average distribution of revenue to the large utilities segment was 26.3%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(36%, 21%), divide(#0, const_3)",
+  "expected": "add(36%, 21%), add(#0, 22%), divide(#1, const_3)",
+  "computed": 18.999999999999996,
+  "category": "wrong_values"
+ },
+ {
+  "id": "NKE/2009/page_43.pdf-2-T",
+  "claim": "In Nike's 2009 annual report, 81% of the total amount outstanding is due to notes payable due at mutually agreed-upon dates within one year of issuance or on demand.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(342.9, 78.5)",
+  "expected": "add(342.9, 78.5), divide(342.9, #0)",
+  "computed": 436.81528662420385,
+  "category": "unlikely"
+ },
+ {
+  "id": "VNO/2003/page_97.pdf-2-T",
+  "claim": "In Vornado's 2003 annual report, the change in principal payments due in 2006 versus 2007 in thousands was -256,245.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(846345, 770228)",
+  "expected": "subtract(551539, 807784)",
+  "computed": 76117.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "BDX/2016/page_62.pdf-3-T",
+  "claim": "In Becton Dickinson's 2016 annual report, the mathematical range of dilutive share equivalents from share-based plans for 2014-2016 is 562.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(4834, 4410)",
+  "expected": "subtract(4972, 4410)",
+  "computed": 424.0,
+  "category": "unlikely"
+ },
+ {
+  "id": "AES/2000/page_111.pdf-4-T",
+  "claim": "In AES's 2000 annual report, the change in revenue for the company's investments in 50% or less owned investments accounted for using the equity method between 1998 and 1999 was -26%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(5960, 8091)",
+  "expected": "subtract(5960, 8091), divide(#0, 8091)",
+  "computed": -213100.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "STT/2013/page_54.pdf-3-T",
+  "claim": "In State Street's 2013 annual report, the roi of an investment in the state street corporation from 2008 to 2011 is 5%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(198, 100), divide(#0, 100)",
+  "expected": "subtract(105, 100), divide(#0, 100)",
+  "computed": 98.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AES/2001/page_51.pdf-2-T",
+  "claim": "In AES's 2001 annual report, the gross margin change in basis points for south america was 80.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(522, 416), divide(#0, 416)",
+  "expected": "subtract(36%, 28%), multiply(#0, const_1000)",
+  "computed": 0.2548076923076923,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "STT/2001/page_74.pdf-1-T",
+  "claim": "In State Street's 2001 annual report, in 2001, 27.84% of gains were lost in foreign currency translation.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(27, 70)",
+  "expected": "add(96, 1), divide(27, #0)",
+  "computed": 38.57142857142858,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "SNPS/2006/page_68.pdf-3-T",
+  "claim": "In Synopsys's 2006 annual report, the percentage of cash paid among the total purchase price is 79.25%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(11001, 22553)",
+  "expected": "divide(9076, 11453)",
+  "computed": 48.77843302443134,
+  "category": "wrong_values"
+ },
+ {
+  "id": "REGN/2010/page_72.pdf-3-T",
+  "claim": "In Regeneron's 2010 annual report, the percentage change in research and development costs related to arcalyst ae from 2008 to 2009 was 73%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(398.8, 274.9), divide(#0, 274.9)",
+  "expected": "divide(28.5, 39.2)",
+  "computed": 45.070934885412896,
+  "category": "unlikely"
+ },
+ {
+  "id": "AES/2017/page_175.pdf-1-F",
+  "claim": "In AES's 2017 annual report, 62% of the receivable balances in puerto rico as of december 31, 2017 was current.",
+  "label": "REFUTED",
+  "claim_error": "wrong_formula",
+  "predicted": "divide(53, 86)",
+  "expected": "subtract(86, 53), divide(#0, 86)",
+  "computed": 61.627906976744185,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2012/page_110.pdf-1-T",
+  "claim": "In PNC's 2012 annual report, the percent of the total of the interest only products home equity lines of credit draw periods are scheduled to end in 2017 was 19.8%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(166, 526)",
+  "expected": "divide(3075, 15553)",
+  "computed": 31.55893536121673,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2010/page_225.pdf-3-T",
+  "claim": "In AES's 2010 annual report, 17% of non-recourse debt is current as of december 31, 2010.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(653, 15121)",
+  "expected": "divide(2577, 15121)",
+  "computed": 4.318497453872099,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "MAR/2004/page_45.pdf-2-F",
+  "claim": "In Marriott's 2004 annual report, the difference of between the carrying amount and the fair value of long-term debt and other long-term liabilities in 2014 is 498.",
+  "label": "REFUTED",
+  "claim_error": "wrong_period",
+  "predicted": "subtract(1373, 875)",
+  "expected": "subtract(875, 848)",
+  "computed": 498.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "HST/2017/page_168.pdf-2-T",
+  "claim": "In Host Hotels & Resorts's 2017 annual report, the net change in millions in the accumulated depreciation and amortization of real estate assets from 2015 to 2016 was 283.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(572, 563)",
+  "expected": "subtract(5949, 5666)",
+  "computed": 9.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "STT/2008/page_83.pdf-1-T",
+  "claim": "In State Street's 2008 annual report, the average variance of the value at risk of each 2008 section? ($) is 3.85.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(1.8, 4.7), divide(#0, const_2)",
+  "expected": "subtract(4.7, .3), subtract(const_4, .7), add(#0, #1), divide(#2, const_2)",
+  "computed": 3.25,
+  "category": "wrong_values"
+ },
+ {
+  "id": "STT/2011/page_69.pdf-2-T",
+  "claim": "In State Street's 2011 annual report, the approximate total number of workforce before the restructuring program is 28,000.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(190, 5%)",
+  "expected": "divide(1400, 5%)",
+  "computed": 3800.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "SNPS/2006/page_68.pdf-4-T",
+  "claim": "In Synopsys's 2006 annual report, the percentage of customer relationships among the total intangible assets is 16%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(1.9, 8.5)",
+  "expected": "divide(0.4, 2.5)",
+  "computed": 22.352941176470587,
+  "category": "wrong_values"
+ },
+ {
+  "id": "STT/2011/page_94.pdf-1-T",
+  "claim": "In State Street's 2011 annual report, in 2011, the percent of the total contractual obligations for long-term debt that was due in less than 1 year was 21.3%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(1973, 11394)",
+  "expected": "divide(1973, 9276)",
+  "computed": 17.31613129717395,
+  "category": "unlikely"
+ },
+ {
+  "id": "MO/2017/page_10.pdf-1-T",
+  "claim": "In Altria's 2017 annual report, the percent change in relative percentages of operating companies income (loss) attributable to smokeable products from 2015 to 2016 is 1.2%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(86.2, 87.4), divide(#0, 87.4)",
+  "expected": "subtract(87.4%, 86.2%)",
+  "computed": -1.3729977116704837,
+  "category": "wrong_values"
+ },
+ {
+  "id": "VRTX/2003/page_71.pdf-3-F",
+  "claim": "In Vertex's 2003 annual report, the percentage change in the common stock and option was -1.7%.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(21829, 22203), divide(#0, 22203)",
+  "expected": "subtract(22203, 21829), divide(#0, 21829)",
+  "computed": -1.6844570553528802,
+  "category": "wrong_values"
+ },
+ {
+  "id": "TSCO/2017/page_73.pdf-2-T",
+  "claim": "In Tractor Supply's 2017 annual report, the company's goodwill balance increased by 808.5% between the between the beginning of 2016 and the end of 2017.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(93192, 94417), divide(#0, 94417)",
+  "expected": "subtract(93192, 10258), divide(#0, 10258)",
+  "computed": -1.2974358431214719,
+  "category": "unlikely"
+ },
+ {
+  "id": "HWM/2018/page_41.pdf-1-T",
+  "claim": "In Howmet's 2018 annual report, considering one year of investment, the variation between the return provided by arconic inc. and the one provided by s&p 500 aeindustrials index is 40%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(74.47, 133.53), divide(#0, 133.53)",
+  "expected": "divide(149.83, 100), subtract(#0, const_1), divide(109.83, 100), subtract(#2, const_1), subtract(#1, #3)",
+  "computed": -44.229761102374,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AON/2011/page_91.pdf-2-T",
+  "claim": "In Aon's 2011 annual report, the total value of identified intangible assets is 2,905.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(890, 2167)",
+  "expected": "add(1800, 890), add(#0, 215)",
+  "computed": 3057.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2011/page_260.pdf-2-T",
+  "claim": "In AES's 2011 annual report, 23% of asset impairment expense for the year ended december 31, 2011 was related to tisza ii.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(52, 116)",
+  "expected": "divide(52, 225)",
+  "computed": 44.827586206896555,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AON/2015/page_77.pdf-2-T",
+  "claim": "In Aon's 2015 annual report, the ratio of the share repurchase in 2014 to 2015 was 1.61.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(2.3, 1.6)",
+  "expected": "divide(25.8, 16.0)",
+  "computed": 1.4374999999999998,
+  "category": "unlikely"
+ },
+ {
+  "id": "CB/2009/page_220.pdf-4-T",
+  "claim": "In Chubb's 2009 annual report, the percentage increase in the statutory capital and surplus due to discount of certain a&e liabilities from 2008 to 2009 was 1.9%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(215, 140), divide(#0, 140)",
+  "expected": "subtract(215, 211), divide(#0, 211)",
+  "computed": 53.57142857142857,
+  "category": "unlikely"
+ },
+ {
+  "id": "AES/2003/page_112.pdf-2-T",
+  "claim": "In AES's 2003 annual report, the implied total value of medway power limited, in us$ is 312,000,000.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "multiply(78, const_1000000)",
+  "expected": "divide(78, 25%), multiply(#0, const_1000000)",
+  "computed": 78000000.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "HWM/2015/page_94.pdf-1-T",
+  "claim": "In Howmet's 2015 annual report, the total of dollars brought in by the aerospace end market segment in 2015 is 3,739.4.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "multiply(5142, 70%)",
+  "expected": "multiply(70%, 5342)",
+  "computed": 3599.3999999999996,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "CB/2008/page_243.pdf-3-T",
+  "claim": "In Chubb's 2008 annual report, the growth rate of net amount from 2007 to 2008 is 7.4%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(5.4, 0.3), divide(#0, 0.3)",
+  "expected": "subtract(13203, 12297), divide(#0, 12297)",
+  "computed": 1700.0000000000005,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AON/2010/page_52.pdf-2-T",
+  "claim": "In Aon's 2010 annual report, the total operating expenses for 2015 are 5,229.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(1194, 846)",
+  "expected": "subtract(6423, 1194)",
+  "computed": 348.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AON/2015/page_96.pdf-3-T",
+  "claim": "In Aon's 2015 annual report, the average share price for the shares issued to employees in 2015 in u.k is 719.7.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(411636, 2779)",
+  "expected": "multiply(2, const_1000000), divide(#0, 2779)",
+  "computed": 148.12378553436488,
+  "category": "unlikely"
+ },
+ {
+  "id": "TROW/2013/page_25.pdf-4-T",
+  "claim": "In T. Rowe Price's 2013 annual report, 55% of the total future obligations in 2014 are from other purchase commitments.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(140, 273)",
+  "expected": "divide(149, 273)",
+  "computed": 51.28205128205128,
+  "category": "unlikely"
+ },
+ {
+  "id": "PNC/2009/page_133.pdf-3-T",
+  "claim": "In PNC's 2009 annual report, in 2009, the percentage of the total loans sold that was from commercial mortagages was 22.4%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(5.7, 19.8)",
+  "expected": "add(19.8, 5.7), divide(5.7, #0)",
+  "computed": 28.78787878787879,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AES/2017/page_175.pdf-3-T",
+  "claim": "In AES's 2017 annual report, the percentage change in revenues from 2016 to 2017 for transactions with related parties was 18%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(10530, 10281), divide(#0, 10281)",
+  "expected": "subtract(1297, 1100), divide(#0, 1100)",
+  "computed": 2.421943390720747,
+  "category": "unlikely"
+ },
+ {
+  "id": "SNPS/2006/page_69.pdf-3-T",
+  "claim": "In Synopsys's 2006 annual report, the variation observed between the tangible and intangible assets, in millions is 5.5.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(5.5, 3.2)",
+  "expected": "subtract(14.0, 8.5)",
+  "computed": 2.3,
+  "category": "wrong_values"
+ },
+ {
+  "id": "RL/2011/page_14.pdf-2-T",
+  "claim": "In Ralph Lauren's 2011 annual report, 16% of factory retail stores as of april 2, 2011 is europe.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(54, 235)",
+  "expected": "divide(31, 191)",
+  "computed": 22.97872340425532,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2016/page_98.pdf-2-T",
+  "claim": "In AES's 2016 annual report, the change in millions between 2015 and 2016 of foreign currency transaction gains (losses) for aes corporation was -19.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(107, 15)",
+  "expected": "subtract(-50, -31)",
+  "computed": 92.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "MO/2016/page_76.pdf-3-T",
+  "claim": "In Altria's 2016 annual report, the total number of pending tobacco-related cases in united states in 2015 are 82.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(70, 65)",
+  "expected": "add(65, 5), add(#0, 1), add(#1, 11)",
+  "computed": 135.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "PNC/2011/page_74.pdf-3-T",
+  "claim": "In PNC's 2011 annual report, the change in fair value residential mortgage servicing rights dollars in millions between 2020 and 2011 was 386.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(647, 1033)",
+  "expected": "subtract(1033, 647)",
+  "computed": -386.0,
+  "category": "unlikely"
+ },
+ {
+  "id": "AON/2007/page_185.pdf-3-T",
+  "claim": "In Aon's 2007 annual report, 17.3% of the total minimum payments required for lease commitments is due in the upcoming year.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(50, 1830)",
+  "expected": "divide(317, 1830)",
+  "computed": 2.73224043715847,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2012/page_98.pdf-1-T",
+  "claim": "In PNC's 2012 annual report, for 2012 quarterly residential mortgage repurchase claims, the change in millions between originations from first and second quarter of 2006 was 13.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(2220, 1522)",
+  "expected": "subtract(41, 28)",
+  "computed": 698.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "VRTX/2003/page_71.pdf-2-F",
+  "claim": "In Vertex's 2003 annual report, 1.1% of the total common stock plans are related to the vertex 401 (k) plan.",
+  "label": "REFUTED",
+  "claim_error": "wrong_line",
+  "predicted": "divide(249, 22203)",
+  "expected": "divide(125, 22203)",
+  "computed": 1.1214700716119443,
+  "category": "wrong_values"
+ },
+ {
+  "id": "SNPS/2012/page_61.pdf-3-T",
+  "claim": "In Synopsys's 2012 annual report, 59% of total purchase allocation is goodwill.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(316263, 416956)",
+  "expected": "divide(247482, 416956)",
+  "computed": 75.85044944790337,
+  "category": "unlikely"
+ },
+ {
+  "id": "LLY/2018/page_75.pdf-2-T",
+  "claim": "In Eli Lilly's 2018 annual report, the percentage change in dollars spent on share repurchase between 2017 and 2018 was 1,053%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(2.05, 359.8), divide(#0, 359.8)",
+  "expected": "multiply(4.15, const_1000), subtract(#0, 359.8), divide(#1, 359.8)",
+  "computed": -99.43023902167872,
+  "category": "wrong_values"
+ },
+ {
+  "id": "HWM/2015/page_123.pdf-2-F",
+  "claim": "In Howmet's 2015 annual report, the variation between the weighted- average useful lives of software and other intangible assets by primary metals segment, in years is -31.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(6, 37)",
+  "expected": "subtract(37, 6)",
+  "computed": -31.0,
+  "category": "wrong_order"
+ },
+ {
+  "id": "HST/2018/page_160.pdf-2-T",
+  "claim": "In Host Hotels & Resorts's 2018 annual report, the net change in millions in the accumulated depreciation and amortization of real estate assets from 2016 to 2017 was 323.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(572, 563)",
+  "expected": "subtract(6272, 5949)",
+  "computed": 9.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "HWM/2016/page_50.pdf-1-T",
+  "claim": "In Howmet's 2016 annual report, the percentage of the global rolled products' atoi concerning the total atoi in 2016 is 24.75%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(642, 1087)",
+  "expected": "divide(269, 1087)",
+  "computed": 59.06163753449862,
+  "category": "unlikely"
+ },
+ {
+  "id": "PNC/2011/page_209.pdf-3-T",
+  "claim": "In PNC's 2011 annual report, in 2011, the percent of residential mortgages to the total liabilities at december 31 was 64%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(144, 294)",
+  "expected": "divide(83, 130)",
+  "computed": 48.97959183673469,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2011/page_87.pdf-3-T",
+  "claim": "In PNC's 2011 annual report, for 2012, 33.8% of the home equity lines of credit interest only product was due to home equity lines of credit with balloon payments.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(44, 306)",
+  "expected": "divide(306, 904)",
+  "computed": 14.37908496732026,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AON/2015/page_43.pdf-1-T",
+  "claim": "In Aon's 2015 annual report, the time-interest-earned ratio for 2015 is 9.2.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(273, 1422)",
+  "expected": "divide(2505, 273)",
+  "computed": 0.19198312236286919,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "PNC/2008/page_32.pdf-2-F",
+  "claim": "In PNC's 2008 annual report, between 2008 and 2007, the change in net interest income in millions was -908.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(2915, 3823)",
+  "expected": "subtract(3823, 2915)",
+  "computed": -908.0,
+  "category": "wrong_order"
+ },
+ {
+  "id": "AON/2015/page_45.pdf-4-T",
+  "claim": "In Aon's 2015 annual report, the net income margin for 2015 is 18.9%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(1422, 7426)",
+  "expected": "multiply(1.4, const_1000), divide(#0, 7426)",
+  "computed": 19.148936170212767,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "HST/2018/page_115.pdf-3-T",
+  "claim": "In Host Hotels & Resorts's 2018 annual report, 5% of hotel properties are not in the united states.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(88, 100)",
+  "expected": "add(2, 3), divide(#0, 93)",
+  "computed": 88.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "TSCO/2017/page_68.pdf-3-T",
+  "claim": "In Tractor Supply's 2017 annual report, the total amount lost from the bond authorization to the withdrawn was 13.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(54.0, 51.8)",
+  "expected": "subtract(78.0, 75.3), subtract(58.0, 49.9), subtract(54.0, 51.8), add(#0, #1), add(#2, #3)",
+  "computed": 2.200000000000003,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2002/page_60.pdf-4-T",
+  "claim": "In AES's 2002 annual report, for 2002, the range between the largest and smallest segments, based on % (%) of total revenue is 22%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(36%, 21%)",
+  "expected": "subtract(36%, 14%)",
+  "computed": 15.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "VTR/2007/page_48.pdf-3-T",
+  "claim": "In Ventas's 2007 annual report, the 5 year return on ventas common stock was 412%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(3347676, 193101), divide(#0, 193101)",
+  "expected": "subtract(512, 100), divide(#0, 100)",
+  "computed": 1633.6399086488416,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2010/page_227.pdf-3-T",
+  "claim": "In AES's 2010 annual report, 10% of total recourse debt is current.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(4612, 7957)",
+  "expected": "divide(463, 4612)",
+  "computed": 57.96154329521176,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "HWM/2015/page_80.pdf-2-T",
+  "claim": "In Howmet's 2015 annual report, the percentual growth observed in the percentage of asset impairment costs concerning the restructuring and other charges costs during 2013 and 2014 is 19.93%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(406, 1168), subtract(#0, const_1)",
+  "expected": "divide(116, 782), divide(406, 1168), subtract(#1, #0)",
+  "computed": -65.23972602739725,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AES/2011/page_270.pdf-2-T",
+  "claim": "In AES's 2011 annual report, the total in millions of current assets acquired is 559.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(3483, 994), add(#0, 41)",
+  "expected": "add(116, 278), add(#0, 124), add(#1, 41)",
+  "computed": 4518.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "PNC/2008/page_144.pdf-1-T",
+  "claim": "In PNC's 2008 annual report, in 2008, the debt to equity ratio was 0.59.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(7367, 12066)",
+  "expected": "subtract(19924, 7367), divide(7367, #0)",
+  "computed": 0.6105585943974805,
+  "category": "wrong_values"
+ },
+ {
+  "id": "STT/2009/page_83.pdf-3-T",
+  "claim": "In State Street's 2009 annual report, as of december 2009, the percent of the total contractual obligations that was due in less than 1 year for long-term debt (1) was 4.82%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(832, 13165)",
+  "expected": "divide(529, 10981)",
+  "computed": 6.3197873148499815,
+  "category": "unlikely"
+ },
+ {
+  "id": "STT/2014/page_54.pdf-2-T",
+  "claim": "In State Street's 2014 annual report, the roi of an investment in state street corporation from 20011 to 2012 is -11.4%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(61, 52), divide(#0, 52)",
+  "expected": "subtract(101, 114), divide(#0, 114)",
+  "computed": 17.307692307692307,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AES/2010/page_225.pdf-3-F",
+  "claim": "In AES's 2010 annual report, 4% of non-recourse debt is current as of december 31, 2010.",
+  "label": "REFUTED",
+  "claim_error": "wrong_line",
+  "predicted": "divide(653, 15121)",
+  "expected": "divide(2577, 15121)",
+  "computed": 4.318497453872099,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AON/2015/page_62.pdf-1-F",
+  "claim": "In Aon's 2015 annual report, the change in the long-term investments from 2014 to 2015 in millions was 8.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(143, 135)",
+  "expected": "subtract(135, 143)",
+  "computed": 8.0,
+  "category": "wrong_order"
+ },
+ {
+  "id": "VRTX/2005/page_117.pdf-1-T",
+  "claim": "In Vertex's 2005 annual report, the change in the company interest-free loan outstanding to an officer in 2005 and 2004 was 61,000.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(36000, 97000)",
+  "expected": "subtract(97000, 36000)",
+  "computed": -61000.0,
+  "category": "unlikely"
+ },
+ {
+  "id": "AES/2003/page_168.pdf-3-T",
+  "claim": "In AES's 2003 annual report, the average dividend or cash dividends received from consolidated subsidiaries and from affiliates accounted for by the equity method in millions in 2003 was 18.8.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(407, 807)",
+  "expected": "divide(807, 43)",
+  "computed": 0.5043370508054523,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "SNPS/2012/page_62.pdf-1-T",
+  "claim": "In Synopsys's 2012 annual report, 91% of the total purchase consideration was for intangible assets.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(96.7, 316.6)",
+  "expected": "add(316263, 184300), divide(#0, 550234)",
+  "computed": 30.54327226784586,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "TMUS/2018/page_35.pdf-1-T",
+  "claim": "In T-Mobile US's 2018 annual report, the ratio of the warehouse space to the switching centers in square feet is 2.6.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(500000, 1300000)",
+  "expected": "divide(1300000, 500000)",
+  "computed": 0.38461538461538464,
+  "category": "wrong_order"
+ },
+ {
+  "id": "PNC/2012/page_116.pdf-1-T",
+  "claim": "In PNC's 2012 annual report, in 2012, the ratio of the decline in the provision for commercial lending credit losses to the consumers provision was 0.31.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(39, 126)",
+  "expected": "divide(39, 126)",
+  "computed": 0.30952380952380953,
+  "category": "same_result"
+ },
+ {
+  "id": "HST/2017/page_168.pdf-1-T",
+  "claim": "In Host Hotels & Resorts's 2017 annual report, the net change in millions in the accumulated depreciation and amortization of real estate assets from 2014 to 2015 was 383.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(572, 558)",
+  "expected": "subtract(5666, 5283)",
+  "computed": 14.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "CB/2008/page_83.pdf-2-T",
+  "claim": "In Chubb's 2008 annual report, the is the net change in the balance of unpaid losses during 2008 are 649.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(37.2, 24.2)",
+  "expected": "add(7603, -6327), add(#0, -980), add(#1, 353)",
+  "computed": 13.000000000000004,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2014/page_151.pdf-2-T",
+  "claim": "In PNC's 2014 annual report, the total, in millions, that represents outstanding balances in 2013 and 2014 is 10,089.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(3609, 3331)",
+  "expected": "add(4541, 5548)",
+  "computed": 6940.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2003/page_156.pdf-2-T",
+  "claim": "In AES's 2003 annual report, for the outstanding options warrants and rights, 28.8% of these securities to be issued was from approved plans.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(29061549, 40815771)",
+  "expected": "divide(11754222, 40815771)",
+  "computed": 71.20176414161085,
+  "category": "wrong_values"
+ },
+ {
+  "id": "STT/2006/page_92.pdf-3-T",
+  "claim": "In State Street's 2006 annual report, the total of credit-related financial instruments in 2006? ($) is 557,563.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(506032, 372863)",
+  "expected": "add(506032, 30251), add(#0, 16354), add(#1, 4926)",
+  "computed": 878895.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "HWM/2015/page_87.pdf-2-F",
+  "claim": "In Howmet's 2015 annual report, the increase in the alumina production during 2014 and 2015, in kmt is 886.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(16606, 15720)",
+  "expected": "subtract(15720, 16606)",
+  "computed": 886.0,
+  "category": "wrong_order"
+ },
+ {
+  "id": "AON/2011/page_61.pdf-1-T",
+  "claim": "In Aon's 2011 annual report, the percent of the increase in the revenue from 2010 to 2011 was 6.1%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(4501, 2111), divide(#0, 2111)",
+  "expected": "subtract(6817, 6423), divide(#0, 6423)",
+  "computed": 113.216485078162,
+  "category": "unlikely"
+ },
+ {
+  "id": "AON/2015/page_77.pdf-1-T",
+  "claim": "In Aon's 2015 annual report, the net amount of uncertain tax positions for 2015, (in millions) is 27.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(31, 18)",
+  "expected": "subtract(218, 191)",
+  "computed": 13.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "PNC/2013/page_102.pdf-1-T",
+  "claim": "In PNC's 2013 annual report, the percentage change in the allowance for loan and lease losses from 2012 to 2013 was -10.6%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(1.84, 2.17), divide(#0, 2.17)",
+  "expected": "subtract(3609, 4036), divide(#0, 4036)",
+  "computed": -15.207373271889393,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "TSCO/2018/page_31.pdf-2-T",
+  "claim": "In Tractor Supply's 2018 annual report, the total leased property square footage is 373,000.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(64000, 666000), add(#0, 833000), add(#1, 684000), add(#2, 650000), add(#3, 592000), add(#4, 63000), add(#5, 764000), add(#6, 4820",
+  "expected": "add(309000, 64000)",
+  "computed": null,
+  "category": "invalid_calculation"
+ },
+ {
+  "id": "BDX/2016/page_21.pdf-1-T",
+  "claim": "In Becton Dickinson's 2016 annual report, the percent of the total international facilities square feet of owned by bd was 76.4%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(7189652, 19796011)",
+  "expected": "add(7189652, 2223245), divide(7189652, #0)",
+  "computed": 36.31869066954954,
+  "category": "wrong_values"
+ },
+ {
+  "id": "CB/2008/page_218.pdf-2-T",
+  "claim": "In Chubb's 2008 annual report, the net change in the number of unvested restricted stocks in 2008 is 61,523.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(3883230, 3579189)",
+  "expected": "subtract(3883230, 3821707)",
+  "computed": 304041.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "STT/2011/page_85.pdf-1-T",
+  "claim": "In State Street's 2011 annual report, the percent of the classification of loan and lease balances due after one year that was loans and leases with predetermined interest rates was 39.9%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(1145, 1801)",
+  "expected": "divide(1145, 2873)",
+  "computed": 63.575791227096055,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "STT/2012/page_42.pdf-1-T",
+  "claim": "In State Street's 2012 annual report, the roi of an investment in state street corporation from 2007 to 2009 is -45.0%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(61, 100), divide(#0, 100)",
+  "expected": "subtract(55, 100), divide(#0, 100)",
+  "computed": -39.0,
+  "category": "unlikely"
+ },
+ {
+  "id": "STT/2017/page_63.pdf-3-T",
+  "claim": "In State Street's 2017 annual report, the roi of an investment is s&p500 index from 2012 to 2015 is 53%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(208, const_100), divide(#0, const_100)",
+  "expected": "subtract(153, 100), divide(#0, 100)",
+  "computed": 108.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "RL/2011/page_14.pdf-1-T",
+  "claim": "In Ralph Lauren's 2011 annual report, 10% of factory retail stores as of april 2, 2011 is asia.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(236, 510)",
+  "expected": "divide(20, 191)",
+  "computed": 46.27450980392157,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2003/page_168.pdf-2-T",
+  "claim": "In AES's 2003 annual report, the average dividend or cash dividends received from consolidated subsidiaries and from affiliates accounted for by the equity method in millions in 2002 was 17.5.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(83, 210), add(#0, 64), divide(#1, const_3)",
+  "expected": "divide(771, 44)",
+  "computed": 119.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "PNC/2012/page_46.pdf-4-T",
+  "claim": "In PNC's 2012 annual report, the mathematical range for the stock prices in oct, nov and dec is 4.97.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(118.21, 106.08)",
+  "expected": "subtract(60.05, 55.08)",
+  "computed": 12.129999999999995,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2002/page_117.pdf-3-T",
+  "claim": "In AES's 2002 annual report, the implied value of nigen based on the 2000 acquisition is 81.7.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(4.9, 99000)",
+  "expected": "divide(4.9, 6%)",
+  "computed": 4.94949494949495e-05,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AON/2007/page_188.pdf-3-T",
+  "claim": "In Aon's 2007 annual report, the net change amount of unrecognized tax benefits during 2007, (in millions) is 17.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(57, 16.2)",
+  "expected": "subtract(70, 53)",
+  "computed": 40.8,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "EL/2008/page_59.pdf-2-F",
+  "claim": "In Estee Lauder's 2008 annual report, considering the 2008 net deferred loss, the percentage of amortization expenses is 72.53%.",
+  "label": "REFUTED",
+  "claim_error": "wrong_number",
+  "predicted": "divide(34, 47)",
+  "expected": "divide(34, 66.3)",
+  "computed": 72.3404255319149,
+  "category": "wrong_values"
+ },
+ {
+  "id": "CAG/2008/page_47.pdf-2-T",
+  "claim": "In Conagra's 2008 annual report, 10% of total contractual obligations at the end of fiscal 2008 was due to lease obligations.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(514.9, 1199.6)",
+  "expected": "divide(514.9, 5245.9)",
+  "computed": 42.922640880293436,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "MO/2017/page_79.pdf-2-T",
+  "claim": "In Altria's 2017 annual report, the total number of pending tobacco-related cases in united states in 2016 are 84.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(70, 65)",
+  "expected": "add(70, 5), add(#0, 1), add(#1, 8)",
+  "computed": 135.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "TROW/2009/page_24.pdf-2-T",
+  "claim": "In T. Rowe Price's 2009 annual report, the total enterprise value in millions of uti asset management company and affiliate at the price paid for the 26% stake is 547.69.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(142.4, 142.1)",
+  "expected": "divide(142.4, 26%)",
+  "computed": 284.5,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2009/page_41.pdf-4-T",
+  "claim": "In PNC's 2009 annual report, 71.1% of total commercial mortgages were at fair value.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(1301, 2148)",
+  "expected": "add(1301, 2148), add(1050, 1401), divide(#1, #0)",
+  "computed": 60.567970204841714,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2009/page_31.pdf-4-T",
+  "claim": "In PNC's 2009 annual report, in percentage points, the change in the average federal funds rate from 2009 compared with 2008 was -1.8.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(1.94, 5.03)",
+  "expected": "subtract(.16, 1.94)",
+  "computed": -3.0900000000000003,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AES/2011/page_260.pdf-1-T",
+  "claim": "In AES's 2011 annual report, 52% of asset impairment expense for the year ended december 31, 2011 was related to wind turbines & deposits.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(116, 200)",
+  "expected": "divide(116, 225)",
+  "computed": 57.99999999999999,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "HWM/2016/page_40.pdf-2-T",
+  "claim": "In Howmet's 2016 annual report, considering the year 2016, the percentual increase in the high sale price observed during the first and second quarters was 12.52%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(51.30, 30.66), divide(#0, 30.66)",
+  "expected": "divide(34.50, 30.66), subtract(#0, const_1)",
+  "computed": 67.31898238747553,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "EMR/2018/page_28.pdf-1-T",
+  "claim": "In Emerson Electric's 2018 annual report, the change as a percent of sales in operating cash flow between 2016 and 2018 was -0.6%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(2892, 2499), divide(#0, 2499)",
+  "expected": "subtract(16.6%, 17.2%)",
+  "computed": 15.72629051620648,
+  "category": "wrong_values"
+ },
+ {
+  "id": "TSCO/2017/page_28.pdf-1-T",
+  "claim": "In Tractor Supply's 2017 annual report, the total square footage of properties charged to sg&a and not cost of sales is 300,000.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(684000, 64000), add(#0, 309000), add(#1, 482000)",
+  "expected": "add(8000, 260000), add(#0, 32000)",
+  "computed": 1539000.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "VTR/2007/page_97.pdf-4-T",
+  "claim": "In Ventas's 2007 annual report, the growth rate of maturities from 2008 to 2009 was 214%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(605762, 33117), divide(#0, 33117)",
+  "expected": "subtract(605762, 193101), divide(#0, 193101)",
+  "computed": 1729.1572304254612,
+  "category": "unlikely"
+ },
+ {
+  "id": "NCLH/2017/page_57.pdf-2-T",
+  "claim": "In Norwegian Cruise Line's 2017 annual report, 31.7% of the expected payments within the next 12 months is allocated to the repayment of long-term debt.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(619373, 6424582)",
+  "expected": "divide(619373, 1954928)",
+  "computed": 9.640673899095692,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "STT/2013/page_107.pdf-1-T",
+  "claim": "In State Street's 2013 annual report, 9.5% of the long-term debt is reported under the current liabilities section as of december 31, 2013.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(353.6, 10630)",
+  "expected": "divide(1015, 10630)",
+  "computed": 3.3264346190028222,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2012/page_247.pdf-2-T",
+  "claim": "In PNC's 2012 annual report, for 2011 and 2012, the average commercial mortgage recourse obligations in millions were 45.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(772, 843), divide(#0, const_2)",
+  "expected": "add(43, 47), divide(#0, const_2)",
+  "computed": 807.5,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "BDX/2018/page_82.pdf-2-T",
+  "claim": "In Becton Dickinson's 2018 annual report, in 2018, the ratio of the service cost to the interest cost was 66.2%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(136, 90)",
+  "expected": "divide(90, 136)",
+  "computed": 151.11111111111111,
+  "category": "wrong_order"
+ },
+ {
+  "id": "HWM/2016/page_79.pdf-2-T",
+  "claim": "In Howmet's 2016 annual report, the difference between firth rixson's goodwill and the rti's is 1,503.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(1801, 117)",
+  "expected": "subtract(1801, 298)",
+  "computed": 1684.0,
+  "category": "unlikely"
+ },
+ {
+  "id": "SNPS/2006/page_69.pdf-1-T",
+  "claim": "In Synopsys's 2006 annual report, 54% of the total purchase price is represented by intangible assets.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(11453, 15704)",
+  "expected": "multiply(8.5, const_1000), divide(#0, 15704)",
+  "computed": 72.93046357615894,
+  "category": "wrong_values"
+ },
+ {
+  "id": "VRTX/2006/page_71.pdf-4-F",
+  "claim": "In Vertex's 2006 annual report, the change in the lease restructuring liability and other operating lease liability in 2004 was 13,683.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(69526, 55843)",
+  "expected": "subtract(55843, 69526)",
+  "computed": 13683.0,
+  "category": "wrong_order"
+ },
+ {
+  "id": "HWM/2015/page_87.pdf-1-T",
+  "claim": "In Howmet's 2015 annual report, the percentual reduction of intersegment sales concerning the total sales during 2013 and 2014 is 4.58%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(2931, 2621), divide(#0, 2621)",
+  "expected": "divide(2235, 5561), divide(1941, 5450), subtract(#0, #1)",
+  "computed": 11.827546737886303,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2018/page_45.pdf-3-F",
+  "claim": "In PNC's 2018 annual report, in the fourth quarter of 2018, the percent of the shares bought in december was 100.0%.",
+  "label": "REFUTED",
+  "claim_error": "wrong_line",
+  "predicted": "divide(6153, 6153)",
+  "expected": "divide(3458, 6153)",
+  "computed": 100.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "TROW/2008/page_23.pdf-1-T",
+  "claim": "In T. Rowe Price's 2008 annual report, the total occupancy and facility costs together with depreciation expense in 2007, in millions of dollars was 150.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(142.1, 141.4)",
+  "expected": "divide(18, 12%)",
+  "computed": 283.5,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "PNC/2012/page_247.pdf-1-T",
+  "claim": "In PNC's 2012 annual report, at december 31, 2012, for unpaid principal balance outstanding of loans sold as a participant in these programs, the percentage of potential maximum exposure under the loss share arrangements was 30.5%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(12.8, 3.9)",
+  "expected": "divide(3.9, 12.8)",
+  "computed": 328.20512820512823,
+  "category": "unlikely"
+ },
+ {
+  "id": "SNPS/2012/page_61.pdf-2-T",
+  "claim": "In Synopsys's 2012 annual report, 85% of the total purchase consideration is comprised of goodwill and identifiable intangibles assets acquired.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(416956, 550234)",
+  "expected": "add(247482, 108867), divide(#0, 416956)",
+  "computed": 75.77794174841976,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "MO/2016/page_76.pdf-2-T",
+  "claim": "In Altria's 2016 annual report, the total number of pending tobacco-related cases in united states in 2014 are 85.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(67, 77)",
+  "expected": "add(67, 5), add(#0, 1), add(#1, 12)",
+  "computed": 144.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "EL/2013/page_137.pdf-1-F",
+  "claim": "In Estee Lauder's 2013 annual report, considering the year 2013, the variation between the fair value of the foreign exchange contracts and its high measured value-at-risk is -19.9.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(4.6, 24.5)",
+  "expected": "subtract(24.5, 4.6)",
+  "computed": -19.9,
+  "category": "wrong_order"
+ },
+ {
+  "id": "APTV/2015/page_50.pdf-2-T",
+  "claim": "In Aptiv's 2015 annual report, the difference in total return on delphi automotive plc and the automotive supplier peer group for the five year period ending december 31 2015 is 246.76%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(418.67, 171.91), divide(#0, 171.91)",
+  "expected": "subtract(418.67, const_100), subtract(171.91, const_100), divide(#0, const_100), divide(#1, const_100), subtract(#2, #3)",
+  "computed": 143.54022453609448,
+  "category": "wrong_values"
+ },
+ {
+  "id": "D/2002/page_87.pdf-2-T",
+  "claim": "In Dominion Energy's 2002 annual report, 7.7% of contracts for long-term purchases of capacity are due currently.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(691, 8369)",
+  "expected": "divide(643, 8369)",
+  "computed": 8.256661488827817,
+  "category": "wrong_values"
+ },
+ {
+  "id": "HWM/2015/page_172.pdf-2-T",
+  "claim": "In Howmet's 2015 annual report, considering the additional discrete income tax charge for valuation allowances in 2015, the percentage of the valuation allowance of the deferred tax assets recorded in iceland is 39.72%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(141, 254)",
+  "expected": "divide(56, 141)",
+  "computed": 55.51181102362205,
+  "category": "wrong_values"
+ },
+ {
+  "id": "FITB/2008/page_69.pdf-1-T",
+  "claim": "In Fifth Third Bancorp's 2008 annual report, the average securitization rate of standby letters of credit as of december 2008 and 2007 was 68%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(8951, 8522)",
+  "expected": "add(66%, 70%), divide(#0, const_2)",
+  "computed": 105.03402957052334,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AON/2018/page_41.pdf-2-F",
+  "claim": "In Aon's 2018 annual report, the increase observed in the adjusted net income from discontinued operations during 2017 and 2018, in millions is 697.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(779, 82)",
+  "expected": "subtract(82, 779)",
+  "computed": 697.0,
+  "category": "wrong_order"
+ },
+ {
+  "id": "HWM/2015/page_95.pdf-1-T",
+  "claim": "In Howmet's 2015 annual report, the percentual contribution of the acquisition of firth rixson in the third-party sales in 2014 is 4%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(81, 7351)",
+  "expected": "divide(81, 2021)",
+  "computed": 1.1018908991973881,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2009/page_68.pdf-4-F",
+  "claim": "In PNC's 2009 annual report, the estimated change in pretax pension expense between 2010 compared to 2009 in millions is 76.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(117, 41)",
+  "expected": "subtract(41, 117)",
+  "computed": 76.0,
+  "category": "wrong_order"
+ },
+ {
+  "id": "APTV/2013/page_48.pdf-1-T",
+  "claim": "In Aptiv's 2013 annual report, the increase in the dividend in total for the year of 2014 is 0.32.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(0.25, 0.17)",
+  "expected": "subtract(0.25, 0.17), multiply(#0, const_4)",
+  "computed": 0.07999999999999999,
+  "category": "wrong_operation"
+ },
+ {
+  "id": "TROW/2010/page_22.pdf-1-T",
+  "claim": "In T. Rowe Price's 2010 annual report, the percent change in capital gain distributions between 2008 and 2009 was -48%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(2.0, 5.6), divide(#0, 5.6)",
+  "expected": "subtract(2.9, 5.6), divide(#0, 5.6)",
+  "computed": -64.28571428571428,
+  "category": "wrong_values"
+ },
+ {
+  "id": "MO/2014/page_76.pdf-1-T",
+  "claim": "In Altria's 2014 annual report, the total tobacco-related cases pending in the united states as of december 31, 2014 is 85.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(67, 5)",
+  "expected": "add(67, 5), add(#0, 1), add(#1, 12)",
+  "computed": 72.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "NKE/2009/page_81.pdf-1-T",
+  "claim": "In Nike's 2009 annual report, the percentage gain on the sale of starter brand business was 91%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(28.6, 60.0)",
+  "expected": "subtract(60.0, 28.6), divide(28.6, #0)",
+  "computed": 47.66666666666667,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AES/2010/page_225.pdf-2-T",
+  "claim": "In AES's 2010 annual report, 6% of total non-recourse debt as of december 31, 2010 is due in 2013.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(690, 15121)",
+  "expected": "divide(953, 15121)",
+  "computed": 4.563190265194101,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "HWM/2015/page_173.pdf-2-T",
+  "claim": "In Howmet's 2015 annual report, the increase in the settlements with tax authorities as a percent of the tax liabilities observed during 2013 and 2014 was 7.88%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(2, 8), divide(#0, 8)",
+  "expected": "add(29, 4), add(8, 2), divide(29, #0), divide(8, #1), subtract(#2, #3)",
+  "computed": -75.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "NKE/2015/page_37.pdf-1-T",
+  "claim": "In Nike's 2015 annual report, 58% of the total for 2017 was due to endorsement contracts.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(1573, 15473)",
+  "expected": "divide(919, 1573)",
+  "computed": 10.166095779745362,
+  "category": "wrong_values"
+ },
+ {
+  "id": "HWM/2016/page_79.pdf-1-T",
+  "claim": "In Howmet's 2016 annual report, the total goodwill of arconic, in dollars is 5,495.71.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(117, 298), add(#0, 1801), add(#1, 2200), add(#2, 1647)",
+  "expected": "add(2200, 1647), multiply(#0, const_100), divide(#1, 70)",
+  "computed": 6063.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "TSCO/2017/page_73.pdf-1-T",
+  "claim": "In Tractor Supply's 2017 annual report, 89.14% of the 2017 end goodwill balance is the goodwill from the acquisition.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(84159, 93192)",
+  "expected": "divide(84159, 94417)",
+  "computed": 90.30710790625804,
+  "category": "unlikely"
+ },
+ {
+  "id": "BDX/2018/page_106.pdf-1-T",
+  "claim": "In Becton Dickinson's 2018 annual report, the percentage change in the losses on debt extinguishment from 2017 to 2018 was 78.1%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(16, 73), divide(#0, 73)",
+  "expected": "subtract(16, 73), divide(57, 73)",
+  "computed": -78.08219178082192,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2009/page_51.pdf-2-F",
+  "claim": "In PNC's 2009 annual report, the decrease in level 3 assets between december 31 2009 and december 31 2008, in millions was 7,139.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(7012, 14151)",
+  "expected": "subtract(14151, 7012)",
+  "computed": -7139.0,
+  "category": "wrong_order"
+ },
+ {
+  "id": "SNPS/2006/page_67.pdf-1-T",
+  "claim": "In Synopsys's 2006 annual report, 27% of the total purchase price was intangible assets.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(11453, 15704)",
+  "expected": "multiply(const_6, const_1000), divide(#0, 22553)",
+  "computed": 72.93046357615894,
+  "category": "wrong_values"
+ },
+ {
+  "id": "MO/2014/page_39.pdf-4-T",
+  "claim": "In Altria's 2014 annual report, 56.5% of total smokeless products shipments are related to copenhagen segment during 2014.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(13.4, 793.3)",
+  "expected": "divide(448.6, 793.3)",
+  "computed": 1.689146602798437,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AON/2014/page_47.pdf-3-T",
+  "claim": "In Aon's 2014 annual report, the total operating income in 2013, (in millions) is 1,492.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "multiply(7.8%, 4057)",
+  "expected": "multiply(1.6, const_1000), subtract(#0, 108)",
+  "computed": 316.446,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2007/page_107.pdf-1-T",
+  "claim": "In PNC's 2007 annual report, the net change in stock options outstanding for 2007 was 624.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(14326, 10496)",
+  "expected": "subtract(14950, 14326)",
+  "computed": 3830.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "MO/2014/page_39.pdf-3-T",
+  "claim": "In Altria's 2014 annual report, 54.1% of total smokeless products shipments are related to copenhagen segment during 2013.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(12.5, 787.5)",
+  "expected": "divide(426.1, 787.5)",
+  "computed": 1.5873015873015872,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "STT/2011/page_69.pdf-3-T",
+  "claim": "In State Street's 2011 annual report, the percent of the aggregate restructuring costs that were employee-related costs in 2010 was 55.3%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(105, 156)",
+  "expected": "divide(105, 190)",
+  "computed": 67.3076923076923,
+  "category": "unlikely"
+ },
+ {
+  "id": "AES/2016/page_98.pdf-1-T",
+  "claim": "In AES's 2016 annual report, the change in millions between 2014 and 2015 of foreign currency transaction gains (losses) for aes corporation was 3.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(31, 34)",
+  "expected": "subtract(-31, -34)",
+  "computed": -3.0,
+  "category": "wrong_order"
+ },
+ {
+  "id": "AON/2007/page_175.pdf-2-T",
+  "claim": "In Aon's 2007 annual report, the net change in aon's unpaid restructuring liabilities during 2006 is 18.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(20, 134)",
+  "expected": "add(155, -141), add(#0, 4)",
+  "computed": -114.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "CB/2008/page_229.pdf-4-T",
+  "claim": "In Chubb's 2008 annual report, in 2009, the ratio of the statutory capital and surplus to the statutory net income of the bermuda subsidiaries was 10.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(9299, 2472)",
+  "expected": "divide(7001, 684)",
+  "computed": 3.7617313915857604,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2012/page_110.pdf-2-T",
+  "claim": "In PNC's 2012 annual report, the average, in millions, of interest only product in 2013, 2014 and 2015 is 1,803.3.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(1211, 2043), add(#0, 1211), divide(#1, const_3)",
+  "expected": "add(1338, 2048), add(#0, 2024), divide(#1, const_3)",
+  "computed": 1488.3333333333333,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2011/page_131.pdf-4-T",
+  "claim": "In AES's 2011 annual report, in gross mw, the company's total coal capacity is 1,215.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(2261, 545), add(#0, 71%)",
+  "expected": "add(670, 545)",
+  "computed": 2806.71,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2013/page_112.pdf-1-T",
+  "claim": "In PNC's 2013 annual report, in these equity investment balances, the percent of unfunded commitments at december 31, 2013 is 7.5%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(802, 971)",
+  "expected": "divide(802, 10664)",
+  "computed": 82.59526261585994,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "PNC/2012/page_68.pdf-2-T",
+  "claim": "In PNC's 2012 annual report, the percentage change in the commercial mortgage loans designated for sale at fair value from 2008 to 2009 was -8.4%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(1050, 1401), divide(#0, 1401)",
+  "expected": "subtract(772, 843), divide(#0, 843)",
+  "computed": -25.053533190578158,
+  "category": "unlikely"
+ },
+ {
+  "id": "EXR/2005/page_46.pdf-2-T",
+  "claim": "In Extra Space Storage's 2005 annual report, the dividend yield for the quarter ended march 31, 2005 using the high bid price was 6%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(0.2275, 14.30)",
+  "expected": "multiply(0.2275, const_4), divide(#0, 14.30)",
+  "computed": 1.5909090909090908,
+  "category": "wrong_operation"
+ },
+ {
+  "id": "SNPS/2012/page_64.pdf-2-T",
+  "claim": "In Synopsys's 2012 annual report, the net change in thousands of the goodwill and intangible assets balance from october 31, 2011 to october 31, 2012 was 687,701.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(247482, 316263)",
+  "expected": "subtract(1976987, 1289286)",
+  "computed": -68781.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "BDX/2009/page_80.pdf-2-T",
+  "claim": "In Becton Dickinson's 2009 annual report, in 2009, the ratio of the 3 granted to the sum of the distributed and forfeited or canceled shares was 1.28.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(618679, 316839), add(#0, 165211)",
+  "expected": "add(165211, 316839), divide(618679, #0)",
+  "computed": 165212.9526604995,
+  "category": "wrong_operation"
+ },
+ {
+  "id": "CB/2010/page_200.pdf-2-T",
+  "claim": "In Chubb's 2010 annual report, the growth rate of net income for bermuda subsidiaries from 2009 to 2010 is 2.6%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(3108, 904), divide(#0, 904)",
+  "expected": "subtract(2430, 2369), divide(#0, 2369)",
+  "computed": 243.8053097345133,
+  "category": "unlikely"
+ },
+ {
+  "id": "PNC/2012/page_116.pdf-1-F",
+  "claim": "In PNC's 2012 annual report, in 2012, the ratio of the growth in the provision for commercial lending credit losses to the consumers provision was 0.31.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "divide(39, 126)",
+  "expected": "divide(39, 126)",
+  "computed": 0.30952380952380953,
+  "category": "same_result"
+ },
+ {
+  "id": "PNC/2018/page_45.pdf-2-T",
+  "claim": "In PNC's 2018 annual report, the reduction in average price per share for repurchases from the period november 1 2013 30 to december 1 2013 31 was 14.36.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(119.43, 133.79)",
+  "expected": "subtract(133.79, 119.43)",
+  "computed": -14.359999999999985,
+  "category": "wrong_order"
+ },
+ {
+  "id": "MO/2014/page_11.pdf-1-T",
+  "claim": "In Altria's 2014 annual report, the percent change in the relative percentages of operating companies income (loss) attributable to smokeable products from 2013 to 2014 is 2.7%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(87.2, 84.5), divide(#0, 84.5)",
+  "expected": "subtract(87.2%, 84.5%)",
+  "computed": 3.1952662721893526,
+  "category": "unlikely"
+ },
+ {
+  "id": "HWM/2015/page_89.pdf-2-T",
+  "claim": "In Howmet's 2015 annual report, the decrease in the number of dollars obtained with the sale of primary aluminum during 2013 and 2014 was 183.6.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(3509, 3326)",
+  "expected": "multiply(6800, 90%), multiply(6596, 90%), subtract(#0, #1)",
+  "computed": 183.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AON/2018/page_84.pdf-2-T",
+  "claim": "In Aon's 2018 annual report, the difference between the statutory tax rate and the effective tax rate for international operations in 2018 is 17.2%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(19.0%, 11.7%)",
+  "expected": "subtract(36.5%, 19.3%)",
+  "computed": 7.300000000000001,
+  "category": "wrong_values"
+ },
+ {
+  "id": "MO/2012/page_44.pdf-3-T",
+  "claim": "In Altria's 2012 annual report, the growth rate in total shipment volume from 2011 to 2012 is 3.9%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(82.4, 93.6), divide(#0, 93.6)",
+  "expected": "subtract(763.3, 734.6), divide(#0, 734.6)",
+  "computed": -11.965811965811953,
+  "category": "wrong_values"
+ },
+ {
+  "id": "FITB/2013/page_84.pdf-2-T",
+  "claim": "In Fifth Third Bancorp's 2013 annual report, the total cash outflow spent for shares repurchased during 2013, in millions is 809.7.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "multiply(19084195, 18.80)",
+  "expected": "multiply(18.80, 43071613), divide(#0, const_1000000)",
+  "computed": 358782866.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2016/page_44.pdf-2-T",
+  "claim": "In PNC's 2016 annual report, for the fourth quarter of 2016, the total amount spent to repurchase shares (in thousands) was 503,807.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "multiply(4.9, 101.47)",
+  "expected": "multiply(4969, 101.39)",
+  "computed": 497.20300000000003,
+  "category": "unlikely"
+ },
+ {
+  "id": "NCLH/2016/page_84.pdf-4-T",
+  "claim": "In Norwegian Cruise Line's 2016 annual report, in december 2016 the nclc issued senior unsecured notes due december 2021, the payment they will receive on december 2021 is 733.25.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "multiply(4.750%, 700.0)",
+  "expected": "multiply(700.0, 4.750%), add(#0, 700.0)",
+  "computed": 33.25,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2015/page_48.pdf-2-T",
+  "claim": "In PNC's 2015 annual report, for the fourth quarter of 2015, 23.7% of total shares was repurchase in the december 1 2013 31 period.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(5.8, 1379)",
+  "expected": "divide(1379, 5830)",
+  "computed": 0.4205946337926033,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AON/2011/page_38.pdf-1-T",
+  "claim": "In Aon's 2011 annual report, considering the properties with lease expiration dates in 2020, the average occupied square footage is 389,000.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(364000, 414000), add(#0, 319000), add(#1, 218000), add(#2, 383000), divide(#3, const_4)",
+  "expected": "add(414000, 364000), divide(#0, const_2)",
+  "computed": 424500.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AES/2011/page_230.pdf-3-T",
+  "claim": "In AES's 2011 annual report, 47.8% of lt debt is due in greater than 5 years.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(10720, 46505)",
+  "expected": "divide(7698, 16088)",
+  "computed": 23.05128480808515,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "RL/2009/page_22.pdf-2-T",
+  "claim": "In Ralph Lauren's 2009 annual report, 14% of factory retail stores as of march 28, 2009 were located in the europe.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(1, 235)",
+  "expected": "divide(23, 163)",
+  "computed": 0.425531914893617,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "STT/2008/page_73.pdf-1-T",
+  "claim": "In State Street's 2008 annual report, the consolidated total assets as of december 31, 2008 are 157,600.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(3.45, 5%)",
+  "expected": "divide(7880, 5%)",
+  "computed": 69.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "EL/2013/page_117.pdf-2-T",
+  "claim": "In Estee Lauder's 2013 annual report, the average rate for the international plans is 4.62%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(1.00%, 7.00%), divide(#0, const_2)",
+  "expected": "add(2.25%, 7.00%), divide(#0, const_2)",
+  "computed": 4.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2009/page_31.pdf-4-F",
+  "claim": "In PNC's 2009 annual report, in percentage points, the change in the average federal funds rate from 2009 compared with 2008 was 1.8.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(1.94, 0.16)",
+  "expected": "subtract(.16, 1.94)",
+  "computed": 1.78,
+  "category": "wrong_values"
+ },
+ {
+  "id": "SNPS/2006/page_68.pdf-4-F",
+  "claim": "In Synopsys's 2006 annual report, the percentage of customer relationships among the total intangible assets is 22%.",
+  "label": "REFUTED",
+  "claim_error": "wrong_number",
+  "predicted": "divide(1.9, 8.5)",
+  "expected": "divide(0.4, 2.5)",
+  "computed": 22.352941176470587,
+  "category": "wrong_values"
+ },
+ {
+  "id": "HST/2018/page_160.pdf-1-T",
+  "claim": "In Host Hotels & Resorts's 2018 annual report, the net change in millions in the accumulated depreciation and amortization of real estate assets from 2015 to 2016 was 283.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(572, 563)",
+  "expected": "subtract(5949, 5666)",
+  "computed": 9.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "STT/2009/page_73.pdf-3-T",
+  "claim": "In State Street's 2009 annual report, the percent change of securities between 2008 and 2009 is 34%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(2238, 5650), divide(#0, 5650)",
+  "expected": "subtract(72699, 54163), divide(#0, 54163)",
+  "computed": -60.38938053097345,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "TROW/2009/page_23.pdf-3-T",
+  "claim": "In T. Rowe Price's 2009 annual report, the value, in millions of dollars, of net revenues in 2007 was 2,232.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(2.12, 5%)",
+  "expected": "multiply(2.12, const_1000), add(#0, 112)",
+  "computed": 42.4,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AON/2009/page_90.pdf-4-T",
+  "claim": "In Aon's 2009 annual report, the percent of the change in the unrecognized tax benefits from 2008 to 2009 was -10.5%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(68, 82), divide(#0, 82)",
+  "expected": "subtract(77, 86), divide(#0, 86)",
+  "computed": -17.073170731707318,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "LLY/2008/page_43.pdf-2-T",
+  "claim": "In Eli Lilly's 2008 annual report, 6.4% of the imclone's total purchase price is dedicated to goodwill.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(646.7, 2320.7)",
+  "expected": "divide(419.5, 6506.9)",
+  "computed": 27.8665919765588,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AON/2015/page_29.pdf-2-T",
+  "claim": "In Aon's 2015 annual report, the total square feet of buildings whose lease will expire in 2020 is 778,000.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(190000, 190000)",
+  "expected": "add(414000, 364000)",
+  "computed": 380000.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "APTV/2018/page_34.pdf-4-T",
+  "claim": "In Aptiv's 2018 annual report, considering the asia pacific, the percentage of the signal and power solutions segment among all segments is 91.67%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(33, 116)",
+  "expected": "divide(33, 36)",
+  "computed": 28.448275862068968,
+  "category": "wrong_values"
+ },
+ {
+  "id": "HWM/2015/page_72.pdf-1-T",
+  "claim": "In Howmet's 2015 annual report, the decrease observed in the high trading stock prices in the first and second quarters in 2015 is 2.81.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(17.10, 15.18)",
+  "expected": "subtract(14.29, 17.10)",
+  "computed": 1.9200000000000017,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AES/2016/page_191.pdf-2-T",
+  "claim": "In AES's 2016 annual report, the percentage change in the unrecognized tax benefits from 2015 to 2016 was -1%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(394, 392), divide(#0, 392)",
+  "expected": "subtract(369, 373), divide(#0, 373)",
+  "computed": 0.5102040816326531,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "VRTX/2005/page_103.pdf-2-T",
+  "claim": "In Vertex's 2005 annual report, 34.3% of the 2005 gross total property and equipment value is related to software.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(18683, 202359)",
+  "expected": "divide(18683, 54533)",
+  "computed": 9.232601465711927,
+  "category": "wrong_values"
+ },
+ {
+  "id": "NCLH/2018/page_64.pdf-3-T",
+  "claim": "In Norwegian Cruise Line's 2018 annual report, 2.7% of future commitments for service, maintenance and other business enhancement capital expenditure contracts are paid in the first year to the third year.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(1.2, 1.6)",
+  "expected": "divide(433161, 15973855)",
+  "computed": 74.99999999999999,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2003/page_48.pdf-2-T",
+  "claim": "In AES's 2003 annual report, the difference in the low price for the first quarter of 2003 and the high price for the fourth quarter of 2003 was 6.78.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(4.04, 2.72)",
+  "expected": "subtract(9.50, 2.72)",
+  "computed": 1.3199999999999998,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AES/2001/page_85.pdf-3-T",
+  "claim": "In AES's 2001 annual report, 57.5% of scheduled maturities of total debt are due after 5 years.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(5003, 2014)",
+  "expected": "divide(12806, 22258)",
+  "computed": 248.4111221449851,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "EL/2014/page_70.pdf-2-F",
+  "claim": "In Estee Lauder's 2014 annual report, the variation observed in the low and average foreign exchange contracts, in millions of dollars is -11.5.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(7.4, 18.9)",
+  "expected": "subtract(18.9, 7.4)",
+  "computed": -11.499999999999998,
+  "category": "wrong_order"
+ },
+ {
+  "id": "AES/2001/page_42.pdf-3-T",
+  "claim": "In AES's 2001 annual report, the 2001 total segment revenues in billions were 9.3.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(9.3, 2.7)",
+  "expected": "add(2.5, 2.7), add(#0, 2.4), add(1.7, #1)",
+  "computed": 12.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "CB/2010/page_83.pdf-1-F",
+  "claim": "In Chubb's 2010 annual report, the change in fair value of financial market instruments as part of the hedging strategy during 2010 is 26.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(47, 21)",
+  "expected": "subtract(21, 47)",
+  "computed": 26.0,
+  "category": "wrong_order"
+ },
+ {
+  "id": "MO/2014/page_76.pdf-2-T",
+  "claim": "In Altria's 2014 annual report, the total tobacco-related cases pending in the united states as of december 31, 2013 is 89.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(67, 67)",
+  "expected": "add(67, 6), add(#0, 1), add(#1, 15)",
+  "computed": 134.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "HWM/2015/page_123.pdf-1-F",
+  "claim": "In Howmet's 2015 annual report, the increase between the goodwill impairment recorded by alcoa during the fourth quarter of 2013 and 2015 is 1,706.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(1731, 25)",
+  "expected": "subtract(25, 1731)",
+  "computed": 1706.0,
+  "category": "wrong_order"
+ },
+ {
+  "id": "AON/2009/page_48.pdf-3-T",
+  "claim": "In Aon's 2009 annual report, the total revenues in 2009 based on the consulting segment generated 17% of our consolidated total revenues in millions was 7,452.94.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "multiply(6305, 17%)",
+  "expected": "divide(1267, 17%)",
+  "computed": 1071.8500000000001,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "VRTX/2005/page_112.pdf-3-F",
+  "claim": "In Vertex's 2005 annual report, the percent of the common stock under the vertex 401 (k) plan as part of the total common stock used for research funding was 4.47%.",
+  "label": "REFUTED",
+  "claim_error": "wrong_line",
+  "predicted": "divide(842, 18851)",
+  "expected": "divide(270, 18851)",
+  "computed": 4.4666065460718265,
+  "category": "wrong_values"
+ },
+ {
+  "id": "HWM/2016/page_52.pdf-1-T",
+  "claim": "In Howmet's 2016 annual report, the total amount of dollars received from aerospace end market sales in 2015 is 4,006.5.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "multiply(70%, 5378)",
+  "expected": "multiply(5342, 75%)",
+  "computed": 3764.6,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "PNC/2012/page_157.pdf-2-F",
+  "claim": "In PNC's 2012 annual report, 12% of the total assets acquired from bank atlantic were the fixed assets.",
+  "label": "REFUTED",
+  "claim_error": "wrong_number",
+  "predicted": "divide(26.0, 211.8)",
+  "expected": "divide(26.0, 324.9)",
+  "computed": 12.27573182247403,
+  "category": "wrong_values"
+ },
+ {
+  "id": "SPGI/2015/page_57.pdf-1-T",
+  "claim": "In S&P Global's 2015 annual report, the net equity in the assets acquired was 2,234.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(2378, 2234)",
+  "expected": "subtract(2378, 144)",
+  "computed": 144.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2013/page_112.pdf-2-T",
+  "claim": "In PNC's 2013 annual report, in these equity investment balances, the percent of unfunded commitments at december 31, 2012 is 6.3%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(124, 1802)",
+  "expected": "divide(685, 10877)",
+  "computed": 6.8812430632630415,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "CB/2010/page_212.pdf-3-T",
+  "claim": "In Chubb's 2010 annual report, the growth rate in direct amount from 2009 to 2010 is 2.4%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(4658, 3319), divide(#0, 3319)",
+  "expected": "subtract(15780, 15415), divide(#0, 15415)",
+  "computed": 40.34347695088882,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "SNPS/2006/page_46.pdf-3-F",
+  "claim": "In Synopsys's 2006 annual report, considering the years 2005-2006, the variation observed in the working capital, in millions is -107.2.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(23.4, 130.6)",
+  "expected": "subtract(130.6, 23.4)",
+  "computed": -107.19999999999999,
+  "category": "wrong_order"
+ },
+ {
+  "id": "FITB/2008/page_96.pdf-3-T",
+  "claim": "In Fifth Third Bancorp's 2008 annual report, 22.8% of the total purchased shares presented in the table was purchased during november 2008.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(7526, 81)",
+  "expected": "divide(7526, 32960)",
+  "computed": 9291.358024691359,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "STT/2013/page_107.pdf-2-T",
+  "claim": "In State Street's 2013 annual report, 53.2% of the total contractual lease obligations are classified as capital leases.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(1051, 12604)",
+  "expected": "add(923, 1051), divide(1051, #0)",
+  "computed": 8.338622659473183,
+  "category": "unlikely"
+ },
+ {
+  "id": "AES/2017/page_168.pdf-4-F",
+  "claim": "In AES's 2017 annual report, the net change in millions in unrecognized tax benefits from 2016 to 2017 was 4.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(5, 1)",
+  "expected": "subtract(348, 352)",
+  "computed": 4.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "STT/2007/page_65.pdf-3-T",
+  "claim": "In State Street's 2007 annual report, the value of the company's consolidated total assets, in millions of dollars, as of december 31, 2007 was 141,892.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(12, 9%)",
+  "expected": "divide(17027, 12%)",
+  "computed": 133.33333333333334,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2016/page_191.pdf-2-F",
+  "claim": "In AES's 2016 annual report, the percentage change in the unrecognized tax benefits from 2015 to 2016 was 1%.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(394, 392), divide(#0, 392)",
+  "expected": "subtract(369, 373), divide(#0, 373)",
+  "computed": 0.5102040816326531,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "STT/2001/page_74.pdf-4-T",
+  "claim": "In State Street's 2001 annual report, the net change in the balance of the other unrealized comprehensive income in 2001 is 71.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(71, 28)",
+  "expected": "subtract(70, -1)",
+  "computed": 43.0,
+  "category": "unlikely"
+ },
+ {
+  "id": "AON/2007/page_171.pdf-1-F",
+  "claim": "In Aon's 2007 annual report, the net change in the balance of accumulated other comprehensive loss from 2006 to 2007 is -284.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(726, 1010)",
+  "expected": "subtract(-726, -1010)",
+  "computed": -284.0,
+  "category": "wrong_order"
+ },
+ {
+  "id": "SNPS/2012/page_61.pdf-4-F",
+  "claim": "In Synopsys's 2012 annual report, 33% of total purchase allocation is identifiable intangibles assets acquired.",
+  "label": "REFUTED",
+  "claim_error": "wrong_line",
+  "predicted": "divide(184300, 550234)",
+  "expected": "divide(108867, 416956)",
+  "computed": 33.494840377003236,
+  "category": "wrong_values"
+ },
+ {
+  "id": "STT/2006/page_95.pdf-4-T",
+  "claim": "In State Street's 2006 annual report, the growth rate in the average price of repurchased shares from 2005 to 2006 is 23.5%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(37.60, 37.59), divide(#0, 37.59)",
+  "expected": "subtract(63, 51), divide(#0, 51)",
+  "computed": 0.02660281989890399,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2014/page_111.pdf-2-F",
+  "claim": "In PNC's 2014 annual report, for equity investment balances including unfunded commitments, the change in millions between december 31, 2014 and december 31, 2013/ was 85.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(802, 717)",
+  "expected": "subtract(717, 802)",
+  "computed": 85.0,
+  "category": "wrong_order"
+ },
+ {
+  "id": "REGN/2010/page_72.pdf-1-T",
+  "claim": "In Regeneron's 2010 annual report, the percentage change in research and development costs related to vegf trap-eye from 2008 to 2009 was 33%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(398.8, 274.9), divide(#0, 274.9)",
+  "expected": "divide(27.1, 82.7)",
+  "computed": 45.070934885412896,
+  "category": "wrong_values"
+ },
+ {
+  "id": "STT/2017/page_63.pdf-2-T",
+  "claim": "In State Street's 2017 annual report, the roi of an investment is state street corporation from 2012 to 2015 is 48%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(227, 100), divide(#0, 100)",
+  "expected": "subtract(148, 100), divide(#0, 100)",
+  "computed": 127.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AES/2003/page_52.pdf-2-T",
+  "claim": "In AES's 2003 annual report, for the three months ended december 2003, the total sales proceeds for subsidiaries assets in millions were 396.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(150, 145), add(#0, 59), add(#1, 29)",
+  "expected": "add(145, 23), add(#0, 78), add(#1, 150)",
+  "computed": 383.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AON/2007/page_175.pdf-1-T",
+  "claim": "In Aon's 2007 annual report, the net change in aon's unpaid restructuring liabilities during 2007 is -71.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(63, 116)",
+  "expected": "add(38, -110), add(#0, 1)",
+  "computed": -53.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "PNC/2013/page_158.pdf-2-T",
+  "claim": "In PNC's 2013 annual report, the change in the balance in millions of nonperforming loans from 2012 to 2013 was 78.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(586, 772)",
+  "expected": "subtract(1589, 1511)",
+  "computed": -186.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AON/2015/page_50.pdf-2-T",
+  "claim": "In Aon's 2015 annual report, in 2015, the ratio of the unrecognized prior service cost to the income was 0.13.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(9, 1422)",
+  "expected": "add(9, 46), divide(7, #0)",
+  "computed": 0.006329113924050633,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2012/page_100.pdf-1-T",
+  "claim": "In PNC's 2012 annual report, for home equity unresolved asserted indemnification and repurchase claims in millions, the change between december 31 2012 and december 31 2011 was -36.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(130, 294)",
+  "expected": "subtract(74, 110)",
+  "computed": -164.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AON/2015/page_96.pdf-4-T",
+  "claim": "In Aon's 2015 annual report, the average share price for the shares issued to employees in 2015 in u.s is 21.9.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(2779, 411636)",
+  "expected": "multiply(9, const_1000000), divide(#0, 411636)",
+  "computed": 0.0067511102041609575,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "CB/2010/page_200.pdf-1-T",
+  "claim": "In Chubb's 2010 annual report, the net change in amount of statutory capital and surplus for bermuda subsidiaries in 2010 is 2,634.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(11798, 6266)",
+  "expected": "subtract(11798, 9164)",
+  "computed": 5532.0,
+  "category": "unlikely"
+ },
+ {
+  "id": "EMR/2017/page_54.pdf-1-T",
+  "claim": "In Emerson Electric's 2017 annual report, 81% of total contractual obligations is due to long-term debt (including interest).",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(5342, 2514)",
+  "expected": "divide(5342, 6624)",
+  "computed": 212.49005568814638,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "EMR/2018/page_41.pdf-1-T",
+  "claim": "In Emerson Electric's 2018 annual report, for the aventics acquisition, the ratio of price paid to annual sales was 1.46.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(622, 4.2)",
+  "expected": "divide(622, 425)",
+  "computed": 148.0952380952381,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "STT/2008/page_73.pdf-2-T",
+  "claim": "In State Street's 2008 annual report, the consolidated total assets as of december 31, 2007 are 141,891.7.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(1.05, 5%)",
+  "expected": "divide(17027, 12%)",
+  "computed": 21.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2010/page_225.pdf-1-T",
+  "claim": "In AES's 2010 annual report, 4% of total non-recourse debt as of december 31, 2010 is due in 2012.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(708, 15121)",
+  "expected": "divide(657, 15121)",
+  "computed": 4.682230011242643,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2018/page_168.pdf-2-T",
+  "claim": "In AES's 2018 annual report, the implied value as of june 2018 for eletropaulo, in millions was 2,000.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(348, 243)",
+  "expected": "divide(340, 17%)",
+  "computed": 105.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2001/page_77.pdf-1-T",
+  "claim": "In AES's 2001 annual report, 19% of the purchase price was treasury stock.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(323, 325)",
+  "expected": "divide(323, 1700)",
+  "computed": 99.38461538461539,
+  "category": "wrong_values"
+ },
+ {
+  "id": "AON/2015/page_45.pdf-1-T",
+  "claim": "In Aon's 2015 annual report, the working capital turnover in 2015 is 8.8.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(886, 1422)",
+  "expected": "add(809, 886), divide(#0, const_2), divide(7426, #1)",
+  "computed": 0.6230661040787623,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "HWM/2018/page_96.pdf-2-T",
+  "claim": "In Howmet's 2018 annual report, considering the average exercise price of options, the increase in the total value of stock options observed during 2016 and 2017, in millions of dollars is 16.43.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(33.32, 26.79)",
+  "expected": "multiply(11, 33.32), multiply(13, 26.93), subtract(#0, #1)",
+  "computed": 6.530000000000001,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2014/page_99.pdf-1-T",
+  "claim": "In PNC's 2014 annual report, in 2014, the percent of the change associated with total net charge-offs was 14.7%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(531, 1077), divide(#0, 1077)",
+  "expected": "divide(531, 3609)",
+  "computed": -50.69637883008357,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "VRTX/2006/page_111.pdf-2-T",
+  "claim": "In Vertex's 2006 annual report, 32% of the gross total property and equipment values in 2006 are related to computers.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(19733, 213520)",
+  "expected": "divide(19733, 61535)",
+  "computed": 9.241757212439115,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "CB/2010/page_113.pdf-4-T",
+  "claim": "In Chubb's 2010 annual report, the debt-asset ratio for 2010 is 16.9%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(4658, 27941)",
+  "expected": "add(4658, 22974), divide(4658, #0)",
+  "computed": 16.670842131634515,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2011/page_208.pdf-5-T",
+  "claim": "In PNC's 2011 annual report, the percentage of potential maximum exposure loss at dec 31, 2011 was 30.77%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(4.0, 54)",
+  "expected": "divide(const_4, 13.0)",
+  "computed": 7.4074074074074066,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "FITB/2008/page_96.pdf-1-T",
+  "claim": "In Fifth Third Bancorp's 2008 annual report, 77.0% of the total purchased shares presented in the table was purchased during october 2008.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(25394, 68)",
+  "expected": "divide(25394, 32960)",
+  "computed": 37344.117647058825,
+  "category": "unlikely"
+ },
+ {
+  "id": "VRTX/2006/page_71.pdf-3-T",
+  "claim": "In Vertex's 2006 annual report, the percent of the in the non operating income associated with interest income in 2005 is 16.5%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(12.0, 42061)",
+  "expected": "divide(1.7, 10.3)",
+  "computed": 0.028529992154252157,
+  "category": "wrong_values"
+ },
+ {
+  "id": "PNC/2011/page_183.pdf-1-T",
+  "claim": "In PNC's 2011 annual report, as of december 31 2011, the total non-vest iso's and restricted share units, in thousands were 3,342.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "add(753203, 2250)",
+  "expected": "add(830, 2512)",
+  "computed": 755453.0,
+  "category": "wrong_values"
+ },
+ {
+  "id": "VNO/2012/page_190.pdf-2-T",
+  "claim": "In Vornado's 2012 annual report, for future base rental revenue under non-cancelable operating leases, excluding rents for leases with an original term of less than one year and rents resulting from the exercise of renewal options, in thousands, the change between 2016 and 2017 was 150,116.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(1842355, 1400020)",
+  "expected": "subtract(1400020, 1249904)",
+  "computed": 442335.0,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "MO/2012/page_44.pdf-4-T",
+  "claim": "In Altria's 2012 annual report, the growth rate in total shipment volume from 2010 to 2011 is 1.4%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(93.6, 122.5), divide(#0, 122.5)",
+  "expected": "subtract(734.6, 724.4), divide(#0, 724.4)",
+  "computed": -23.59183673469388,
+  "category": "unlikely"
+ },
+ {
+  "id": "PNC/2013/page_230.pdf-2-F",
+  "claim": "In PNC's 2013 annual report, the change in billions in remarketing programs between december 31, 2013 and december 31, 2012 was -0.9.",
+  "label": "REFUTED",
+  "claim_error": "wrong_direction",
+  "predicted": "subtract(6.6, 7.5)",
+  "expected": "subtract(7.5, 6.6)",
+  "computed": -0.9000000000000004,
+  "category": "wrong_order"
+ },
+ {
+  "id": "EMR/2017/page_54.pdf-2-T",
+  "claim": "In Emerson Electric's 2017 annual report, 11% of total contractual obligations is due to purchase obligations.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(746, 5342)",
+  "expected": "divide(746, 6624)",
+  "computed": 13.96480718831898,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "AES/2018/page_168.pdf-3-T",
+  "claim": "In AES's 2018 annual report, the percentage change of unrecognized tax benefits at year end between 2017 and 2018 was 33%.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "subtract(127.1, 148.9), divide(#0, 148.9)",
+  "expected": "subtract(463, 348), divide(#0, 348)",
+  "computed": -14.64069845533916,
+  "category": "missing_evidence"
+ },
+ {
+  "id": "STT/2007/page_65.pdf-2-T",
+  "claim": "In State Street's 2007 annual report, the total consolidated assets in 2006 are 108,288.9.",
+  "label": "SUPPORTED",
+  "claim_error": null,
+  "predicted": "divide(9746, 11%)",
+  "expected": "divide(9746, 9%)",
+  "computed": 88600.0,
+  "category": "wrong_values"
+ }
+]

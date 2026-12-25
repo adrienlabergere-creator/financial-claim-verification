@@ -1,0 +1,30 @@
+\newcommand{\MainTest}{78.0}
+\newcommand{\FinalTest}{85.0}
+\newcommand{\FinalPassages}{20}
+\newcommand{\DirectText}{ModernBERT gets 49.9\% on the test set and Qwen3 50.4\% without training. This is chance.}
+\newcommand{\SignificanceText}{The final system is better than every other system, with $p<10^{-18}$ for the closest one after Holm's correction (McNemar). Its advantage is 27.9 points over the number search, with a 95\% interval of [24.4, 31.4], and 7.0 points [5.4, 8.6] over the version with one calculation.}
+\newcommand{\PassagesText}{More passages help too: the ten extra passages bring the share of claims with all their evidence from 72\% to 81\%. With five calculations but only ten passages, dev accuracy is 84.7\% instead of 86.8\%. The differences of unit count for less than one point on the test set. The share chosen on dev is $\tau=0.08$, and dev accuracy stays within 0.1 point for any value from 0.04 to 0.10.}
+\newcommand{\GoldMain}{89.4}
+\newcommand{\RetrievalGap}{11.4}
+\newcommand{\AccAll}{89.5}
+\newcommand{\AccMiss}{65.9}
+\newcommand{\ZeroShotText}{}
+\newcommand{\CoverTen}{82}
+\newcommand{\CoverFive}{52}
+\newcommand{\FirstErrors}{365}
+\newcommand{\FirstRejected}{350}
+\newcommand{\FirstTrue}{57}
+\newcommand{\FirstFalse}{98}
+\newcommand{\FinalErrors}{241}
+\newcommand{\FinalAccepted}{31}
+\newcommand{\FirstAccepted}{15}
+\newcommand{\EMissing}{96}
+\newcommand{\EValues}{87}
+\newcommand{\EOrder}{20}
+\newcommand{\EOperation}{4}
+\newcommand{\EUnlikely}{32}
+\newcommand{\ESame}{2}
+\newcommand{\GroupText}{True claims are the hard ones: 73.9\% are accepted, up from 56.6\%. Almost all false claims are refuted, except those with the wrong direction (85.0\%), where the sign convention matters. Claims that need several passages are harder than those that need one, since the search must find every passage. Claims with two steps are not harder than claims with one. Most of them are relative changes, a formula that the model has seen often.}
+\newcommand{\StepsText}{claims with two steps (88.4\%) are easier than claims with one step (84.3\%), and only those with three steps or more are harder (71.6\%). What matters is how usual the formula is.}
+\newcommand{\AcceptedText}{Of these, 21 are claims with the wrong direction, such as ``the change between 2008 and 2007 was $-908$'', where the order of the two years is open to interpretation.}
+\newcommand{\SeedText}{We trained the main model with one random seed. The intervals measure the uncertainty due to the test claims, not the one due to training.}

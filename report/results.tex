@@ -1,0 +1,33 @@
+\begin{table}[t]\centering\small
+\caption{Accuracy (\%) of every system. ``Gold'' gives the right passages to the verifier. F1 is the macro average on the test set with retrieved passages; the last column is the share of claims answered with at most 10\% of errors.}\label{tab:main}
+\input{table_main}
+\end{table}
+
+\textbf{Direct verifiers fail (Q1).} \DirectText{} More evidence does not help: with the gold passages they stay at the same level. ModernBERT can learn 16 examples by heart, so the training code works. What it does not find is a rule that carries over to new companies.
+
+\textbf{The calculator changes the result (Q2).} The same Qwen3 model, with the same passages, reaches \MainTest\% when it writes a program and \FinalTest\% when it proposes five. Figure~\ref{fig:accuracy} shows the gap. \SignificanceText{}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.74\linewidth]{results/figures/accuracy.png}
+\caption{Test accuracy of every system.}\label{fig:accuracy}
+\end{figure}
+
+\subsection{Ablations}
+\begin{table}[t]\centering\small
+\caption{What each change to the calculator verifier brings, with the same trained weights (accuracy in \%). The share $\tau$ is chosen on dev in each row that uses five calculations.}\label{tab:ablation}
+\input{table_ablation}
+\end{table}
+\textbf{Decision rule and number of passages.} Table~\ref{tab:ablation} starts from the first version of the system and adds one change at a time. We introduced these changes after reading the errors of the first version (Section~\ref{sec:errors}); the settings were then chosen on dev. Going from one to five calculations brings the most. \PassagesText{}
+
+\textbf{Evidence.} With one calculation, the gold passages bring accuracy from \MainTest\% to \GoldMain\%: retrieval costs \RetrievalGap{} points (Q3). The final system shows the same dependence. It is right for \AccAll\% of the claims when all the evidence is among its passages, and for \AccMiss\% when a passage is missing.
+
+\textbf{Retrieval method.} Table~\ref{tab:retrieval} is the ablation of the search.
+
+\ZeroShotText{}
+
+\subsection{Answering only when sure}
+\begin{figure}[t]\centering
+\includegraphics[width=.56\linewidth]{results/figures/risk_coverage.png}
+\caption{Error rate when only the most confident answers are given.}\label{fig:risk}
+\end{figure}
+A user prefers no answer to a wrong one. Figure~\ref{fig:risk} sorts the test claims by confidence. The final system can answer \CoverTen\% of the claims with 10\% of errors, and \CoverFive\% with 5\%.

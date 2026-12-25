@@ -1,0 +1,11 @@
+\textbf{Q1: small models do not calculate in their head.} We expected the direct verifiers to do better than chance on simple claims. They did not, even with the gold passages. A true claim and its false twin differ by one number, so there is nothing to recognise in the wording. The answer appears only after an exact calculation, and a single forward pass of a small model does not provide it.
+
+\textbf{Q2: dividing the work helps a lot.} The same model can choose the numbers and the operations, which is a question of language. Code does the arithmetic, which it never gets wrong. Our expectation that the gain would grow with the number of steps was not confirmed: \StepsText{}
+
+\textbf{Q3: finding the evidence remains the main limit.} With the gold passages, the version with one calculation gains \RetrievalGap{} points. The right page is found for 98\% of the claims, so progress should come from choosing the right rows inside a page.
+
+\textbf{A decision rule adapted to the task.} The largest gain after training came from no training at all. Because wrong calculations rarely confirm a claim, the two answers do not deserve the same trust, and a rule that takes this into account is better than the most likely answer. This should hold for other tasks where a result can be checked against a given value.
+
+\textbf{Limitations.} (i) The claims come from templates applied to FinQA questions. Their style is regular, and real sentences would be harder. (ii) The false claims come from five rules, and people also make other mistakes. (iii) The system handles one kind of claim: a number that can be recomputed from one company's reports. (iv) \SeedText{} (v) We changed the decision rule after reading errors on the test set. Its settings were chosen on dev, where the gain is the same, but a new test set would give a cleaner estimate.
+
+\textbf{Ethics and use.} An automatic ``refuted'' can harm a company or a journalist if it is wrong, and our errors are mostly of this kind. The system should therefore help a person rather than replace one. This is why the demo shows the evidence and the calculation, and says ``Unsure'' when its confidence is low. The reports are public documents, and the data contain no personal information. The model is small enough to run on a laptop, so confidential documents do not need to leave a company.
