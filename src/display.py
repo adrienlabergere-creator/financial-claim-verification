@@ -134,8 +134,13 @@ def show(verdict: Verdict) -> None:
             for c in verdict.candidates)
         st.html(f"<div class='paper'>{rows}</div>")
     part("What it read in the annual reports")
-    lines = [(highlight(p["text"], verdict.claim, verdict.program), p) for p in verdict.passages]
-    lines.sort(key=lambda line: "class='pen'" not in line[0])  # passages used in the calculation first
-    st.html("<div class='paper'>" + "".join(
+    st.html(paper(verdict.passages, verdict.claim, verdict.program))
+
+
+def paper(passages: list[dict], claim: str, program: str = "") -> str:
+    """Passages on green-bar paper, with those used in the calculation first."""
+    lines = [(highlight(p["text"], claim, program), p) for p in passages]
+    lines.sort(key=lambda line: "class='pen'" not in line[0])
+    return "<div class='paper'>" + "".join(
         f"<div class='row'>{text}<div class='src'>{html.escape(p['title'])}, page {p['id'].split('page_')[1].split('.')[0]}</div></div>"
-        for text, p in lines) + "</div>")
+        for text, p in lines) + "</div>"

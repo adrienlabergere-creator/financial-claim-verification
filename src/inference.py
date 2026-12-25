@@ -14,6 +14,7 @@ from models.utils import size_in_mb
 from src.calculator import agreement, check, claimed_number
 from src.dense import DenseEncoder
 from src.evaluation import reliability
+from src.own_report import OwnReport
 from src.preprocessing import PROCESSED, Example, load_jsonl
 from src.programs import execute, parse_program
 from src.run_retrieval import Fusion
@@ -82,8 +83,8 @@ def explain(program: str) -> list[str]:
     return [f"{show(a)} {symbols[op]} {show(b)} = {number(v)}" for (op, a, b), v in zip(steps, values)]
 
 
-def validate(text: str, companies: list[str]) -> str:
-    """Clean a claim, or explain why it cannot be checked."""
+def validate(text: str, companies: list[str] | None) -> str:
+    """Clean a claim, or explain why it cannot be checked. Without a list, any company is accepted."""
     claim = re.sub(r"\s+", " ", text or "").strip()
     if not claim:
         raise InvalidClaim("Please enter a claim.")
@@ -95,8 +96,8 @@ def validate(text: str, companies: list[str]) -> str:
         claimed_number(claim)
     except ValueError:
         raise InvalidClaim("The claim needs a number to check, besides the year.") from None
-    if not any(re.search(rf"\b{re.escape(c.lower())}\b", claim.lower()) for c in companies):
-        raise InvalidClaim("No known company found. Name one of the companies listed in the sidebar.")
+    if companies is not None and not any(re.search(rf"\b{re.escape(c.lower())}\b", claim.lower()) for c in companies):
+        raise InvalidClaim("No known company found. Name one of the companies listed in About the system, or add your own report.")
     return claim
 
 
@@ -124,14 +125,22 @@ class ClaimVerifier:
             self.model.cuda()
         self.size_mb = size_in_mb(self.model)
 
-    def check(self, text: str) -> Verdict:
-        """Verify one claim; the system abstains when the verdict has too little chance of being right."""
-        s, claim = self.settings, validate(text, self.companies)
+    def read(self, pages: list[str], title: str) -> OwnReport:
+        """Index a report given by the user."""
+        return OwnReport(pages, title, self.encoder, self.settings.k1, self.settings.b)
+
+    def check(self, text: str, report: OwnReport | None = None) -> Verdict:
+        """Verify one claim in the corpus, or in the report given by the user.
+
+        The system abstains when the verdict has too little chance of being right.
+        """
+        s, claim = self.settings, validate(text, None if report else self.companies)
+        fusion, passages = (report.fusion, report.passages) if report else (self.fusion, self.passages)
         start = time.perf_counter()
-        signals = self.fusion.signals([{"claim": claim}], self.encoder.encode([claim], is_query=True))
-        ids = self.fusion.rank(signals, s.dense_weight, s.page_weight, s.top_k)[0]
+        signals = fusion.signals([{"claim": claim}], self.encoder.encode([claim], is_query=True))
+        ids = fusion.rank(signals, s.dense_weight, s.page_weight, s.top_k)[0]
         middle = time.perf_counter()
-        shown = [self.passages[i] for i in ids]
+        shown = [passages[i] for i in ids]
         evidence = "\n".join(f"[{n}] ({p['title']}) {p['text']}" for n, p in enumerate(shown, 1))
         found = self.model.write_many([Example("", claim, evidence, 0)], 1, s.beams)[0]
         share = agreement(claim, found)

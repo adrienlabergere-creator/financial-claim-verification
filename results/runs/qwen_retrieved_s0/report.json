@@ -1,0 +1,53 @@
+{
+  "run": "qwen_retrieved_s0",
+  "config": {
+    "name": "Qwen/Qwen3-1.7B",
+    "kind": "llm",
+    "max_length": 1536,
+    "epochs": 1,
+    "lr": 0.0001,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "lora_rank": 16,
+    "load_in_4bit": false
+  },
+  "seed": 0,
+  "train_evidence": "retrieved",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.8070409881380888,
+      "dev_accuracy": 0.498134328358209
+    }
+  ],
+  "train_seconds": 1830,
+  "scores": {
+    "dev_none": {
+      "accuracy": 0.5,
+      "ms_per_claim": 11.3
+    },
+    "dev_gold": {
+      "accuracy": 0.5,
+      "ms_per_claim": 26.5
+    },
+    "dev_retrieved": {
+      "accuracy": 0.4981,
+      "ms_per_claim": 107.0
+    },
+    "test_none": {
+      "accuracy": 0.5,
+      "ms_per_claim": 11.3
+    },
+    "test_gold": {
+      "accuracy": 0.5112,
+      "ms_per_claim": 24.7
+    },
+    "test_retrieved": {
+      "accuracy": 0.5037,
+      "ms_per_claim": 99.7
+    }
+  },
+  "parameters": 1738007552,
+  "gpu": "NVIDIA L4",
+  "peak_memory_gb": 7.56
+}

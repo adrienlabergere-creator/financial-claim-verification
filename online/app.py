@@ -1,4 +1,4 @@
-"""Online version of the demo: play against the saved answers of the final system.
+"""Online version of the demo: the saved answers of the final system.
 
 Free hosting has too little memory for the language model, so this page shows its saved answers on
 the test claims. The full demo, which checks any claim, is app.py. Run: streamlit run online/app.py
@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import gzip
 import json
-import random
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -17,8 +16,9 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+FIRST = "In Aon's 2011 annual report, the percent of the increase in the operating income from 2010 to 2011 was 10.1%."
 
-from src.display import part, setup, show, show_claim  # noqa: E402
+from src.display import setup, show, show_claim  # noqa: E402
 
 
 @st.cache_data
@@ -34,68 +34,36 @@ def display(verdict: dict, passages: dict) -> None:
                             "retrieval_ms": 0, "verification_ms": 0}))
 
 
-def deal(verdicts: list[dict]) -> None:
-    """Draw a new claim."""
-    st.session_state.update(card=random.randrange(len(verdicts)), guess=None)
-
-
-def answer(guess: str, verdict: dict) -> None:
-    """Keep the guess of the player and count the points."""
-    state = st.session_state
-    state.guess = guess
-    state.you += guess == verdict["truth"]
-    state.model += verdict["label"] == verdict["truth"]
-
-
-def play(verdicts: list[dict], passages: dict) -> None:
-    """The player bets first, then the model answers."""
-    state = st.session_state
-    if "card" not in state:
-        state.update(you=0, model=0)
-        deal(verdicts)
-    verdict = verdicts[state.card]
-    show_claim(verdict["claim"], verdict["claimed"])
-    if state.guess is None:
-        left, right, skip = st.columns([2, 2, 1.4])
-        left.button("I say it's true", on_click=answer, args=("SUPPORTED", verdict), width="stretch", type="primary")
-        right.button("I say it's false", on_click=answer, args=("REFUTED", verdict), width="stretch", type="primary")
-        skip.button("Another one", on_click=deal, args=(verdicts,), width="stretch")
-        return
-    truth = "true" if verdict["truth"] == "SUPPORTED" else "false"
-    won = state.guess == verdict["truth"]
-    part(f"{'Well done' if won else 'Missed'}: this claim is {truth}. You {state.you}, model {state.model}.")
-    st.button("Next claim", on_click=deal, args=(verdicts,), type="primary")
-    display(verdict, passages)
-
-
 def browse(verdicts: list[dict], passages: dict) -> None:
-    """Every test claim, with filters."""
+    """Pick a test claim and see the answer of the model."""
     left, right = st.columns(2)
     names = sorted({v["claim"].split("'s ")[0].removeprefix("In ") for v in verdicts})
-    company = left.selectbox("Company", ["All 35 companies", *names])
-    kind = right.selectbox("Show", ["Everything", "Where the model is wrong", "Where it can't say"])
+    company = left.selectbox("Company", ["All 35 companies", *names], index=names.index("Aon") + 1 if "Aon" in names else 0)
+    kind = right.selectbox("Claims", ["Everything", "Where the model is wrong", "Where it can't say"])
     kept = [v for v in verdicts if (company not in names or v["claim"].startswith(f"In {company}'s "))
             and (kind != "Where the model is wrong" or v["label"] not in ("UNSURE", v["truth"]))
             and (kind != "Where it can't say" or v["label"] == "UNSURE")]
     if not kept:
         st.warning("Nothing here. Try another company.")
         return
-    index = st.selectbox(f"{len(kept):,} claims", range(len(kept)), format_func=lambda i: kept[i]["claim"])
+    index = st.selectbox(f"Claim to check ({len(kept):,})", range(len(kept)), format_func=lambda i: kept[i]["claim"],
+                         index=next((i for i, v in enumerate(kept) if v["claim"] == FIRST), 0))
     verdict = kept[index]
-    show_claim(verdict["claim"], verdict["claimed"])
-    st.caption(f"Answer key: {'true' if verdict['truth'] == 'SUPPORTED' else 'false'}")
-    display(verdict, passages)
+    if st.button("Check the claim", type="primary"):
+        st.session_state.checked = verdict["claim"]
+    if st.session_state.get("checked") == verdict["claim"]:
+        show_claim(verdict["claim"], verdict["claimed"])
+        display(verdict, passages)
+        st.caption(f"Answer key of the dataset: this claim is {'true' if verdict['truth'] == 'SUPPORTED' else 'false'}.")
 
 
 def main() -> None:
     """Page layout."""
-    setup("Companies love a good number. Half of these claims about their annual reports are false. "
-          "Place your bet, then let a small language model redo the math.")
+    setup("Pick a sentence with a number about a company. The model opens the annual reports, redoes the math and shows "
+          "its work.")
     data = load()
-    game, every, about = st.tabs(["Beat the model", "All the claims", "How it works"])
-    with game:
-        play(data["verdicts"], data["passages"])
-    with every:
+    test, about = st.tabs(["Test the model", "How it works"])
+    with test:
         browse(data["verdicts"], data["passages"])
     with about:
         st.markdown(

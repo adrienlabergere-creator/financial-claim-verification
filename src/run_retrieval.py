@@ -21,6 +21,11 @@ CUTOFFS = (1, 3, 5, 10, 20)
 DEPTH = 200
 
 
+def best(scores: np.ndarray, k: int) -> np.ndarray:
+    """Indexes of the k highest scores, in any order."""
+    return np.arange(len(scores)) if len(scores) <= k else np.argpartition(-scores, k)[:k]
+
+
 class Fusion:
     """Scores every passage as a mix of BM25, dense similarity and page-level support."""
 
@@ -37,20 +42,19 @@ class Fusion:
         for claim, query in zip(claims, queries):
             sparse = np.zeros(len(self.ids), np.float32)
             hits = self.bm25.search(claim["claim"], 2000)
-            index = np.array([i for i, _ in hits])
+            index = np.array([i for i, _ in hits], int)
             sparse[index] = [s for _, s in hits]
-            sparse /= sparse.max()
+            sparse /= max(sparse.max(), 1e-9)
             dense = self.vectors @ query
-            dense = np.clip((dense - 0.5) / (dense.max() - 0.5), 0, 1)
+            dense = np.clip((dense - 0.5) / max(dense.max() - 0.5, 1e-9), 0, 1)
             pages = {}
             for name, score in (("sparse", sparse), ("dense", dense)):
-                top = np.argpartition(-score, DEPTH)[:DEPTH]
+                top = best(score, DEPTH)
                 support = np.bincount(self.page_of[top], score[top], len(self.pages))
-                pages[name] = support / support.max()
+                pages[name] = support / max(support.max(), 1e-9)
             page = (pages["sparse"] + pages["dense"]) / 2
-            top_pages = np.argpartition(-page, 30)[:30]
-            candidates = np.unique(np.concatenate([np.argpartition(-sparse, DEPTH)[:DEPTH],
-                                                   np.argpartition(-dense, DEPTH)[:DEPTH],
+            top_pages = best(page, 30)
+            candidates = np.unique(np.concatenate([best(sparse, DEPTH), best(dense, DEPTH),
                                                    np.nonzero(np.isin(self.page_of, top_pages))[0]]))
             out.append((candidates, sparse[candidates], dense[candidates], page[self.page_of[candidates]]))
         return out

@@ -1,0 +1,17 @@
+Apple 2025, consolidated statements of operations (in millions). Source: Apple press release, 30 October 2025.
+Years ended September 2025 2024
+Products net sales $ 307,003 $ 294,866
+Services net sales 109,158 96,169
+Total net sales 416,161 391,035
+Products cost of sales 194,116 185,233
+Services cost of sales 26,844 25,119
+Total cost of sales 220,960 210,352
+Gross margin 195,201 180,683
+Research and development 34,550 31,370
+Selling, general and administrative 27,601 26,097
+Total operating expenses 62,151 57,467
+Operating income 133,050 123,216
+Other income/(expense), net (321) 269
+Income before provision for income taxes 132,729 123,485
+Provision for income taxes 20,719 29,749
+Net income $ 112,010 $ 93,736

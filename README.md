@@ -103,6 +103,7 @@ python -m src.analysis --runs results/runs      # tables, tests, errors and figu
 | Number search (no model) | 56.8% | 57.1% | 65.1% |
 | ModernBERT, True/False | 50.2% | 50.9% | 50.1% |
 | Qwen3 zero-shot, True/False | 50.0% | 50.4% | 50.1% |
+| Qwen3 fine-tuned, True/False | 49.8% | 50.4% | 51.1% |
 | Qwen3 fine-tuned + calculator | 78.5% | 78.0% | 89.4% |
 | **Same, 5 calculations, 20 passages** | **86.8%** | **85.0%** |  |
 
@@ -127,11 +128,11 @@ python -m src.analysis --runs results/runs      # tables, tests, errors and figu
 streamlit run app.py
 ```
 
-Then open http://localhost:8501. The demo checks one claim or a file of claims. It shows the verdict and its confidence, the calculation step by step, the passages with the numbers used circled in red, the time taken and the size of the model. Examples are included. A claim takes about 13 seconds on two CPU cores, without a GPU. Below 70% confidence the system answers *Unsure*. A sentence without a number, or about an unknown company, gets an explanation instead of a verdict.
+Then open http://localhost:8501. The demo checks one claim or a file of claims. It shows the verdict and its confidence, the calculation step by step, the passages with the numbers used circled in red, the time taken and the size of the model. Examples are included. A claim takes about 13 seconds on two CPU cores, without a GPU. Below 70% confidence the system answers *Can't say*. A sentence without a number, or about an unknown company, gets an explanation instead of a verdict.
 
 ![The demo](results/figures/demo.png)
 
-**Online version: https://does-it-add-up.streamlit.app**. Free hosting has too little memory for the model, so `online/app.py` shows the saved answers of the final system on the 1,612 test claims, with a small game: bet on a claim, then see if the model agrees. `python -m src.export_online` prepares its data.
+**Online version: https://does-it-add-up.streamlit.app**. Free hosting has too little memory for the model, so `online/app.py` shows the saved answers of the final system on the 1,612 test claims: pick a company and a claim, and see the calculation, the evidence and the verdict. `python -m src.export_online` prepares its data.
 
 ## Docker
 

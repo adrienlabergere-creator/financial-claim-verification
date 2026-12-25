@@ -1,0 +1,388 @@
+{
+ "n": 36,
+ "accuracy": 0.9444444444444444,
+ "claims": [
+  {
+   "claim": "Apple's operating income grew by 8.0% between 2024 and 2025.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.988,
+   "calculation": [
+    "133050 − 123216 = 9,834",
+    "9,834 ÷ 123216 = 0.0798111"
+   ]
+  },
+  {
+   "claim": "Apple's operating income grew by 6.4% between 2024 and 2025.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.895,
+   "calculation": [
+    "133050 − 123216 = 9,834",
+    "9,834 ÷ 123216 = 0.0798111"
+   ]
+  },
+  {
+   "claim": "In 2025, Services brought in 26.2% of Apple's total net sales.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.989,
+   "calculation": [
+    "109158 ÷ 416161 = 0.262298"
+   ]
+  },
+  {
+   "claim": "In 2025, Services brought in 24.6% of Apple's total net sales.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.904,
+   "calculation": [
+    "109158 ÷ 416161 = 0.262298"
+   ]
+  },
+  {
+   "claim": "Apple's research and development spending rose by 10.1% from 2024 to 2025.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.987,
+   "calculation": [
+    "34550 − 31370 = 3,180",
+    "3,180 ÷ 31370 = 0.101371"
+   ]
+  },
+  {
+   "claim": "Apple's research and development spending rose by 5.8% from 2024 to 2025.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.899,
+   "calculation": [
+    "34550 − 31370 = 3,180",
+    "3,180 ÷ 31370 = 0.101371"
+   ]
+  },
+  {
+   "claim": "Apple's gross margin was 46.9% of total net sales in 2025.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.989,
+   "calculation": [
+    "195201 ÷ 416161 = 0.469052"
+   ]
+  },
+  {
+   "claim": "Apple's gross margin was 46.2% of total net sales in 2025.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.906,
+   "calculation": [
+    "195201 ÷ 416161 = 0.469052"
+   ]
+  },
+  {
+   "claim": "Apple's net income increased by 19.5% in 2025 compared with 2024.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.987,
+   "calculation": [
+    "112010 − 93736 = 18,274",
+    "18,274 ÷ 93736 = 0.194952"
+   ]
+  },
+  {
+   "claim": "Apple's net income increased by 7.5% in 2025 compared with 2024.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.896,
+   "calculation": [
+    "112010 − 93736 = 18,274",
+    "18,274 ÷ 93736 = 0.194952"
+   ]
+  },
+  {
+   "claim": "Apple paid 9030 million dollars less in income taxes in 2025 than in 2024.",
+   "truth": "SUPPORTED",
+   "answer": "REFUTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.87,
+   "calculation": [
+    "29749 − 20719 = 9,030"
+   ]
+  },
+  {
+   "claim": "Apple paid 3652 million dollars less in income taxes in 2025 than in 2024.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.9,
+   "calculation": [
+    "20719 − 29749 = -9,030"
+   ]
+  },
+  {
+   "claim": "Net sales of products at Apple went up by 4.1% between 2024 and 2025.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.981,
+   "calculation": [
+    "307003 − 294866 = 12,137",
+    "12,137 ÷ 294866 = 0.0411611"
+   ]
+  },
+  {
+   "claim": "Net sales of products at Apple went up by 6.4% between 2024 and 2025.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.862,
+   "calculation": [
+    "307003 − 294866 = 12,137",
+    "12,137 ÷ 294866 = 0.0411611"
+   ]
+  },
+  {
+   "claim": "Apple's net income was 26.9% of its total net sales in 2025.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.989,
+   "calculation": [
+    "112010 ÷ 416161 = 0.269151"
+   ]
+  },
+  {
+   "claim": "Apple's net income was 32.0% of its total net sales in 2025.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.908,
+   "calculation": [
+    "112010 ÷ 416161 = 0.269151"
+   ]
+  },
+  {
+   "claim": "Walmart's operating income grew by 8.6% between 2024 and 2025.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.989,
+   "calculation": [
+    "29348 − 27012 = 2,336",
+    "2,336 ÷ 27012 = 0.0864801"
+   ]
+  },
+  {
+   "claim": "Walmart's operating income grew by 32.2% between 2024 and 2025.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.907,
+   "calculation": [
+    "29348 − 27012 = 2,336",
+    "2,336 ÷ 27012 = 0.0864801"
+   ]
+  },
+  {
+   "claim": "Walmart's net sales increased by 11.3% from 2023 to 2025.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.989,
+   "calculation": [
+    "674538 − 605881 = 68,657",
+    "68,657 ÷ 605881 = 0.113318"
+   ]
+  },
+  {
+   "claim": "Walmart's net sales increased by 5.0% from 2023 to 2025.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.9,
+   "calculation": [
+    "674538 − 605881 = 68,657",
+    "68,657 ÷ 605881 = 0.113318"
+   ]
+  },
+  {
+   "claim": "Walmart's consolidated net income rose by 44.1% from 2023 to 2024.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.989,
+   "calculation": [
+    "16270 − 11292 = 4,978",
+    "4,978 ÷ 11292 = 0.440843"
+   ]
+  },
+  {
+   "claim": "Walmart's consolidated net income rose by 23.9% from 2023 to 2024.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.903,
+   "calculation": [
+    "16270 − 11292 = 4,978",
+    "4,978 ÷ 11292 = 0.440843"
+   ]
+  },
+  {
+   "claim": "Walmart had 155 more units at the end of 2025 than at the end of 2024.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.99,
+   "calculation": [
+    "10771 − 10616 = 155"
+   ]
+  },
+  {
+   "claim": "Walmart had 148 more units at the end of 2025 than at the end of 2024.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.909,
+   "calculation": [
+    "10771 − 10616 = 155"
+   ]
+  },
+  {
+   "claim": "Walmart's average operating income over 2023, 2024 and 2025 was 25596 million dollars.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.974,
+   "calculation": [
+    "20428 + 27012 = 47,440",
+    "47,440 + 29348 = 76,788",
+    "76,788 ÷ 3 = 25,596"
+   ]
+  },
+  {
+   "claim": "Walmart's average operating income over 2023, 2024 and 2025 was 28180 million dollars.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.837,
+   "calculation": [
+    "20428 + 27012 = 47,440",
+    "47,440 + 29348 = 76,788",
+    "76,788 ÷ 3 = 25,596"
+   ]
+  },
+  {
+   "claim": "Walmart's operating expenses increased by 8913 million dollars between 2024 and 2025.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.99,
+   "calculation": [
+    "139884 − 130971 = 8,913"
+   ]
+  },
+  {
+   "claim": "Walmart's operating expenses increased by 3831 million dollars between 2024 and 2025.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.911,
+   "calculation": [
+    "139884 − 130971 = 8,913"
+   ]
+  },
+  {
+   "claim": "Microsoft's foreign income before income taxes grew by 21.2% between 2024 and 2025.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.99,
+   "calculation": [
+    "54415 − 44901 = 9,514",
+    "9,514 ÷ 44901 = 0.211888"
+   ]
+  },
+  {
+   "claim": "Microsoft's foreign income before income taxes grew by 10.1% between 2024 and 2025.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.907,
+   "calculation": [
+    "54415 − 44901 = 9,514",
+    "9,514 ÷ 44901 = 0.211888"
+   ]
+  },
+  {
+   "claim": "Microsoft's U.S. income before income taxes rose by 18.8% from 2023 to 2024.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.989,
+   "calculation": [
+    "62886 − 52917 = 9,969",
+    "9,969 ÷ 52917 = 0.188389"
+   ]
+  },
+  {
+   "claim": "Microsoft's U.S. income before income taxes rose by 10.1% from 2023 to 2024.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.905,
+   "calculation": [
+    "62886 − 52917 = 9,969",
+    "9,969 ÷ 52917 = 0.188389"
+   ]
+  },
+  {
+   "claim": "Microsoft's total income before income taxes was 123627 million dollars in 2025.",
+   "truth": "SUPPORTED",
+   "answer": "SUPPORTED",
+   "shown": "SUPPORTED",
+   "confidence": 0.973,
+   "calculation": [
+    "69212 + 54415 = 123,627"
+   ]
+  },
+  {
+   "claim": "Microsoft's total income before income taxes was 107787 million dollars in 2025.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.84,
+   "calculation": [
+    "69212 + 54415 = 123,627"
+   ]
+  },
+  {
+   "claim": "Foreign income made up 44.0% of Microsoft's income before income taxes in 2025.",
+   "truth": "SUPPORTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.891,
+   "calculation": [
+    "54415 ÷ 69212 = 0.786208"
+   ]
+  },
+  {
+   "claim": "Foreign income made up 41.7% of Microsoft's income before income taxes in 2025.",
+   "truth": "REFUTED",
+   "answer": "REFUTED",
+   "shown": "REFUTED",
+   "confidence": 0.889,
+   "calculation": [
+    "54415 ÷ 69212 = 0.786208"
+   ]
+  }
+ ]
+}
