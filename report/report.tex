@@ -22,7 +22,7 @@
 \section{Introduction}
 Financial news and investor presentations are full of numbers: ``operating income grew by 10.1\%'', ``57.5\% of the debt is due after five years''. Such claims are easy to get wrong and slow to check. A reader has to open an annual report, find the right table, pick the right line and the right years, and redo the calculation.
 
-Automatic fact verification usually has two stages: retrieve evidence, then decide whether the evidence supports the claim \citep{thorne2018fever,guo2022survey}. In most datasets the second stage is a question of language: does this sentence agree with that text? Numerical claims are different. In our data the claimed number is printed on the page for only 3\% of the claims, whether they are true or false. The answer has to be \emph{calculated}.
+Automatic fact verification usually has two stages: retrieve evidence, then decide whether the evidence supports the claim \citep{thorne2018fever}. In most datasets the second stage is a question of language: does this sentence agree with that text? Numerical claims are different. In our data the claimed number is printed on the page for only 3\% of the claims, whether they are true or false. The answer has to be \emph{calculated}.
 
 We ask three questions:
 \begin{enumerate}
@@ -35,13 +35,13 @@ We expected direct models to do better than chance but to struggle with several 
 \textbf{Contributions.} (i) A set of 11{,}004 paired true and false numerical claims on annual reports, with a corpus of 77{,}990 passages and checks against shortcuts. (ii) A verifier of 1.7 billion parameters that shows its calculation, so that a person can check the answer. (iii) A comparison of direct and calculator-based verification with the same model and the same evidence, and an analysis of every test error. The code, the claims and a demo are available.\footnote{Code: \url{https://github.com/adrienlabergere-creator/financial-claim-verification}. Online demo: \url{https://does-it-add-up.streamlit.app}}
 
 \section{Related Work}
-\textbf{Fact verification.} FEVER \citep{thorne2018fever} made the retrieve-then-verify approach standard with 185{,}445 claims on Wikipedia. SciFact \citep{wadden2020scifact} applies it to scientific articles, FEVEROUS \citep{aly2021feverous} adds tables, and TabFact \citep{chen2020tabfact} checks statements against a single table. Guo et al.\ \citep{guo2022survey} survey the field. QuanTemp \citep{venktesh2024quantemp} studies real-world numerical claims and finds that they remain hard for current systems.
+\textbf{Fact verification.} FEVER \citep{thorne2018fever} made the retrieve-then-verify approach standard with 185{,}445 claims on Wikipedia. TabFact \citep{chen2020tabfact} checks statements against a single table. QuanTemp \citep{venktesh2024quantemp} studies real-world numerical claims and finds that they remain hard for current systems.
 
 \textbf{Finance.} FinQA \citep{chen2021finqa} contains questions on annual reports with the calculation of each answer. We use it as our source, but we change the task: the model receives a claim that may be false, and must find the evidence among all reports. The closest work is FinDVer \citep{zhao2024findver}, with 2{,}400 expert claims on long filings. It is an evaluation set for large models. We need a training set, and we focus on calculation.
 
-\textbf{Language models and arithmetic.} PAL \citep{gao2023pal} and Program of Thoughts \citep{chen2023pot} let a large model write code and run it, instead of calculating in the text. We apply the idea to verification, with a small fine-tuned model and a program language of four operations. Self-consistency \citep{wang2023selfconsistency} samples several answers and keeps the most frequent one. We also use several calculations, but we compare each of them with the claim instead of voting for one result.
+\textbf{Language models and arithmetic.} PAL \citep{gao2023pal} lets a large model write code that is then run, instead of calculating in the text. We apply the idea to verification, with a small fine-tuned model and a program language of four operations. Self-consistency \citep{wang2023selfconsistency} samples several answers and keeps the most frequent one. We also use several calculations, but we compare each of them with the claim instead of voting for one result.
 
-\textbf{Shortcuts.} Models can reach good scores by exploiting the wording of examples instead of the evidence \citep{gururangan2018artifacts}. Schuster et al.\ \citep{schuster2019debiasing} show that this happens with FEVER claims. Our paired design follows from this: both versions of a claim share their wording.
+\textbf{Shortcuts.} Models can reach good scores by exploiting the wording of examples instead of the evidence. Schuster et al.\ \citep{schuster2019debiasing} show that this happens with FEVER claims. Our paired design follows from this: both versions of a claim share their wording.
 
 \textbf{Components.} We use BM25 \citep{robertson2009bm25}, the \texttt{bge-small} encoder \citep{xiao2024cpack}, ModernBERT \citep{warner2024modernbert}, Qwen3 \citep{yang2025qwen3} and LoRA adapters \citep{hu2022lora}.
 
@@ -100,7 +100,7 @@ where the sums run over the programs that can be executed. The share $\tau$ is c
 
 \section{Experiments}
 \subsection{Protocol}
-All choices use the dev set; no setting was chosen on the test set. The main metric is accuracy, since the classes are balanced: a coin gets 50\%. We also report macro-F1 and, because a wrong answer costs more than no answer, the share of claims that can be answered with at most 10\% of errors. Systems are compared on the same claims with an exact McNemar test, with Holm's correction for several tests \citep{holm1979,mcnemar1947}. The 95\% intervals come from a paired bootstrap that resamples \emph{companies}, since claims about one company are not independent. Each verifier is tested with the retrieved passages, which is the real situation, and with the gold evidence, which removes retrieval errors.
+All choices use the dev set; no setting was chosen on the test set. The main metric is accuracy, since the classes are balanced: a coin gets 50\%. We also report macro-F1 and, because a wrong answer costs more than no answer, the share of claims that can be answered with at most 10\% of errors. Systems are compared on the same claims with an exact McNemar test, with Holm's correction for several tests. The 95\% intervals come from a paired bootstrap that resamples \emph{companies}, since claims about one company are not independent. Each verifier is tested with the retrieved passages, which is the real situation, and with the gold evidence, which removes retrieval errors.
 
 \subsection{Retrieval}
 \begin{table}[t]\centering\small
