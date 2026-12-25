@@ -130,7 +130,7 @@ class ProgramWriter(LLMVerifier):
                 mask, text = mask.repeat_interleave(beams, 0), token.view(-1, 1)
                 for _ in range(max_tokens - 1):
                     done = text[:, -1] == eos
-                    if done.all():
+                    if (done | (total.view(-1) < np.log(1e-3))).all():  # what is left is too unlikely to matter
                         break
                     mask = torch.cat([mask, mask.new_ones(n * beams, 1)], 1)
                     logits = self.model(input_ids=text[:, -1:], attention_mask=mask, position_ids=position,
