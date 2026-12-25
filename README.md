@@ -131,7 +131,7 @@ Then open http://localhost:8501. The demo checks one claim or a file of claims. 
 
 ![The demo](results/figures/demo.png)
 
-**Online version**: free hosting has too little memory for the model, so `online/app.py` shows the saved answers of the final system on the 1,612 test claims, with a small game: bet on a claim, then see if the model agrees. `python -m src.export_online` prepares its data.
+**Online version: https://does-it-add-up.streamlit.app**. Free hosting has too little memory for the model, so `online/app.py` shows the saved answers of the final system on the 1,612 test claims, with a small game: bet on a claim, then see if the model agrees. `python -m src.export_online` prepares its data.
 
 ## Docker
 
