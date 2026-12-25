@@ -51,7 +51,7 @@ def main() -> None:
     parser.add_argument("--run", required=True, help="folder of a finished calculator run")
     parser.add_argument("--passages", type=int, nargs="+", default=[20, 10, 5])
     parser.add_argument("--beams", type=int, default=5)
-    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--max-length", type=int, default=2560, help="room for more passages")
     parser.add_argument("--limit", type=int, help="use a few claims only (smoke test)")
     args = parser.parse_args()

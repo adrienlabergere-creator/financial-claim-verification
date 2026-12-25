@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from src.claims import DIRECTION, DOWN, SIGNED
 from src.programs import execute, parse_program
 
+UNITS = (1.0, 100.0, 0.01, 1e3, 1e-3, 1e6, 1e-6)  # percent, thousands and millions
 NUMBER = r"-?\d[\d,]*(?:\.\d+)?%?"
 
 
@@ -50,8 +51,12 @@ def canonical_program(claim: str, program: str) -> str:
     return ", ".join(f"{op}({a}, {b})" for op, a, b in steps)
 
 
-def check(claim: str, program: str) -> Check:
-    """Execute a program and compare its result with the claimed number."""
+def check(claim: str, program: str, units: bool = True) -> Check:
+    """Execute a program and compare its result with the claimed number.
+
+    With ``units``, results that differ only by the unit are accepted: a report in millions gives 14
+    where a claim says 14,000,000.
+    """
     shown = claimed_number(claim)
     try:
         value = execute(parse_program(program.strip()))
@@ -61,12 +66,14 @@ def check(claim: str, program: str) -> Check:
     target = float(digits) * (-1 if describes_fall(claim) else 1)
     value *= 100 if shown.endswith("%") else 1
     decimals = len(digits.split(".")[1]) if "." in digits else 0
-    tolerance = 0.51 * 10 ** -decimals + 0.005 * abs(value)
-    return Check(abs(value - target) <= tolerance, shown, value)
+    for unit in UNITS if units else UNITS[:1]:
+        if abs(value * unit - target) <= 0.51 * 10 ** -decimals + 0.005 * abs(value * unit):
+            return Check(True, shown, value * unit)
+    return Check(False, shown, value)
 
 
-def agreement(claim: str, candidates: list[tuple[str, float]]) -> float | None:
+def agreement(claim: str, candidates: list[tuple[str, float]], units: bool = True) -> float | None:
     """Share of the probability given to calculations that confirm the claim, None without a valid one."""
-    checks = [(check(claim, program).supported, probability) for program, probability in candidates]
+    checks = [(check(claim, program, units).supported, probability) for program, probability in candidates]
     valid = sum(p for supported, p in checks if supported is not None)
     return sum(p for supported, p in checks if supported) / valid if valid else None

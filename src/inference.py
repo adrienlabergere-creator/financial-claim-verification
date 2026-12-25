@@ -11,7 +11,7 @@ import numpy as np
 import torch
 
 from models.utils import size_in_mb
-from src.calculator import check
+from src.calculator import agreement, check
 from src.dense import DenseEncoder
 from src.preprocessing import PROCESSED, Example, load_jsonl
 from src.programs import execute, parse_program
@@ -38,7 +38,9 @@ class Settings:
     b: float = 1.0
     dense_weight: float = 0.6
     page_weight: float = 0.25
-    threshold: float = 0.5
+    beams: int = 5
+    share: float = 0.2
+    threshold: float = 0.3
 
 
 @dataclass(frozen=True)
@@ -53,6 +55,7 @@ class Verdict:
     claimed: str
     computed: float | None
     passages: list[dict]
+    candidates: list[dict]
     retrieval_ms: float
     verification_ms: float
 
@@ -114,7 +117,7 @@ class ClaimVerifier:
         self.size_mb = size_in_mb(self.model)
 
     def check(self, text: str) -> Verdict:
-        """Verify one claim; below the threshold the system abstains."""
+        """Verify one claim; the system abstains when the calculations behind the verdict are too unlikely."""
         s, claim = self.settings, validate(text, self.companies)
         start = time.perf_counter()
         signals = self.fusion.signals([{"claim": claim}], self.encoder.encode([claim], is_query=True))
@@ -122,9 +125,16 @@ class ClaimVerifier:
         middle = time.perf_counter()
         shown = [self.passages[i] for i in ids]
         evidence = "\n".join(f"[{n}] ({p['title']}) {p['text']}" for n, p in enumerate(shown, 1))
-        programs, probability, _ = self.model.write([Example("", claim, evidence, 0)], 1)
-        result, confidence = check(claim, programs[0]), float(probability[0])
-        unsure = result.supported is None or confidence < s.threshold
-        label = "UNSURE" if unsure else "SUPPORTED" if result.supported else "REFUTED"
-        return Verdict(claim, label, confidence, programs[0], explain(programs[0]), result.claimed, result.computed, shown,
+        found = self.model.write_many([Example("", claim, evidence, 0)], 1, s.beams)[0]
+        share = agreement(claim, found)
+        supported = share is not None and share >= s.share
+        checked = [(program, p, check(claim, program)) for program, p in found]
+        behind = [c for c in checked if c[2].supported is not None and c[2].supported == supported]
+        program, _, result = behind[0] if behind else checked[0]
+        confidence = sum(p for _, p, _ in behind)
+        unsure = share is None or confidence < s.threshold
+        label = "UNSURE" if unsure else "SUPPORTED" if supported else "REFUTED"
+        candidates = [{"steps": explain(x), "probability": p, "computed": r.computed, "confirms": r.supported}
+                      for x, p, r in checked]
+        return Verdict(claim, label, confidence, program, explain(program), result.claimed, result.computed, shown, candidates,
                        1000 * (middle - start), 1000 * (time.perf_counter() - middle))

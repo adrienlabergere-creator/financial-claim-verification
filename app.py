@@ -52,7 +52,7 @@ def show(verdict: Verdict) -> None:
                 f"font-size:1.7rem;font-weight:700'>{verdict.label.capitalize()}</span><br>{SENTENCES[verdict.label]}</div>",
                 unsafe_allow_html=True)
     left, right = st.columns(2)
-    left.metric("Confidence in the calculation", f"{verdict.confidence:.0%}")
+    left.metric("Confidence", f"{verdict.confidence:.0%}")
     right.metric("Time", f"{(verdict.retrieval_ms + verdict.verification_ms) / 1000:.1f} s",
                  help=f"Retrieval {verdict.retrieval_ms:.0f} ms, verification {verdict.verification_ms:.0f} ms")
     st.subheader("Calculation")
@@ -62,6 +62,11 @@ def show(verdict: Verdict) -> None:
         st.code("\n".join([*verdict.steps, f"computed {value:,.2f}{unit}   |   claimed {verdict.claimed}"]), language=None)
     else:
         st.write("The model did not write a calculation that can be executed.")
+    with st.expander("Other calculations considered"):
+        st.dataframe(pd.DataFrame([{"calculation": "; ".join(c["steps"]) or "cannot be executed", "result": c["computed"],
+                                    "confirms the claim": {True: "yes", False: "no", None: ""}[c["confirms"]],
+                                    "probability": f"{c['probability']:.1%}"} for c in verdict.candidates]),
+                     hide_index=True, use_container_width=True)
     st.subheader("Evidence read by the model")
     for rank, passage in enumerate(verdict.passages, 1):
         kind = "table row" if "#table_" in passage["id"] else "sentence"

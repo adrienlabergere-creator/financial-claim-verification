@@ -60,3 +60,11 @@ def test_best_share_supports_true_claims_whose_first_calculation_is_wrong() -> N
             {"label": 1, "agreement": 0.9, "first": True}, {"label": 0, "agreement": None, "first": None}]
     assert accuracy(rows, None) == 0.75
     assert accuracy(rows, best_share(rows)) == 1.0
+
+
+def test_a_difference_of_unit_does_not_refute_a_claim() -> None:
+    """Reports are often written in millions."""
+    claim = "In Acme's 2012 annual report, the change in revenue was 14,000,000."
+    assert check(claim, "subtract(29, 15)").supported
+    assert not check(claim, "subtract(29, 15)", units=False).supported
+    assert not check(claim, "subtract(29, 14)").supported
