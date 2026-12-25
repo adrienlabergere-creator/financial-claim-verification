@@ -127,11 +127,11 @@ python -m src.analysis --runs results/runs      # tables, tests, errors and figu
 streamlit run app.py
 ```
 
-Then open http://localhost:8501. The demo checks one claim or a file of claims. It shows the verdict and the confidence, the calculation step by step, the passages with the numbers used in green, the time taken and the size of the model. Examples are included. A claim takes about 13 seconds on two CPU cores, without a GPU. Below 70% confidence the system answers *Unsure*. A sentence without a number, or about an unknown company, gets an explanation instead of a verdict.
+Then open http://localhost:8501. The demo checks one claim or a file of claims. It shows the verdict and its confidence, the calculation step by step, the passages with the numbers used circled in red, the time taken and the size of the model. Examples are included. A claim takes about 13 seconds on two CPU cores, without a GPU. Below 70% confidence the system answers *Unsure*. A sentence without a number, or about an unknown company, gets an explanation instead of a verdict.
 
 ![The demo](results/figures/demo.png)
 
-**Online version**: free hosting has too little memory for the model, so `online/app.py` shows the saved answers of the final system on the 1,612 test claims, with the same interface. `python -m src.export_online` prepares its data.
+**Online version**: free hosting has too little memory for the model, so `online/app.py` shows the saved answers of the final system on the 1,612 test claims, with a small game: bet on a claim, then see if the model agrees. `python -m src.export_online` prepares its data.
 
 ## Docker
 

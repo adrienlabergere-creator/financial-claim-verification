@@ -8,7 +8,8 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from src.display import show
+from src.calculator import claimed_number
+from src.display import setup, show, show_claim
 from src.inference import ClaimVerifier, InvalidClaim, Settings
 
 ROOT = Path(__file__).parent
@@ -24,31 +25,27 @@ def load_verifier() -> ClaimVerifier:
 
 def main() -> None:
     """Page layout."""
-    st.set_page_config(page_title="Financial claim verification", page_icon="🔎")
-    st.title("Financial claim verification")
-    st.write("Checks a numerical claim against company annual reports, and shows the evidence.")
+    setup("Give it a sentence with a number about a company. It opens the annual reports, redoes the math and shows its work.")
     try:
         verifier = load_verifier()
     except FileNotFoundError as error:
         st.error(f"Missing file: {error.filename}. See the installation steps in README.md.")
         st.stop()
-    with st.sidebar:
-        st.header("System")
-        st.metric("Verifier size", f"{verifier.size_mb:.0f} MB")
-        st.metric("Passages searched", f"{len(verifier.passages):,}")
-        st.write(f"The system answers *Unsure* below {verifier.settings.threshold:.0%} confidence.")
-        st.selectbox("Companies covered", verifier.companies)
-    one, many = st.tabs(["One claim", "A file of claims"])
+    one, many, about = st.tabs(["One claim", "A file of claims", "About the system"])
     with one:
         choice = st.selectbox("Examples", ["Write my own", *EXAMPLES])
         text = st.text_area("Claim", value=EXAMPLES.get(choice, ""), key=f"claim-{choice}",
                             placeholder="In Apple's 2014 annual report, …")
         if st.button("Check the claim", type="primary"):
             try:
-                with st.spinner("Reading the reports…"):
-                    show(verifier.check(text))
+                with st.spinner("Opening the reports…"):
+                    verdict = verifier.check(text)
+                show_claim(verdict.claim, claimed_number(verdict.claim))
+                show(verdict)
             except InvalidClaim as error:
                 st.warning(str(error))
+    with about:
+        describe(verifier)
     with many:
         upload = st.file_uploader("Text file with one claim per line (50 at most)", type=["txt"])
         if upload is not None:
@@ -69,6 +66,15 @@ def main() -> None:
             table = pd.DataFrame(rows)
             st.dataframe(table, width="stretch")
             st.download_button("Download the results", table.to_csv(index=False), "verdicts.csv", "text/csv")
+
+
+def describe(verifier: ClaimVerifier) -> None:
+    """Size of the model, companies covered and rule for abstaining."""
+    left, right = st.columns(2)
+    left.metric("Model size", f"{verifier.size_mb:.0f} MB")
+    right.metric("Passages searched", f"{len(verifier.passages):,}")
+    st.write(f"Below {verifier.settings.threshold:.0%} confidence, it says that it can't say.")
+    st.selectbox("Companies it knows", verifier.companies)
 
 
 if __name__ == "__main__":
