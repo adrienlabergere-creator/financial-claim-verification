@@ -63,3 +63,10 @@ def check(claim: str, program: str) -> Check:
     decimals = len(digits.split(".")[1]) if "." in digits else 0
     tolerance = 0.51 * 10 ** -decimals + 0.005 * abs(value)
     return Check(abs(value - target) <= tolerance, shown, value)
+
+
+def agreement(claim: str, candidates: list[tuple[str, float]]) -> float | None:
+    """Share of the probability given to calculations that confirm the claim, None without a valid one."""
+    checks = [(check(claim, program).supported, probability) for program, probability in candidates]
+    valid = sum(p for supported, p in checks if supported is not None)
+    return sum(p for supported, p in checks if supported) / valid if valid else None

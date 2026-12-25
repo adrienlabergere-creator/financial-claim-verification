@@ -104,6 +104,50 @@ class ProgramWriter(LLMVerifier):
                 programs[i], probability[i] = text.strip(), p
         return programs, probability, 1000 * (time.perf_counter() - start) / max(len(examples), 1)
 
+    @torch.no_grad()
+    def write_many(self, examples: list[Example], batch_size: int, beams: int = 5,
+                   max_tokens: int = 96) -> list[list[tuple[str, float]]]:
+        """Beam search: the most likely calculations of each claim, with their probabilities.
+
+        The passages are read once and the cache is then shared by the beams, which costs little more
+        than writing a single calculation.
+        """
+        self.model.eval()
+        eos, device = self.tokenizer.eos_token_id, self.model.device
+        order = sorted(range(len(examples)), key=lambda i: len(examples[i].evidence))
+        found: list[list[tuple[str, float]]] = [[] for _ in examples]
+        for s in range(0, len(order), batch_size):
+            index = order[s:s + batch_size]
+            batch = self.tokenizer([self.prompt(examples[i]) for i in index], padding=True, add_special_tokens=False,
+                                   return_tensors="pt").to(device)
+            n, mask = len(index), batch["attention_mask"]
+            with torch.autocast("cuda", dtype=torch.float16, enabled=torch.cuda.is_available()):
+                places = (mask.cumsum(1) - 1).clamp(min=0)  # padding is on the left
+                out = self.model(**batch, position_ids=places, use_cache=True, logits_to_keep=1)
+                total, token = torch.log_softmax(out.logits[:, -1].float(), -1).topk(beams)
+                cache, position = out.past_key_values, mask.sum(1, keepdim=True).repeat_interleave(beams, 0)
+                cache.batch_repeat_interleave(beams)
+                mask, text = mask.repeat_interleave(beams, 0), token.view(-1, 1)
+                for _ in range(max_tokens - 1):
+                    done = text[:, -1] == eos
+                    if done.all():
+                        break
+                    mask = torch.cat([mask, mask.new_ones(n * beams, 1)], 1)
+                    logits = self.model(input_ids=text[:, -1:], attention_mask=mask, position_ids=position,
+                                        past_key_values=cache, use_cache=True).logits[:, -1].float()
+                    step = torch.log_softmax(logits, -1)
+                    step[done] = float("-inf")
+                    step[done, eos] = 0.0
+                    total, best = (total.view(-1, 1) + step).view(n, -1).topk(beams)
+                    parent = (best // step.shape[1] + beams * torch.arange(n, device=device)[:, None]).view(-1)
+                    text = torch.cat([text[parent], (best % step.shape[1]).view(-1, 1)], 1)
+                    mask, position = mask[parent], position + 1
+                    cache.reorder_cache(parent)
+            written = self.tokenizer.batch_decode(text, skip_special_tokens=True)
+            for k, i in enumerate(index):
+                found[i] = [(written[k * beams + b].strip(), float(total[k, b].exp())) for b in range(beams)]
+        return found
+
 
 def evaluate(model: ProgramWriter, split: str, mode: str, top_k: int, batch_size: int, limit: int | None) -> dict:
     """Write, execute and compare; a claim without a valid calculation counts as refuted."""

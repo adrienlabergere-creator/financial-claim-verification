@@ -42,3 +42,21 @@ def test_one_version_of_each_pair_is_kept():
     kept = one_per_pair(examples, 0)
     assert len(kept) == 20 and len({e.id[:-2] for e in kept}) == 20
     assert {e.id[-1] for e in kept} == {"T", "F"}
+
+
+def test_agreement_shares_the_probability_between_the_candidates() -> None:
+    """Invalid calculations are ignored, and a claim without a valid one has no agreement."""
+    from src.calculator import agreement
+    claim = "In Acme's 2012 annual report, revenue grew by 20.0%."
+    right, wrong = "subtract(120, 100), divide(#0, 100)", "subtract(150, 100), divide(#0, 100)"
+    assert agreement(claim, [(wrong, 0.3), (right, 0.1), ("subtract(", 0.5)]) == pytest.approx(0.25)
+    assert agreement(claim, [("subtract(", 0.5)]) is None
+
+
+def test_best_share_supports_true_claims_whose_first_calculation_is_wrong() -> None:
+    """The share is placed between the agreement of true and false claims."""
+    from src.candidates import accuracy, best_share
+    rows = [{"label": 1, "agreement": 0.4, "first": False}, {"label": 0, "agreement": 0.05, "first": False},
+            {"label": 1, "agreement": 0.9, "first": True}, {"label": 0, "agreement": None, "first": None}]
+    assert accuracy(rows, None) == 0.75
+    assert accuracy(rows, best_share(rows)) == 1.0
