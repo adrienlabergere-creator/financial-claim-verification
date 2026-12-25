@@ -31,3 +31,14 @@ def test_falls_are_written_new_minus_old():
 @pytest.mark.parametrize("program", ["", "no idea", "divide(1, 0)", "table_max(a, none)", "add(#3, 1)"])
 def test_invalid_programs_give_no_answer(program):
     assert check(UP, program).supported is None
+
+
+def test_one_version_of_each_pair_is_kept():
+    pytest.importorskip("torch")
+    from src.preprocessing import Example
+    from src.train_calculator import one_per_pair
+
+    examples = [Example(f"{i}-{v}", "", "", 0) for i in range(20) for v in "TF"]
+    kept = one_per_pair(examples, 0)
+    assert len(kept) == 20 and len({e.id[:-2] for e in kept}) == 20
+    assert {e.id[-1] for e in kept} == {"T", "F"}

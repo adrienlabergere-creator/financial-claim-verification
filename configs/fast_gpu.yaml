@@ -1,0 +1,25 @@
+# Same experiments on a GPU with 24 GB or more: 16-bit weights and larger batches,
+# with the same number of examples per optimisation step as config.yaml.
+seed: 0
+data:
+  top_k: 10
+  train_gold: true
+  external_max_length: 4096
+modernbert:
+  name: answerdotai/ModernBERT-base
+  kind: encoder
+  max_length: 1536
+  epochs: 3
+  lr: 3.0e-5
+  batch_size: 16
+  grad_accum: 1
+qwen:
+  name: Qwen/Qwen3-1.7B
+  kind: llm
+  max_length: 1536
+  epochs: 1
+  lr: 1.0e-4
+  batch_size: 16
+  grad_accum: 1
+  lora_rank: 16
+  load_in_4bit: false

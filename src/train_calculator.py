@@ -40,6 +40,19 @@ def targets(split: str) -> dict[str, str]:
     return out
 
 
+def trained_weights(model: torch.nn.Module) -> dict[str, torch.Tensor]:
+    """Copy of the LoRA adapters on the CPU."""
+    return {k: v.detach().cpu().clone() for k, v in model.trainable_state().items()}
+
+
+def one_per_pair(examples: list[Example], seed: int) -> list[Example]:
+    """Keep the true or the false version of each claim: both have the same target calculation."""
+    kept: dict[str, Example] = {}
+    for example in random.Random(seed).sample(examples, len(examples)):
+        kept.setdefault(example.id[:-2], example)
+    return [e for e in examples if kept[e.id[:-2]] is e]
+
+
 class ProgramWriter(LLMVerifier):
     """LLM with LoRA adapters that generates programs."""
 
@@ -129,6 +142,7 @@ def main() -> None:
     if not args.zero_shot:
         gold = targets("train")
         examples = [e for e in build_examples("train", "retrieved", data["top_k"], True, args.seed, args.limit) if e.id in gold]
+        examples = one_per_pair(examples, args.seed)
         parameters = [p for p in model.parameters() if p.requires_grad]
         optimiser = torch.optim.AdamW(parameters, lr=float(cfg["lr"]), weight_decay=0.01)
         window = size * cfg["grad_accum"]
@@ -137,10 +151,21 @@ def main() -> None:
         schedule = torch.optim.lr_scheduler.LambdaLR(
             optimiser, lambda s: min((s + 1) / warmup, max(0.0, (total - s) / max(1, total - warmup))))
         scaler, rng, losses = torch.amp.GradScaler("cuda", enabled=torch.cuda.is_available()), random.Random(args.seed), []
+        checkpoint, resumed = out / "resume.pt", 0
+        if checkpoint.exists():
+            state = torch.load(checkpoint, map_location="cpu")
+            model.model.load_state_dict(state["weights"], strict=False)
+            for part, name in ((optimiser, "optimiser"), (schedule, "schedule"), (scaler, "scaler")):
+                part.load_state_dict(state[name])
+            resumed = state["step"]
+            print(f"step {resumed}/{total} resumed", flush=True)
         for epoch in range(epochs):
             model.train()
             order = rng.sample(examples, len(examples))
             for s in range(0, len(order), window):
+                done = epoch * -(-len(order) // window) + s // window + 1
+                if done <= resumed:
+                    continue
                 group = order[s:s + window]
                 for b in range(0, len(group), size):
                     batch = group[b:b + size]
@@ -154,16 +179,20 @@ def main() -> None:
                 scaler.update()
                 optimiser.zero_grad(set_to_none=True)
                 schedule.step()
-                done = epoch * -(-len(order) // window) + s // window + 1
+                if done % 40 == 0 or done == total:
+                    torch.save({"step": done, "weights": trained_weights(model), "optimiser": optimiser.state_dict(),
+                                "schedule": schedule.state_dict(), "scaler": scaler.state_dict()}, out / "resume.tmp")
+                    (out / "resume.tmp").replace(checkpoint)
                 if done % 20 == 0 or done == total:
                     print(f"step {done}/{total} loss {np.mean(losses[-80:]):.3f}", flush=True)
-        torch.save({k: v.detach().cpu().clone() for k, v in model.trainable_state().items()}, out / "best.pt")
+        torch.save(trained_weights(model), out / "best.pt")
     report = {"run": run, "config": cfg, "seed": args.seed, "epochs": epochs, "scores": {},
               "train_seconds": round(time.perf_counter() - start)}
-    for split, mode in (("dev", "gold"), ("dev", "retrieved"), ("test", "gold"), ("test", "retrieved")):
-        result = evaluate(model, split, mode, data["top_k"], 2 * size, args.limit)
+    for split, mode in (("dev", "retrieved"), ("dev", "gold"), ("test", "retrieved"), ("test", "gold")):
+        path = out / f"{split}_{mode}.json"
+        result = json.loads(path.read_text()) if path.exists() else evaluate(model, split, mode, data["top_k"], 4 * size, args.limit)
+        path.write_text(json.dumps(result))
         report["scores"][f"{split}_{mode}"] = result["scores"]
-        (out / f"{split}_{mode}.json").write_text(json.dumps(result["rows"]))
         print(split, mode, result["scores"], flush=True)
     if torch.cuda.is_available():
         report["gpu"], report["peak_memory_gb"] = torch.cuda.get_device_name(0), round(torch.cuda.max_memory_allocated() / 1e9, 2)
