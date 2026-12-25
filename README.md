@@ -75,7 +75,7 @@ claim ──► retrieval ──► 20 passages ──► Qwen3-1.7B + LoRA ─�
 | Passages read by the final system | 10, 20 | 20 |
 | Share of the probability needed to accept a claim | 0.02 to 0.80 | 0.08 |
 
-The neural models use standard values: LoRA rank 16 and learning rate 1e-4 for Qwen, learning rate 3e-5 for ModernBERT.
+The neural models use standard values: LoRA rank 16 and learning rate 1e-4 for Qwen, learning rate 3e-5 for ModernBERT. ModernBERT was stopped during its third epoch because its loss stayed at the level of a random guess; the best epoch on dev, the second, is kept.
 
 ## Training
 
@@ -97,7 +97,29 @@ Add `--config configs/fast_gpu.yaml` on a GPU with 24 GB or more, and `--output 
 python -m src.analysis --runs results/runs      # tables, tests, errors and figures
 ```
 
-@@EVALUATION@@
+| System | Dev | Test | Test with the right passages |
+|---|---|---|---|
+| Claim only (logistic regression) | 53.6% | 52.5% |  |
+| Number search (no model) | 56.8% | 57.1% | 65.1% |
+| ModernBERT, True/False | 50.2% | 50.9% | 50.1% |
+| Qwen3 zero-shot, True/False | 50.0% | 50.4% | 50.1% |
+| Qwen3 fine-tuned + calculator | 78.5% | 78.0% | 89.4% |
+| **Same, 5 calculations, 20 passages** | **86.8%** | **85.0%** |  |
+
+**Metrics.** The main metric is accuracy, because half of the claims are true: a coin gets 50%. We add macro-F1, and the share of claims that can be answered with at most 10% of errors, because a wrong answer costs more than no answer (82% for the final system). Systems are compared on the same claims with an exact McNemar test and Holm's correction, and the 95% intervals resample companies. The final system beats the number search by 27.9 points [24.4, 31.4] and the version with one calculation by 7.0 points [5.4, 8.6].
+
+**Ablations** (same trained model):
+
+| Version | Dev | Test |
+|-|-|-|
+| First version: 1 calculation, 10 passages | 77.5% | 77.4% |
+| + differences of unit accepted | 78.5% | 78.0% |
+| + 20 passages | 80.3% | 79.7% |
+| + 5 calculations (final) | 86.8% | 85.0% |
+
+**What we learn.** Small models do not do this arithmetic in their head: direct answers stay at chance even with the right passages. With one calculation, the system refuted 98% of the false claims but accepted only 57% of the true ones, because any mistake leads to "refuted". Five calculations raise the second number to 74%.
+
+**Errors.** All 241 errors of the final system are sorted by cause: 96 because a passage was not found, 87 because the model took another row or year, 32 because the right calculation was judged too unlikely, 20 because of the order of the numbers, and 6 others. When all the evidence is found, accuracy is 89.5%. See [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb) and section 5 of the report.
 
 ## Demo
 

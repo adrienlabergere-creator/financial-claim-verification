@@ -1,0 +1,1 @@
+{"run": "modernbert_retrieved_s0", "config": {"name": "answerdotai/ModernBERT-base", "kind": "encoder", "max_length": 1536, "epochs": 3, "lr": 3e-05, "batch_size": 16, "grad_accum": 1}, "seed": 0, "epochs_completed": 2, "gpu": "NVIDIA L4"}
