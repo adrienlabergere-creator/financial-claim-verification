@@ -102,8 +102,9 @@ python -m src.analysis --runs results/runs      # tables, tests, errors and figu
 | Claim only (logistic regression) | 53.6% | 52.5% |  |
 | Number search (no model) | 56.8% | 57.1% | 65.1% |
 | ModernBERT, True/False | 50.2% | 50.9% | 50.1% |
-| Qwen3 zero-shot, True/False | 50.0% | 50.4% | 50.1% |
+| Qwen3 zero-shot, True/False | 50.3% | 50.0% | 49.9% |
 | Qwen3 fine-tuned, True/False | 49.8% | 50.4% | 51.1% |
+| Qwen3 zero-shot + calculator | 50.0% | 50.0% | 50.0% |
 | Qwen3 fine-tuned + calculator | 78.5% | 78.0% | 89.4% |
 | **Same, 5 calculations, 20 passages** | **86.8%** | **85.0%** |  |
 
@@ -128,7 +129,7 @@ python -m src.analysis --runs results/runs      # tables, tests, errors and figu
 streamlit run app.py
 ```
 
-Then open http://localhost:8501. The demo checks one claim or a file of claims. It shows the verdict and its confidence, the calculation step by step, the passages with the numbers used circled in red, the time taken and the size of the model. Examples are included. A claim takes about 13 seconds on two CPU cores, without a GPU. Below 70% confidence the system answers *Can't say*. A sentence without a number, or about an unknown company, gets an explanation instead of a verdict.
+Then open http://localhost:8501. The demo checks one claim, a file of claims, or a claim about your own report (PDF or text). It shows the verdict and its confidence, the calculation step by step, the passages with the numbers used circled in red, the time taken and the size of the model. Examples are included. A claim takes about 13 seconds on two CPU cores, without a GPU. Below 70% confidence the system answers *Can't say*. A sentence without a number, or about an unknown company, gets an explanation instead of a verdict.
 
 ![The demo](results/figures/demo.png)
 
@@ -152,6 +153,7 @@ The image downloads the models during the build, so the demo then runs without i
 ├── data/
 │   ├── raw/                    downloaded files (not in git)
 │   ├── processed/              claims, passages, retrieved evidence
+│   ├── recent/                 three annual results of 2025
 │   └── scripts/                download, claims, leakage checks
 ├── models/
 │   ├── baseline.py             claim-only classifier, number search
@@ -168,6 +170,8 @@ The image downloads the models during the build, so the demo then runs without i
 │   ├── candidates.py           several calculations and the decision rule
 │   ├── evaluation.py           metrics and statistical tests
 │   ├── analysis.py             tables, error categories, figures
+│   ├── own_report.py           passages from a PDF or text file
+│   ├── check_recent.py         check on the 2025 results
 │   ├── display.py              display shared by the two demos
 │   └── inference.py            full pipeline used by the demo
 ├── notebooks/                  exploration, analysis, training on Colab

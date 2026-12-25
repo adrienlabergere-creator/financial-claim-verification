@@ -1,4 +1,4 @@
-"""Small check outside the dataset: hand-written claims on three annual results published in 2025.
+"""Small check outside the dataset: new claims on three annual results published in 2025.
 
 Each calculation gives one true claim and one false claim. Usage: python -m src.check_recent
 """

@@ -1,0 +1,41 @@
+{
+  "run": "calculator_zeroshot_s0",
+  "config": {
+    "name": "Qwen/Qwen3-1.7B",
+    "kind": "llm",
+    "max_length": 1536,
+    "epochs": 1,
+    "lr": 0.0001,
+    "batch_size": 8,
+    "grad_accum": 2,
+    "lora_rank": 16,
+    "load_in_4bit": false
+  },
+  "seed": 0,
+  "epochs": 1,
+  "scores": {
+    "dev_retrieved": {
+      "accuracy": 0.5,
+      "ms_per_claim": 261.8,
+      "valid": 0.0
+    },
+    "dev_gold": {
+      "accuracy": 0.5,
+      "ms_per_claim": 157.9,
+      "valid": 0.0
+    },
+    "test_retrieved": {
+      "accuracy": 0.5,
+      "ms_per_claim": 250.8,
+      "valid": 0.0
+    },
+    "test_gold": {
+      "accuracy": 0.5,
+      "ms_per_claim": 156.3,
+      "valid": 0.0
+    }
+  },
+  "train_seconds": 0,
+  "gpu": "NVIDIA L4",
+  "peak_memory_gb": 17.35
+}

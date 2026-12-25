@@ -9,7 +9,7 @@
 \setlist{nosep,leftmargin=1.4em}
 \newcommand{\prog}[1]{\texttt{\small #1}}
 \input{numbers}
-\title{\vspace{-1.2cm}\textbf{Do the Math: Verifying Numerical Claims\\in Annual Reports with a Small Language Model}}
+\title{\vspace{-1.2cm}\textbf{Does It Add Up? Verifying Numerical Claims\\in Annual Reports with a Small Language Model}}
 \author{Adrien Labergere\\\small BSc AIDAMS, ESSEC and CentraleSup\'elec\\
 \small NLP final project, Option 2: Fact Verification with Evidence Retrieval, applied to financial reports}
 \date{December 2026}
@@ -91,7 +91,7 @@ Results that differ only by the unit are accepted: a report in millions gives 14
 \begin{equation}
 a(c)=\frac{\sum_i m_i\,p_i}{\sum_i p_i}\ \ge\ \tau ,
 \end{equation}
-where the sums run over the programs that can be executed. The share $\tau$ is chosen on dev. The idea rests on an asymmetry: a wrong calculation rarely gives the claimed number by chance, so even an unlikely program that does is strong evidence for the claim. The \emph{confidence} comes from the total probability of the programs that agree with the verdict. Since the two verdicts do not deserve the same trust, a logistic curve fitted on dev for each of them turns this probability into an estimated chance of being right. Below 70\% the demo answers ``Unsure''.
+where the sums run over the programs that can be executed. The share $\tau$ is chosen on dev. The idea rests on an asymmetry: a wrong calculation rarely gives the claimed number by chance, so even an unlikely program that does is strong evidence for the claim. The \emph{confidence} comes from the total probability of the programs that agree with the verdict. Since the two verdicts do not deserve the same trust, a logistic curve fitted on dev for each of them turns this probability into an estimated chance of being right. Below 70\% the demo answers ``Can't say''.
 
 \textbf{Baselines.} \emph{Claim only} is a logistic regression on TF-IDF features that never sees the evidence. \emph{Number search} understands nothing of the claim: it tries differences, ratios, relative changes and averages on every pair of numbers in the first passages, and says ``supported'' if one gives the claimed number.
 

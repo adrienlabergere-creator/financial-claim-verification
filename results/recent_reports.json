@@ -1,6 +1,6 @@
 {
  "n": 36,
- "accuracy": 0.9444444444444444,
+ "accuracy": 0.9722222222222222,
  "claims": [
   {
    "claim": "Apple's operating income grew by 8.0% between 2024 and 2025.",
@@ -111,7 +111,7 @@
   {
    "claim": "Apple paid 9030 million dollars less in income taxes in 2025 than in 2024.",
    "truth": "SUPPORTED",
-   "answer": "REFUTED",
+   "answer": "SUPPORTED",
    "shown": "SUPPORTED",
    "confidence": 0.87,
    "calculation": [

@@ -216,7 +216,7 @@ def figures(tables: dict, runs: dict, errors: dict, out: Path) -> None:
         ax.set(xlabel=f"Number of errors (total {result['n']})")
         fig.savefig(out / f"errors_{name}.png", bbox_inches="tight")
     fig, ax = plt.subplots(figsize=(5.2, 3.2))
-    for name in ("calculator_zeroshot_s0", MAIN, "final"):
+    for name in (MAIN, "final"):
         if name not in runs:
             continue
         run = runs[name]

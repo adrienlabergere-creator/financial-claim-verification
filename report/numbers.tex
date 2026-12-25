@@ -1,14 +1,14 @@
 \newcommand{\MainTest}{78.0}
 \newcommand{\FinalTest}{85.0}
 \newcommand{\FinalPassages}{20}
-\newcommand{\DirectText}{ModernBERT gets 50.9\% on the test set and Qwen3 50.4\% without training and 50.4\% after fine-tuning. This is chance.}
+\newcommand{\DirectText}{ModernBERT gets 50.9\% on the test set and Qwen3 50.0\% without training; after fine-tuning it stays at 50.4\%. This is chance.}
 \newcommand{\SignificanceText}{The final system is better than every other system, with $p<10^{-18}$ for the closest one after Holm's correction (McNemar). Its advantage is 27.9 points over the number search, with a 95\% interval of [24.4, 31.4], and 7.0 points [5.4, 8.6] over the version with one calculation.}
 \newcommand{\PassagesText}{More passages help too: the ten extra passages bring the share of claims with all their evidence from 72\% to 81\%. With five calculations but only ten passages, dev accuracy is 84.7\% instead of 86.8\%. The differences of unit count for less than one point on the test set. The share chosen on dev is $\tau=0.08$, and dev accuracy stays within 0.1 point for any value from 0.04 to 0.10.}
 \newcommand{\GoldMain}{89.4}
 \newcommand{\RetrievalGap}{11.4}
 \newcommand{\AccAll}{89.5}
 \newcommand{\AccMiss}{65.9}
-\newcommand{\ZeroShotText}{}
+\newcommand{\ZeroShotText}{\textbf{Training.} Without fine-tuning, Qwen3 does not write a single valid program: it starts to explain the calculation in sentences and is cut by the length limit. Every claim is then refuted, hence 50\%. The prompt describes the operations but gives no example, so this shows that training is needed for the format, not that the model cannot find the numbers.\par}
 \newcommand{\CoverTen}{82}
 \newcommand{\CoverFive}{52}
 \newcommand{\FirstErrors}{365}
