@@ -1,0 +1,28 @@
+name: tests and docker
+
+on: [push, workflow_dispatch]
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t claim-verification .
+      - name: Unit tests
+        run: docker run --rm claim-verification sh -c "pip install -q pytest scikit-learn && python -m pytest -q"
+      - name: Check a claim without internet
+        run: |
+          docker run --rm --network none -e HF_HUB_OFFLINE=1 claim-verification python -c "
+          import json
+          from src.inference import ClaimVerifier, Settings
+          v = ClaimVerifier(Settings(**json.load(open('configs/inference.json'))))
+          r = v.check(json.load(open('configs/examples.json'))['Growth, correct'])
+          print(r.label, r.confidence, r.steps)
+          assert r.label == 'SUPPORTED'"
+      - name: Start the demo
+        run: |
+          docker run -d --name demo -p 8501:8501 claim-verification
+          for i in $(seq 30); do curl -sf localhost:8501/_stcore/health && exit 0; sleep 2; done
+          docker logs demo; exit 1
