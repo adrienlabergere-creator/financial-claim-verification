@@ -138,6 +138,8 @@ def main() -> None:
     out = Path(args.output) / run
     out.mkdir(parents=True, exist_ok=True)
     model = ProgramWriter(cfg["name"], cfg["max_length"], 0 if args.zero_shot else cfg["lora_rank"], cfg["load_in_4bit"])
+    if torch.cuda.is_available() and not cfg["load_in_4bit"]:
+        model.cuda()
     start = time.perf_counter()
     if not args.zero_shot:
         gold = targets("train")

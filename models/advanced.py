@@ -62,6 +62,9 @@ class LLMVerifier(nn.Module):
             targets = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
             self.model = get_peft_model(self.model, LoraConfig(r=lora_rank, lora_alpha=lora_rank, lora_dropout=0.0,
                                                                target_modules=targets, task_type="CAUSAL_LM"))
+            if "quantization_config" not in kwargs:  # recompute activations to save GPU memory
+                self.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+                self.model.enable_input_require_grads()
         self.max_length = max_length
         self.answer_ids = [self._single_token("False"), self._single_token("True")]
 

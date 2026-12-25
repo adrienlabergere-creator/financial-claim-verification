@@ -19,7 +19,7 @@ qwen:
   max_length: 1536
   epochs: 1
   lr: 1.0e-4
-  batch_size: 16
-  grad_accum: 1
+  batch_size: 8
+  grad_accum: 2
   lora_rank: 16
   load_in_4bit: false

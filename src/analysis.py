@@ -32,6 +32,16 @@ CATEGORIES = {
     "wrong_operation": "Right values, wrong operation",
     "same_result": "Correct calculation, comparison or label problem",
 }
+NAMES = {
+    "claim_only": "Claim only (logistic regression)",
+    "number_search": "Number search (no model)",
+    "modernbert_gold_s0": "ModernBERT, trained on gold evidence",
+    "modernbert_retrieved_s0": "ModernBERT, True/False",
+    "qwen_zeroshot_s0": "Qwen3 zero-shot, True/False",
+    "qwen_retrieved_s0": "Qwen3 fine-tuned, True/False",
+    "calculator_zeroshot_s0": "Qwen3 zero-shot + calculator",
+    "calculator_retrieved_s0": "Qwen3 fine-tuned + calculator",
+}
 
 
 def load_run(folder: Path, split: str, mode: str) -> dict | None:
@@ -105,7 +115,7 @@ def summarise(run: dict, dev: dict | None) -> dict:
 def figures(tables: dict, runs: dict, errors: dict, out: Path) -> None:
     """Accuracy bars, error categories and risk-coverage curves."""
     plt.rcParams.update({"font.size": 10, "axes.spines.top": False, "axes.spines.right": False, "savefig.dpi": 200})
-    names = [n for n in tables if "test_retrieved" in tables[n]]
+    names = [n for n in NAMES if "test_retrieved" in tables.get(n, {})]
     fig, ax = plt.subplots(figsize=(6.4, 0.5 * len(names) + 1.2))
     for k, (mode, colour) in enumerate((("test_gold", "#9bb8d3"), ("test_retrieved", "#1f4e79"))):
         values = [100 * tables[n].get(mode, {}).get("accuracy", 0) for n in names]
@@ -113,7 +123,7 @@ def figures(tables: dict, runs: dict, errors: dict, out: Path) -> None:
                        label="Gold evidence" if k == 0 else "Retrieved evidence")
         ax.bar_label(bars, fmt="%.1f", padding=2, fontsize=8)
     ax.axvline(50, color="#777777", lw=1, ls="--")
-    ax.set(yticks=range(len(names)), yticklabels=names, xlim=(0, 105), xlabel="Test accuracy (%), dashed line: chance")
+    ax.set(yticks=range(len(names)), yticklabels=[NAMES[n] for n in names], xlim=(0, 105), xlabel="Test accuracy (%), dashed line: chance")
     ax.invert_yaxis()
     ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.32), ncols=2)
     fig.savefig(out / "accuracy.png", bbox_inches="tight")
@@ -125,10 +135,13 @@ def figures(tables: dict, runs: dict, errors: dict, out: Path) -> None:
         ax.set(xlabel=f"Number of errors (total {result['n']})")
         fig.savefig(out / f"errors_{name}.png", bbox_inches="tight")
     fig, ax = plt.subplots(figsize=(5.2, 3.2))
-    for name, run in runs.items():
+    for name in ("qwen_retrieved_s0", "calculator_zeroshot_s0", "calculator_retrieved_s0"):
+        if name not in runs:
+            continue
+        run = runs[name]
         correct = (run["predictions"] == run["labels"])[np.argsort(-run["confidence"], kind="stable")]
         n = np.arange(1, len(correct) + 1)
-        ax.plot(100 * n[20:] / len(correct), 100 * np.cumsum(~correct)[20:] / n[20:], label=name)
+        ax.plot(100 * n[20:] / len(correct), 100 * np.cumsum(~correct)[20:] / n[20:], label=NAMES[name])
     ax.axhline(5, color="#777777", lw=1, ls="--")
     ax.set(xlabel="Claims answered (%)", ylabel="Error rate (%)")
     ax.legend(frameon=False, fontsize=8)
@@ -156,9 +169,9 @@ def main() -> None:
                     continue
                 dev = load_run(folder, "dev", mode if split != "findver" else "retrieved") if run["rows"] is None else None
                 tables[folder.name][f"{split}_{mode}"] = summarise(run, dev)
-                if (split, mode) == ("test", "retrieved"):
+                if (split, mode) == ("test", "retrieved") and folder.name in NAMES:
                     tested[folder.name] = run
-                if split == "test" and run["rows"] is not None and mode != "none" and "zeroshot" not in folder.name:
+                if split == "test" and run["rows"] is not None and mode != "none" and folder.name == "calculator_retrieved_s0":
                     errors[f"{folder.name}_{mode}"] = analyse_errors(run, claims, shown if mode == "retrieved" else None)
     comparisons, best = [], max(tested, key=lambda n: tables[n]["dev_retrieved"]["accuracy"], default=None)
     for name, run in tested.items():

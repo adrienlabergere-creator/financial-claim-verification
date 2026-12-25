@@ -74,3 +74,14 @@ def test_number_search_finds_a_change_and_ignores_an_unreachable_number() -> Non
     assert search.supports("In Acme's 2012 annual report, revenue grew by 20.0%.", texts)
     assert not search.supports("In Acme's 2012 annual report, revenue grew by 37.0%.", texts)
     assert not search.supports("In Acme's 2012 annual report, revenue grew by 20.0%.", [])
+
+
+def test_model_size_helpers() -> None:
+    """Frozen weights count in the size but are not saved."""
+    import torch
+    from models.utils import count_parameters, size_in_mb, trained_weights
+    layer = torch.nn.Linear(10, 5)
+    layer.bias.requires_grad = False
+    assert count_parameters(layer) == 55 and count_parameters(layer, trainable_only=True) == 50
+    assert size_in_mb(layer) == pytest.approx(55 * 4 / 1e6)
+    assert list(trained_weights(layer)) == ["weight"]

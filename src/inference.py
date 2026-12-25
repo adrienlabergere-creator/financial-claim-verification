@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from models.utils import size_in_mb
 from src.calculator import check
 from src.dense import DenseEncoder
 from src.preprocessing import PROCESSED, Example, load_jsonl
@@ -110,7 +111,7 @@ class ClaimVerifier:
         self.model.model.load_state_dict(weights, strict=False)
         if torch.cuda.is_available():
             self.model.cuda()
-        self.size_mb = sum(p.numel() * p.element_size() for p in self.model.parameters()) / 1e6
+        self.size_mb = size_in_mb(self.model)
 
     def check(self, text: str) -> Verdict:
         """Verify one claim; below the threshold the system abstains."""
