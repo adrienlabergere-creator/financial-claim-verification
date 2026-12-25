@@ -47,7 +47,7 @@ class LLMVerifier(nn.Module):
         super().__init__()
         self.tokenizer = AutoTokenizer.from_pretrained(name)
         self.tokenizer.padding_side = "left"
-        kwargs: dict = {"dtype": torch.float16 if torch.cuda.is_available() else torch.float32}
+        kwargs: dict = {"dtype": torch.float16 if torch.cuda.is_available() else torch.bfloat16}
         if load_in_4bit and torch.cuda.is_available():
             from transformers import BitsAndBytesConfig
             kwargs["quantization_config"] = BitsAndBytesConfig(

@@ -63,3 +63,14 @@ def test_encoder_forward_pass_and_gradient():
     assert logits.shape == (3, 2)
     logits.sum().backward()
     assert any(p.grad is not None for p in model.parameters())
+
+
+def test_number_search_finds_a_change_and_ignores_an_unreachable_number() -> None:
+    """The blind baseline combines the numbers of the evidence, not the years."""
+    from models.baseline import NumberSearch, numbers_in
+    texts = ["(Acme 2012 annual report) revenue | 2011: 120 | 2010: 100"]
+    assert numbers_in(texts[0]) == [120.0, 100.0]
+    search = NumberSearch(passages=1)
+    assert search.supports("In Acme's 2012 annual report, revenue grew by 20.0%.", texts)
+    assert not search.supports("In Acme's 2012 annual report, revenue grew by 37.0%.", texts)
+    assert not search.supports("In Acme's 2012 annual report, revenue grew by 20.0%.", [])

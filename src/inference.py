@@ -1,4 +1,4 @@
-"""End-to-end pipeline: retrieve the evidence of a claim, then verify it with a calibrated confidence."""
+"""End-to-end pipeline: retrieve the evidence, write the calculation, execute it, compare."""
 
 from __future__ import annotations
 
@@ -9,12 +9,13 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from scipy.special import softmax
 
-from models.advanced import EncoderVerifier
+from src.calculator import check
 from src.dense import DenseEncoder
 from src.preprocessing import PROCESSED, Example, load_jsonl
+from src.programs import execute, parse_program
 from src.run_retrieval import Fusion
+from src.train_calculator import ProgramWriter
 
 MIN_WORDS, MAX_CHARS = 4, 600
 
@@ -27,15 +28,15 @@ class InvalidClaim(ValueError):
 class Settings:
     """Choices made on the dev set."""
 
-    model: str = "answerdotai/ModernBERT-base"
-    weights: str = "checkpoints/modernbert.pt"
+    model: str = "Qwen/Qwen3-1.7B"
+    weights: str = "checkpoints/calculator.pt"
+    lora_rank: int = 16
     max_length: int = 1536
     top_k: int = 10
     k1: float = 0.6
     b: float = 1.0
     dense_weight: float = 0.6
     page_weight: float = 0.25
-    temperature: float = 1.0
     threshold: float = 0.5
 
 
@@ -46,10 +47,30 @@ class Verdict:
     claim: str
     label: str
     confidence: float
-    p_supported: float
+    program: str
+    steps: list[str]
+    claimed: str
+    computed: float | None
     passages: list[dict]
     retrieval_ms: float
     verification_ms: float
+
+
+def explain(program: str) -> list[str]:
+    """Write a calculation step by step, e.g. '1314 - 1194 = 120'."""
+    symbols = {"add": "+", "subtract": "−", "multiply": "×", "divide": "÷"}
+    try:
+        steps = parse_program(program)
+        values = [execute(steps[:i + 1]) for i in range(len(steps))]
+    except (ValueError, ZeroDivisionError, IndexError, OverflowError):
+        return []
+
+    def show(argument: str) -> str:
+        if argument.startswith("#"):
+            return f"{values[int(argument[1:])]:,.4g}"
+        return argument.replace("const_m", "-").replace("const_", "")
+
+    return [f"{show(a)} {symbols[op]} {show(b)} = {v:,.6g}" for (op, a, b), v in zip(steps, values)]
 
 
 def validate(text: str, companies: list[str]) -> str:
@@ -81,10 +102,15 @@ class ClaimVerifier:
         vectors = np.load(PROCESSED / "corpus_vectors.npy").astype(np.float32)
         self.fusion = Fusion(corpus, vectors, settings.k1, settings.b)
         self.encoder = DenseEncoder()
-        self.model = EncoderVerifier(settings.model, settings.max_length)
-        self.model.model.load_state_dict(torch.load(root / settings.weights, map_location="cpu"))
-        self.model.eval()
-        self.size_mb = sum(p.numel() for p in self.model.parameters()) * 4 / 1e6
+        weights = torch.load(root / settings.weights, map_location="cpu")
+        self.model = ProgramWriter(settings.model, settings.max_length, settings.lora_rank, load_in_4bit=False)
+        missing = set(weights) - set(dict(self.model.model.named_parameters()))
+        if missing:
+            raise ValueError(f"{len(missing)} weights do not match the model")
+        self.model.model.load_state_dict(weights, strict=False)
+        if torch.cuda.is_available():
+            self.model.cuda()
+        self.size_mb = sum(p.numel() * p.element_size() for p in self.model.parameters()) / 1e6
 
     def check(self, text: str) -> Verdict:
         """Verify one claim; below the threshold the system abstains."""
@@ -95,9 +121,9 @@ class ClaimVerifier:
         middle = time.perf_counter()
         shown = [self.passages[i] for i in ids]
         evidence = "\n".join(f"[{n}] ({p['title']}) {p['text']}" for n, p in enumerate(shown, 1))
-        with torch.no_grad():
-            logits = self.model([Example("", claim, evidence, 0)]).float().numpy()[0]
-        p = float(softmax(logits / s.temperature)[1])
-        confidence = max(p, 1 - p)
-        label = "UNSURE" if confidence < s.threshold else "SUPPORTED" if p >= 0.5 else "REFUTED"
-        return Verdict(claim, label, confidence, p, shown, 1000 * (middle - start), 1000 * (time.perf_counter() - middle))
+        programs, probability, _ = self.model.write([Example("", claim, evidence, 0)], 1)
+        result, confidence = check(claim, programs[0]), float(probability[0])
+        unsure = result.supported is None or confidence < s.threshold
+        label = "UNSURE" if unsure else "SUPPORTED" if result.supported else "REFUTED"
+        return Verdict(claim, label, confidence, programs[0], explain(programs[0]), result.claimed, result.computed, shown,
+                       1000 * (middle - start), 1000 * (time.perf_counter() - middle))

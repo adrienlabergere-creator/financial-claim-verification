@@ -1,0 +1,24 @@
+{
+  "run": "number_search",
+  "passages": 3,
+  "same_passage": false,
+  "tuning_dev": {
+    "passages=1 same_passage=True": 0.5504,
+    "passages=1 same_passage=False": 0.5504,
+    "passages=2 same_passage=True": 0.5513,
+    "passages=2 same_passage=False": 0.5616,
+    "passages=3 same_passage=True": 0.5522,
+    "passages=3 same_passage=False": 0.5681,
+    "passages=5 same_passage=True": 0.5532,
+    "passages=5 same_passage=False": 0.5625,
+    "passages=10 same_passage=True": 0.5513,
+    "passages=10 same_passage=False": 0.5625
+  },
+  "scores": {
+    "dev_gold": 0.6315,
+    "dev_retrieved": 0.5681,
+    "test_gold": 0.6507,
+    "test_retrieved": 0.5713
+  },
+  "ms_per_claim": 0.03
+}

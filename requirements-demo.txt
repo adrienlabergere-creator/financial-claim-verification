@@ -1,0 +1,11 @@
+numpy
+scipy
+pandas
+pyyaml
+streamlit
+onnxruntime
+huggingface_hub
+tokenizers<1
+transformers==5.27.1
+peft==0.22.0
+accelerate

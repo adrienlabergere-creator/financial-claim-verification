@@ -1,0 +1,8 @@
+.git
+.pytest_cache
+__pycache__
+data/raw
+data/processed/corpus_findver.jsonl
+notebooks
+results
+report.pdf

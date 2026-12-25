@@ -15,8 +15,9 @@ from src.retrieval import tokenize
 
 ROOT = Path(__file__).parent
 COLOURS = {"SUPPORTED": "#1a7f4b", "REFUTED": "#b3372f", "UNSURE": "#8a6d1d"}
-SENTENCES = {"SUPPORTED": "The report supports this claim.", "REFUTED": "The report contradicts this claim.",
-             "UNSURE": "The evidence is not clear enough to decide. A person should check."}
+SENTENCES = {"SUPPORTED": "The calculation confirms the claimed number.",
+             "REFUTED": "The calculation gives another number than the claim.",
+             "UNSURE": "The model is not sure of its calculation. A person should check."}
 EXAMPLES = json.loads((ROOT / "configs" / "examples.json").read_text())
 
 
@@ -27,16 +28,20 @@ def load_verifier() -> ClaimVerifier:
     return ClaimVerifier(Settings(**json.loads(path.read_text())) if path.exists() else Settings())
 
 
-def highlight(text: str, claim: str) -> str:
-    """Mark the words shared with the claim, numbers more strongly."""
-    shared = set(tokenize(claim))
+def highlight(text: str, claim: str, program: str) -> str:
+    """Mark the words shared with the claim, and in green the numbers used in the calculation."""
+    shared, used = set(tokenize(claim)), set(tokenize(program))
     out = []
     for piece in re.split(r"(\d[\d,]*(?:\.\d+)?|[A-Za-z&*]+)", text):
         token = tokenize(piece)
         safe = html.escape(piece)
         if re.match(r"\d", piece):
             safe = f"<b>{safe}</b>"
-        out.append(f"<mark>{safe}</mark>" if token and token[0] in shared else safe)
+        if token and token[0] in used and re.match(r"\d", token[0]):
+            safe = f"<span style='background:#bfe8cf;color:#0b3d22;padding:0 .2em'>{safe}</span>"
+        elif token and token[0] in shared:
+            safe = f"<mark>{safe}</mark>"
+        out.append(safe)
     return "".join(out).replace("$", "&#36;")
 
 
@@ -47,15 +52,21 @@ def show(verdict: Verdict) -> None:
                 f"font-size:1.7rem;font-weight:700'>{verdict.label.capitalize()}</span><br>{SENTENCES[verdict.label]}</div>",
                 unsafe_allow_html=True)
     left, right = st.columns(2)
-    left.metric("Confidence", f"{verdict.confidence:.0%}")
+    left.metric("Confidence in the calculation", f"{verdict.confidence:.0%}")
     right.metric("Time", f"{(verdict.retrieval_ms + verdict.verification_ms) / 1000:.1f} s",
                  help=f"Retrieval {verdict.retrieval_ms:.0f} ms, verification {verdict.verification_ms:.0f} ms")
-    st.progress(verdict.p_supported, text=f"Probability that the claim is supported: {verdict.p_supported:.0%}")
+    st.subheader("Calculation")
+    if verdict.steps:
+        value = verdict.computed if verdict.computed is not None else float("nan")
+        unit = "%" if verdict.claimed.endswith("%") else ""
+        st.code("\n".join([*verdict.steps, f"computed {value:,.2f}{unit}   |   claimed {verdict.claimed}"]), language=None)
+    else:
+        st.write("The model did not write a calculation that can be executed.")
     st.subheader("Evidence read by the model")
     for rank, passage in enumerate(verdict.passages, 1):
         kind = "table row" if "#table_" in passage["id"] else "sentence"
         page = passage["id"].split("page_")[1].split(".")[0]
-        st.markdown(f"**{rank}. {passage['title']}**, page {page}, {kind}<br>{highlight(passage['text'], verdict.claim)}",
+        st.markdown(f"**{rank}. {passage['title']}**, page {page}, {kind}<br>{highlight(passage['text'], verdict.claim, verdict.program)}",
                     unsafe_allow_html=True)
 
 
@@ -98,7 +109,8 @@ def main() -> None:
             for i, claim in enumerate(claims, 1):
                 try:
                     v = verifier.check(claim)
-                    rows.append({"claim": claim, "verdict": v.label, "confidence": round(v.confidence, 3)})
+                    rows.append({"claim": claim, "verdict": v.label, "claimed": v.claimed, "computed": v.computed,
+                                 "confidence": round(v.confidence, 3)})
                 except InvalidClaim as error:
                     rows.append({"claim": claim, "verdict": f"not checked: {error}", "confidence": None})
                 bar.progress(i / len(claims))
