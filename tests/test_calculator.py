@@ -68,3 +68,10 @@ def test_a_difference_of_unit_does_not_refute_a_claim() -> None:
     assert check(claim, "subtract(29, 15)").supported
     assert not check(claim, "subtract(29, 15)", units=False).supported
     assert not check(claim, "subtract(29, 14)").supported
+
+
+def test_claimed_number_in_free_text_is_not_the_year() -> None:
+    """Users do not always follow the template of the dataset."""
+    assert claimed_number("Aon's operating income reached 1,314 million in 2011.") == "1,314"
+    with pytest.raises(ValueError):
+        claimed_number("In Aon's 2011 annual report, business was good.")

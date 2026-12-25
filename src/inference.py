@@ -11,7 +11,7 @@ import numpy as np
 import torch
 
 from models.utils import size_in_mb
-from src.calculator import agreement, check
+from src.calculator import agreement, check, claimed_number
 from src.dense import DenseEncoder
 from src.evaluation import reliability
 from src.preprocessing import PROCESSED, Example, load_jsonl
@@ -91,8 +91,10 @@ def validate(text: str, companies: list[str]) -> str:
         raise InvalidClaim(f"Please keep the claim under {MAX_CHARS} characters.")
     if len(claim.split()) < MIN_WORDS:
         raise InvalidClaim("Please write a full sentence.")
-    if not re.search(r"\d", claim):
-        raise InvalidClaim("The claim needs a number: this system checks numerical claims.")
+    try:
+        claimed_number(claim)
+    except ValueError:
+        raise InvalidClaim("The claim needs a number to check, besides the year.") from None
     if not any(re.search(rf"\b{re.escape(c.lower())}\b", claim.lower()) for c in companies):
         raise InvalidClaim("No known company found. Name one of the companies listed in the sidebar.")
     return claim

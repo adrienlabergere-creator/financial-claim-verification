@@ -28,6 +28,8 @@ def claimed_number(claim: str) -> str:
     if m:
         return m[1]
     found = re.findall(NUMBER, body)
+    if " annual report, " not in claim:  # free text: a year is not the claimed number
+        found = [n for n in found if not re.fullmatch(r"(19|20)\d\d", n)]
     if not found:
         raise ValueError("No number in the claim")
     return found[-1]
